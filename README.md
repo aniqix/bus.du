@@ -23,9 +23,20 @@ It's a plain static site, so it also works on GitHub Pages.
 
 | Key | What it holds |
 | --- | --- |
-| `meta.serviceDays` | Days the buses run (0 = Sunday … 6 = Saturday) |
-| `places` | Stops that have GPS: `name`, `nameBn`, `lat`, `lng`, `aliases`. A route stop whose name matches a place (or one of its aliases) gets a GPS pin |
-| `buses[].stops.up` / `.down` | Ordered stop names toward campus and away from campus |
-| `buses[].trips[]` | `dir` (`up`/`down`), `time` (24 h `HH:MM`, Dhaka time), and optionally `from`, `to`, `deck`, `staff`, `note`, `busNo` |
+| `meta.serviceDays` | Weekdays with regular service (0 = Sunday … 6 = Saturday) |
+| `meta.holidays` | Dates (`YYYY-MM-DD`) the university is closed; only holiday trips run |
+| `meta.announcement` | Banner text, or `null` |
+| `meta.reportFormUrl` | Google Form pre-filled link for reporting a wrong pin, or `null` |
+| `places.<id>` | One entry per stop: `nameBn`, `nameEn`, optional `hintBn`/`hintEn`, `lat`/`lng`, `source` (`manual`, `osm`, `gemini`), `verified`, `aliases` (other spellings used in the route sheets) |
+| `buses[].stops.up` / `.down` | Ordered place IDs toward campus and away from campus |
+| `buses[].trips[]` | `dir` (`up`/`down`), `time` (24 h `HH:MM`, Dhaka time), and optionally `from`/`to` (place IDs), `service` (`regular`, `holiday`, `both`), `days`, `deck`, `staff`, `note`, `busNo` |
 
-To add GPS for a stop, add an entry under `places` whose `name`, `nameBn` or one of its `aliases` matches the stop text exactly.
+Places with the same name in different areas get different IDs, e.g. `signboard-ctg` and `signboard-gazipur`.
+
+## Filling in stop coordinates
+
+1. `py tools/geocode.py` looks up every place that has a `geocode` query and no coordinates on OpenStreetMap.
+2. For what's left, paste `tools/gemini-prompt.md` into Gemini and save its JSON answer, e.g. as `gemini-answer.json`.
+3. `py tools/apply_gemini.py gemini-answer.json` merges the high- and medium-confidence answers.
+
+Every pin stays `"verified": false` until someone checks it on the ground.

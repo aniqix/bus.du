@@ -3,39 +3,2125 @@
     "university": "University of Dhaka",
     "operator": "BRTC",
     "timezone": "Asia/Dhaka",
-    "serviceDays": [0, 1, 2, 3, 4],
+    "serviceDays": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
     "serviceDaysNote": "0 = Sunday ... 6 = Saturday. Assumed Sunday to Thursday; check with the transport office.",
+    "holidays": [],
+    "announcement": null,
+    "reportFormUrl": null,
     "source": "DU transport office route sheets (16 pages), transcribed. Srabon stop list from the route poster.",
     "contact": "+88-09666-911-463 (Ext-4316)",
     "directions": {
       "up": "To campus",
       "down": "From campus"
+    },
+    "notes": {
+      "places": "Keyed by stop ID. source: manual | osm | gemini; verified: true once someone has checked the pin on the ground.",
+      "stops": "buses[].stops.up/down and trips[].from/to are place IDs.",
+      "service": "trips[].service: \"regular\" (default, runs on serviceDays), \"holiday\" (runs only on holidays and non-service days), \"both\". trips[].days: optional list of weekdays (0 = Sunday) the trip is limited to.",
+      "holidays": "meta.holidays: dates (YYYY-MM-DD) the university is closed; only holiday/both trips run.",
+      "announcement": "meta.announcement: banner text shown at the top, or null.",
+      "reportFormUrl": "meta.reportFormUrl: Google Form pre-filled link for 'Wrong location?', or null to hide it."
     }
   },
-
   "places": {
-    "vc-chottor":     { "name": "VC Chottor",      "nameBn": "ভিসি চত্বর",       "lat": 23.7337, "lng": 90.3929, "approx": true, "aliases": ["ভিসি চত্ত্বর", "VC Chattar"] },
-    "tsc":            { "name": "TSC",             "nameBn": "টিএসসি",          "lat": 23.7322, "lng": 90.3958, "approx": true, "aliases": [] },
-    "iml":            { "name": "IML",             "nameBn": "আইএমএল",          "lat": 23.7344, "lng": 90.3907, "approx": true, "aliases": ["Institute of Modern Languages"] },
-    "shahid-minar":   { "name": "Shahid Minar",    "nameBn": "শহীদ মিনার",       "lat": 23.7270, "lng": 90.3968, "approx": true, "aliases": [] },
-    "burn-unit":      { "name": "Burn Unit",       "nameBn": "বার্ন ইউনিট",       "lat": 23.7253, "lng": 90.3978, "approx": true, "aliases": [] },
-    "curzon-hall":    { "name": "Curzon Hall",     "nameBn": "কার্জন হল",        "lat": 23.7267, "lng": 90.4019, "approx": true, "aliases": ["CURZON HALL", "কার্জন"] },
-    "mol-chottor":    { "name": "Mol Chottor",     "nameBn": "মল চত্ত্বর",        "lat": 23.7339, "lng": 90.3947, "approx": true, "aliases": ["মলচত্বর", "মল চত্বর", "MOLL CHATTAR"] },
-    "senate":         { "name": "Senate Bhaban",   "nameBn": "সিনেট",            "lat": 23.7318, "lng": 90.3984, "approx": true, "aliases": ["Senate"] },
-    "doyel-chottor":  { "name": "Doyel Chottor",   "nameBn": "দোয়েল চত্ত্বর",     "lat": 23.7282, "lng": 90.4007, "approx": true, "aliases": ["দোয়েল চত্ত্বর (কার্জন)"] },
-
-    "khilgaon-police-fari": { "name": "Khilgaon Police Fari", "nameBn": "খিলগাঁও পুলিশ ফাঁড়ি", "lat": 23.7495, "lng": 90.4235, "approx": true, "aliases": ["খিলগাও পুলিশ ফাঁড়ি"] },
-    "khilgaon-railgate":    { "name": "Khilgaon Railgate",    "nameBn": "খিলগাঁও রেলগেট",     "lat": 23.7469, "lng": 90.4206, "approx": true, "aliases": [] },
-    "basabo":               { "name": "Basabo",               "nameBn": "বাসাবো",             "lat": 23.7409, "lng": 90.4290, "approx": true, "aliases": [] },
-    "boddho-mondir":        { "name": "Boddho Mondir",        "nameBn": "বৌদ্ধ মন্দির",        "lat": 23.7343, "lng": 90.4285, "approx": true, "aliases": ["Buddhist Monastery"] },
-    "mugda-medical":        { "name": "Mugda Medical",        "nameBn": "মুগদা মেডিকেল",       "lat": 23.7312, "lng": 90.4305, "approx": true, "aliases": [] },
-    "mugda-highway":        { "name": "Mugda Highway",        "nameBn": "মুগদা হাইওয়ে",        "lat": 23.7300, "lng": 90.4340, "approx": true, "aliases": [] },
-    "mugda-garments":       { "name": "Mugda Garments",       "nameBn": "মুগদা গার্মেন্টস",     "lat": 23.7285, "lng": 90.4320, "approx": true, "aliases": [] },
-    "mugda-stadium":        { "name": "Mugda Stadium",        "nameBn": "মুগদা স্টেডিয়াম",     "lat": 23.7270, "lng": 90.4370, "approx": true, "aliases": [] },
-    "manik-nogor":          { "name": "Manik Nogor",          "nameBn": "মানিক নগর",          "lat": 23.7215, "lng": 90.4330, "approx": true, "aliases": ["Manik Nagar"] },
-    "golapbag":             { "name": "Golapbag",             "nameBn": "গোলাপবাগ",           "lat": 23.7135, "lng": 90.4330, "approx": true, "aliases": [] }
+    "abdullahpur-uttara": {
+      "nameBn": "আবদুল্লাহপুর",
+      "nameEn": "Abdullahpur (Uttara)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Abdullahpur, Uttara, Dhaka"
+    },
+    "abdullapur-keraniganj": {
+      "nameBn": "আব্দুল্লাপুর",
+      "nameEn": "Abdullapur (Keraniganj)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Abdullapur, Keraniganj"
+    },
+    "academia": {
+      "nameBn": "একাডেমিয়া",
+      "nameEn": "Academia",
+      "lat": 23.75499,
+      "lng": 90.36443,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Academia, Lalmatia, Dhaka"
+    },
+    "adamjee": {
+      "nameBn": "আদমজী",
+      "nameEn": "Adamjee",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Adamjee, Siddhirganj, Narayanganj"
+    },
+    "adamjee-2-number": {
+      "nameBn": "২ নম্বর",
+      "nameEn": "No. 2 (Adamjee)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": []
+    },
+    "airport": {
+      "nameBn": "বিমানবন্দর",
+      "nameEn": "Airport",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Airport Railway Station, Dhaka"
+    },
+    "al-helal-opposite": {
+      "nameBn": "আল হেলাল এর অপোজিট",
+      "nameEn": "Opposite Al Helal",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Al Helal Specialized Hospital, Mirpur, Dhaka"
+    },
+    "amtoli": {
+      "nameBn": "আমতলী",
+      "nameEn": "Amtoli",
+      "lat": 23.78517,
+      "lng": 90.39927,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Amtoli, Mohakhali, Dhaka"
+    },
+    "annex-building": {
+      "nameBn": "এনেক্স বিল্ডিং",
+      "nameEn": "Annex Building",
+      "lat": 23.73,
+      "lng": 90.4005,
+      "source": "manual",
+      "verified": false,
+      "aliases": []
+    },
+    "arambagh": {
+      "nameBn": "Arambagh",
+      "nameEn": "Arambagh",
+      "lat": 23.73201,
+      "lng": 90.42082,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Arambagh, Motijheel, Dhaka"
+    },
+    "asad-gate": {
+      "nameBn": "আসাদ গেট",
+      "nameEn": "Asad Gate",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Asad Gate, Dhaka"
+    },
+    "azampur": {
+      "nameBn": "আজমপুর",
+      "nameEn": "Azampur",
+      "lat": 23.86782,
+      "lng": 90.40005,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Azampur, Uttara, Dhaka"
+    },
+    "babubazar-bridge": {
+      "nameBn": "বাবুবাজার ব্রীজ",
+      "nameEn": "Babubazar Bridge",
+      "lat": 23.71217,
+      "lng": 90.40266,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Babubazar Bridge, Dhaka"
+    },
+    "bangla-college": {
+      "nameBn": "বাংলা কলেজ",
+      "nameEn": "Bangla College",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Government Bangla College, Dhaka"
+    },
+    "barabo": {
+      "nameBn": "বরাবর",
+      "nameEn": "Barabo",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Barabo, Rupganj, Narayanganj"
+    },
+    "baroicha": {
+      "nameBn": "বারৈচা",
+      "nameEn": "Baroicha",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Baraicha, Belabo, Narsingdi"
+    },
+    "basabo": {
+      "nameBn": "বাসাবো",
+      "nameEn": "Basabo",
+      "lat": 23.7409,
+      "lng": 90.429,
+      "source": "manual",
+      "verified": false,
+      "aliases": []
+    },
+    "basherpul": {
+      "nameBn": "বাঁশেরপুল",
+      "nameEn": "Basherpul",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Basherpul, Demra, Dhaka"
+    },
+    "bashtola": {
+      "nameBn": "বাঁশতলা",
+      "nameEn": "Bashtola",
+      "lat": 23.7944,
+      "lng": 90.42251,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Bashtola, Shahjadpur, Dhaka"
+    },
+    "bashundhara": {
+      "nameBn": "বসুন্ধরা",
+      "nameEn": "Bashundhara",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Bashundhara Residential Area, Dhaka"
+    },
+    "basila": {
+      "nameBn": "বসিলা",
+      "nameEn": "Basila",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Basila, Mohammadpur, Dhaka"
+    },
+    "belanagar": {
+      "nameBn": "বেলানগর",
+      "nameEn": "Belanagar",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Belanagar, Narsingdi"
+    },
+    "bhaberchar": {
+      "nameBn": "ভবেরচর",
+      "nameEn": "Bhaberchar",
+      "lat": 23.56137,
+      "lng": 90.65347,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Bhaberchar, Gazaria, Munshiganj"
+    },
+    "bhanga-press": {
+      "nameBn": "ভাংগা প্রেস",
+      "nameEn": "Bhanga Press",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Bhanga Press, Jatrabari, Dhaka"
+    },
+    "bhuigar": {
+      "nameBn": "ভুইগড়",
+      "nameEn": "Bhuigar",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Bhuigar, Narayanganj"
+    },
+    "bishmile": {
+      "nameBn": "বিশমাইল",
+      "nameEn": "Bishmile",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Bishmile, Savar"
+    },
+    "bishwa-road": {
+      "nameBn": "বিশ্বরোড",
+      "nameEn": "Bishwa Road",
+      "lat": 23.82117,
+      "lng": 90.41874,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Bishwa Road, Khilkhet, Dhaka"
+    },
+    "board-bazar": {
+      "nameBn": "বোর্ডবাজার",
+      "nameEn": "Board Bazar",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Board Bazar, Gazipur"
+    },
+    "boddho-mondir": {
+      "nameBn": "বৌদ্ধ মন্দির",
+      "nameEn": "Boddho Mondir",
+      "lat": 23.7343,
+      "lng": 90.4285,
+      "source": "manual",
+      "verified": false,
+      "aliases": [
+        "Buddhist Monastery"
+      ]
+    },
+    "borfa": {
+      "nameBn": "বরফা",
+      "nameEn": "Borfa",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Borfa, Rupganj, Narayanganj"
+    },
+    "borobari": {
+      "nameBn": "বড়বাড়ি",
+      "nameEn": "Borobari",
+      "lat": 23.93503,
+      "lng": 90.38644,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Borobari, Gazipur"
+    },
+    "burn-unit": {
+      "nameBn": "বার্ন ইউনিট",
+      "nameEn": "Burn Unit",
+      "lat": 23.7253,
+      "lng": 90.3978,
+      "source": "manual",
+      "verified": false,
+      "aliases": []
+    },
+    "central-library": {
+      "nameBn": "কেন্দ্রীয় লাইব্রেরি",
+      "nameEn": "Central Library",
+      "lat": 23.7336,
+      "lng": 90.3942,
+      "source": "manual",
+      "verified": false,
+      "aliases": []
+    },
+    "chashara": {
+      "nameBn": "চাষাঢ়া",
+      "nameEn": "Chashara",
+      "lat": 23.62513,
+      "lng": 90.4984,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Chashara, Narayanganj"
+    },
+    "chittagong-road": {
+      "nameBn": "চিটাগাং রোড",
+      "nameEn": "Chittagong Road",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [
+        "চিটাগাংরোড"
+      ],
+      "geocode": "Chittagong Road, Siddhirganj, Narayanganj"
+    },
+    "cholokotia-chowrasta": {
+      "nameBn": "চলকটিয়া চৌরাস্তা",
+      "nameEn": "Cholokotia Chowrasta",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": []
+    },
+    "chowdhury-para-adamjee": {
+      "nameBn": "চৌধুরী পাড়া",
+      "nameEn": "Chowdhury Para",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Chowdhury Para, Siddhirganj"
+    },
+    "cmb-savar": {
+      "nameBn": "সি এম বি",
+      "nameEn": "CMB (Savar)",
+      "lat": 23.87241,
+      "lng": 90.27319,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "CMB, Savar"
+    },
+    "college-gate-tongi": {
+      "nameBn": "কলেজগেইট",
+      "nameEn": "College Gate (Tongi)",
+      "lat": 23.91103,
+      "lng": 90.39815,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "College Gate, Tongi, Gazipur"
+    },
+    "curzon-hall": {
+      "nameBn": "কার্জন হল",
+      "nameEn": "Curzon Hall",
+      "lat": 23.7267,
+      "lng": 90.4019,
+      "source": "manual",
+      "verified": false,
+      "aliases": [
+        "CURZON HALL",
+        "কার্জন"
+      ]
+    },
+    "dayaganj": {
+      "nameBn": "দয়াগঞ্জ",
+      "nameEn": "Dayaganj",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Dayaganj, Dhaka"
+    },
+    "dhanmondi-15": {
+      "nameBn": "ধানমন্ডি ১৫",
+      "nameEn": "Dhanmondi 15",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [
+        "ধানমন্ডি ১৫ (কাকলী)",
+        "১৫ নাম্বার (বিএফসি)"
+      ],
+      "geocode": "Dhanmondi 15, Dhaka",
+      "hintEn": "Kakoli / BFC"
+    },
+    "dhanmondi-19": {
+      "nameBn": "ধানমন্ডি ১৯",
+      "nameEn": "Dhanmondi 19 (Abahani field)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [
+        "ধানমন্ডি ১৯ (আবাহনি মাঠ)"
+      ],
+      "geocode": "Abahani Field, Dhanmondi, Dhaka",
+      "hintBn": "আবাহনি মাঠ"
+    },
+    "dhanmondi-27": {
+      "nameBn": "ধানমন্ডি ২৭ যাত্রী ছাউনি",
+      "nameEn": "Dhanmondi 27 (shelter)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Dhanmondi 27, Dhaka"
+    },
+    "dholaipar": {
+      "nameBn": "ধোলাইপাড়",
+      "nameEn": "Dholaipar",
+      "lat": 23.70082,
+      "lng": 90.43603,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Dholaipar, Dhaka"
+    },
+    "doshtola": {
+      "nameBn": "দশতলা",
+      "nameEn": "Doshtola",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Doshtola, Siddhirganj"
+    },
+    "doyel-chottor": {
+      "nameBn": "দোয়েল চত্ত্বর",
+      "nameEn": "Doyel Chottor",
+      "lat": 23.7282,
+      "lng": 90.4007,
+      "source": "manual",
+      "verified": false,
+      "aliases": [
+        "দোয়েল চত্ত্বর (কার্জন)"
+      ]
+    },
+    "drmc": {
+      "nameBn": "ডিআরএমসি",
+      "nameEn": "DRMC",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [
+        "ডিআরএমসি (শুধু ৭টার বাস)"
+      ],
+      "geocode": "Dhaka Residential Model College",
+      "hintEn": "7 AM bus only",
+      "hintBn": "শুধু ৭টার বাস"
+    },
+    "du-campus": {
+      "nameBn": "ঢাবি ক্যাম্পাস",
+      "nameEn": "DU campus",
+      "lat": 23.7316,
+      "lng": 90.3963,
+      "source": "manual",
+      "verified": false,
+      "aliases": [
+        "ঢাবি",
+        "ক্যাম্পাস"
+      ]
+    },
+    "fulbaria-savar": {
+      "nameBn": "ফুলবাড়ীয়া",
+      "nameEn": "Fulbaria (Savar)",
+      "lat": 23.81266,
+      "lng": 90.25743,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Fulbaria, Savar"
+    },
+    "gabtoli": {
+      "nameBn": "গাবতলী",
+      "nameEn": "Gabtoli",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Gabtoli Bus Terminal, Dhaka"
+    },
+    "gausia-bridge": {
+      "nameBn": "গাউসিয়া ব্রীজ",
+      "nameEn": "Gausia Bridge",
+      "lat": 23.78516,
+      "lng": 90.56531,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Gausia, Rupganj, Narayanganj"
+    },
+    "gazipur-bypass": {
+      "nameBn": "বাইপাস",
+      "nameEn": "Bypass (Gazipur)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Bypass, Gazipur"
+    },
+    "gazipur-chowrasta": {
+      "nameBn": "চৌরাস্তা",
+      "nameEn": "Gazipur Chowrasta",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Gazipur Chowrasta"
+    },
+    "genda": {
+      "nameBn": "গেন্ডা",
+      "nameEn": "Genda",
+      "lat": 23.8339,
+      "lng": 90.25898,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Genda, Savar"
+    },
+    "golakata": {
+      "nameBn": "গলাকাটা",
+      "nameEn": "Golakata",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Golakata, Demra"
+    },
+    "golapbag": {
+      "nameBn": "গোলাপবাগ",
+      "nameEn": "Golapbag",
+      "lat": 23.7135,
+      "lng": 90.433,
+      "source": "manual",
+      "verified": false,
+      "aliases": []
+    },
+    "gorostan-fatullah": {
+      "nameBn": "গোরস্তান",
+      "nameEn": "Gorostan",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": []
+    },
+    "graphic-arts-institute": {
+      "nameBn": "গ্রাফিক্স কলেজ",
+      "nameEn": "Graphic Arts Institute",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Graphic Arts Institute, Mohammadpur, Dhaka"
+    },
+    "gudaraghat": {
+      "nameBn": "গুদারাঘাট",
+      "nameEn": "Gudaraghat",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Gudaraghat, Gulshan, Dhaka"
+    },
+    "gulshan-1": {
+      "nameBn": "গুলশান ১",
+      "nameEn": "Gulshan 1",
+      "lat": 23.77998,
+      "lng": 90.41536,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Gulshan 1, Dhaka"
+    },
+    "hajipara-pump": {
+      "nameBn": "হাজীপাড়া পেট্রোল পাম্প",
+      "nameEn": "Hajipara Petrol Pump",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Hajipara, Rampura, Dhaka"
+    },
+    "hasara-college-gate": {
+      "nameBn": "হাসাড়া কলেজ গেট",
+      "nameEn": "Hasara College Gate",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Hasara, Sreenagar, Munshiganj"
+    },
+    "hasara-school-gate": {
+      "nameBn": "হাসাড়া স্কুল গেট",
+      "nameEn": "Hasara School Gate",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Hasara, Sreenagar, Munshiganj"
+    },
+    "hossain-market": {
+      "nameBn": "হোসেন মার্কেট",
+      "nameEn": "Hossain Market",
+      "lat": 23.78347,
+      "lng": 90.42605,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Hossain Market, Badda, Dhaka"
+    },
+    "house-building": {
+      "nameBn": "হাউজবিল্ডিং",
+      "nameEn": "House Building",
+      "lat": 23.87483,
+      "lng": 90.40069,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "House Building, Uttara, Dhaka"
+    },
+    "ideal-school": {
+      "nameBn": "Ideal School & College gate",
+      "nameEn": "Ideal School & College gate",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Ideal School and College, Motijheel, Dhaka"
+    },
+    "idrakpur": {
+      "nameBn": "ইদ্রাকপুর",
+      "nameEn": "Idrakpur",
+      "lat": 23.54733,
+      "lng": 90.53401,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Idrakpur Fort, Munshiganj"
+    },
+    "iet-school": {
+      "nameBn": "আই. ই. টি স্কুল",
+      "nameEn": "Adamjee IET School",
+      "lat": 23.67351,
+      "lng": 90.51845,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Adamjee Nagar, Narayanganj"
+    },
+    "iml": {
+      "nameBn": "আইএমএল",
+      "nameEn": "IML",
+      "lat": 23.7344,
+      "lng": 90.3907,
+      "source": "manual",
+      "verified": false,
+      "aliases": [
+        "Institute of Modern Languages"
+      ]
+    },
+    "itakhola": {
+      "nameBn": "ইটাখোলা",
+      "nameEn": "Itakhola",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Itakhola, Narsingdi"
+    },
+    "jalkuri": {
+      "nameBn": "জালকুড়ি",
+      "nameEn": "Jalkuri",
+      "lat": 23.66285,
+      "lng": 90.48988,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Jalkuri, Narayanganj"
+    },
+    "jasimuddin": {
+      "nameBn": "জসিমউদ্দিন",
+      "nameEn": "Jasimuddin",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Jasimuddin, Uttara, Dhaka"
+    },
+    "jatrabari": {
+      "nameBn": "যাত্রাবাড়ী",
+      "nameEn": "Jatrabari",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Jatrabari, Dhaka"
+    },
+    "jaulapar": {
+      "nameBn": "জাউলাপার",
+      "nameEn": "Jaulapar",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Jaulapara, Siddhirganj"
+    },
+    "jigatola": {
+      "nameBn": "জিগাতলা",
+      "nameEn": "Jigatola",
+      "lat": 23.73803,
+      "lng": 90.37199,
+      "source": "osm",
+      "verified": false,
+      "aliases": [
+        "জিগাতলা (এক্সট্যাসি শোরুমের সামনে)"
+      ],
+      "geocode": "Jigatala, Dhaka",
+      "hintEn": "In front of Ecstasy showroom"
+    },
+    "jurain": {
+      "nameBn": "জুরাইন",
+      "nameEn": "Jurain",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Jurain, Dhaka"
+    },
+    "kadamtoli-keraniganj": {
+      "nameBn": "কদমতলী চৌরাস্তা",
+      "nameEn": "Kadamtoli Chowrasta",
+      "lat": 23.70216,
+      "lng": 90.3979,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Kadamtali, Keraniganj"
+    },
+    "kajla": {
+      "nameBn": "কাজলা",
+      "nameEn": "Kajla",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Kajla, Jatrabari, Dhaka"
+    },
+    "kalir-bazar": {
+      "nameBn": "কালীরবাজার",
+      "nameEn": "Kalir Bazar",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Kalir Bazar, Narayanganj"
+    },
+    "kamalapur": {
+      "nameBn": "Kamalapur",
+      "nameEn": "Kamalapur",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Kamalapur Railway Station, Dhaka"
+    },
+    "kanchpur": {
+      "nameBn": "কাঁচপুর",
+      "nameEn": "Kanchpur",
+      "lat": 23.7034,
+      "lng": 90.52605,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Kanchpur, Narayanganj"
+    },
+    "kawla": {
+      "nameBn": "কাওলা",
+      "nameEn": "Kawla",
+      "lat": 23.84596,
+      "lng": 90.41728,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Kawla, Dhaka"
+    },
+    "kazipara": {
+      "nameBn": "কাজীপাড়া",
+      "nameEn": "Kazipara",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Kazipara, Mirpur, Dhaka"
+    },
+    "kazipara-overbridge": {
+      "nameBn": "কাজীপাড়া ওভারব্রীজ",
+      "nameEn": "Kazipara Overbridge",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Kazipara, Mirpur, Dhaka"
+    },
+    "khana-stand": {
+      "nameBn": "খানা স্ট্যান্ড",
+      "nameEn": "Khana Stand",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": []
+    },
+    "khilgaon-police-fari": {
+      "nameBn": "খিলগাঁও পুলিশ ফাঁড়ি",
+      "nameEn": "Khilgaon Police Fari",
+      "lat": 23.7495,
+      "lng": 90.4235,
+      "source": "manual",
+      "verified": false,
+      "aliases": [
+        "খিলগাও পুলিশ ফাঁড়ি"
+      ]
+    },
+    "khilgaon-railgate": {
+      "nameBn": "খিলগাঁও রেলগেট",
+      "nameEn": "Khilgaon Railgate",
+      "lat": 23.7469,
+      "lng": 90.4206,
+      "source": "manual",
+      "verified": false,
+      "aliases": []
+    },
+    "khilkhet": {
+      "nameBn": "খিলক্ষেত",
+      "nameEn": "Khilkhet",
+      "lat": 23.83513,
+      "lng": 90.43511,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Khilkhet, Dhaka"
+    },
+    "kochukhet": {
+      "nameBn": "কচুক্ষেত",
+      "nameEn": "Kochukhet",
+      "lat": 23.79663,
+      "lng": 90.38958,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Kochukhet, Dhaka"
+    },
+    "kola-bhaban": {
+      "nameBn": "কলা ভবন",
+      "nameEn": "Arts Building (Kola Bhaban)",
+      "lat": 23.7346,
+      "lng": 90.392,
+      "source": "manual",
+      "verified": false,
+      "aliases": []
+    },
+    "konabari": {
+      "nameBn": "কোনাবাড়ি",
+      "nameEn": "Konabari",
+      "lat": 24.00313,
+      "lng": 90.32165,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Konabari, Gazipur"
+    },
+    "konapara": {
+      "nameBn": "কোনাপাড়া",
+      "nameEn": "Konapara",
+      "lat": 23.7169,
+      "lng": 90.46835,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Konapara, Demra, Dhaka"
+    },
+    "koychhapara-college-gate": {
+      "nameBn": "কয়ছাপাড়া কলেজ গেট",
+      "nameEn": "Koychhapara College Gate",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": []
+    },
+    "koychhapara-toll-plaza": {
+      "nameBn": "কয়ছাপাড়া টোল প্লাজা",
+      "nameEn": "Koychhapara Toll Plaza",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": []
+    },
+    "kurmitola": {
+      "nameBn": "কুর্মিটোলা",
+      "nameEn": "Kurmitola",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Kurmitola, Dhaka"
+    },
+    "link-road-badda": {
+      "nameBn": "লিংক রোড",
+      "nameEn": "Link Road (Badda)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Badda Link Road, Dhaka"
+    },
+    "madanpur": {
+      "nameBn": "মদনপুর",
+      "nameEn": "Madanpur",
+      "lat": 23.6097,
+      "lng": 90.51941,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Madanpur, Bandar, Narayanganj"
+    },
+    "madhabdi": {
+      "nameBn": "মাধবদী",
+      "nameEn": "Madhabdi",
+      "lat": 23.8545,
+      "lng": 90.67432,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Madhabdi, Narsingdi"
+    },
+    "maleker-bari": {
+      "nameBn": "মালেকের বাড়ি",
+      "nameEn": "Maleker Bari",
+      "lat": 23.96619,
+      "lng": 90.37996,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Maleker Bari, Gazipur"
+    },
+    "malibagh": {
+      "nameBn": "Malibagh",
+      "nameEn": "Malibagh",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Malibagh, Dhaka"
+    },
+    "malibagh-community-center": {
+      "nameBn": "মালিবাগ কমিউনিটি সেন্টার",
+      "nameEn": "Malibagh Community Center",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Malibagh, Dhaka"
+    },
+    "manik-nogor": {
+      "nameBn": "মানিক নগর",
+      "nameEn": "Manik Nogor",
+      "lat": 23.7215,
+      "lng": 90.433,
+      "source": "manual",
+      "verified": false,
+      "aliases": [
+        "Manik Nagar"
+      ]
+    },
+    "matuail": {
+      "nameBn": "মাতুয়াইল",
+      "nameEn": "Matuail",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Matuail, Dhaka"
+    },
+    "mawa-chowrasta": {
+      "nameBn": "মাওয়া চৌরাস্তা",
+      "nameEn": "Mawa Chowrasta",
+      "lat": 23.4733,
+      "lng": 90.26895,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Mawa, Louhajang, Munshiganj"
+    },
+    "mawa-ghat": {
+      "nameBn": "মাওয়া ঘাট",
+      "nameEn": "Mawa Ghat",
+      "lat": 23.4733,
+      "lng": 90.26895,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Mawa, Louhajang, Munshiganj"
+    },
+    "mili-super-market": {
+      "nameBn": "মিলি সুপার মার্কেট",
+      "nameEn": "Mili Super Market",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Mili Super Market, Mirpur, Dhaka"
+    },
+    "mir-hajirbag": {
+      "nameBn": "মীর হাজীরবাগ",
+      "nameEn": "Mir Hajirbag",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Mir Hajirbag, Dhaka"
+    },
+    "mirpur-1": {
+      "nameBn": "মিরপুর-১",
+      "nameEn": "Mirpur 1",
+      "lat": 23.79829,
+      "lng": 90.35367,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Mirpur 1, Dhaka"
+    },
+    "mirpur-10": {
+      "nameBn": "মিরপুর ১০",
+      "nameEn": "Mirpur 10",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [
+        "১০ নম্বর (শাহজালাল ইসলামী ব্যাংকের পরে)"
+      ],
+      "geocode": "Mirpur 10, Dhaka",
+      "hintEn": "After Shahjalal Islami Bank",
+      "hintBn": "শাহজালাল ইসলামী ব্যাংকের পরে"
+    },
+    "mirpur-10-overbridge": {
+      "nameBn": "মিরপুর ১০ ওভারব্রিজ",
+      "nameEn": "Mirpur 10 Overbridge",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [
+        "১০ নম্বর ওভার ব্রীজ"
+      ],
+      "geocode": "Mirpur 10, Dhaka"
+    },
+    "mirpur-11-5": {
+      "nameBn": "মিরপুর-১১.৩০",
+      "nameEn": "Mirpur 11.5",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Mirpur 11, Dhaka"
+    },
+    "mirpur-12": {
+      "nameBn": "মিরপুর-১২",
+      "nameEn": "Mirpur 12",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Mirpur 12, Dhaka"
+    },
+    "mirpur-13": {
+      "nameBn": "মিরপুর ১৩",
+      "nameEn": "Mirpur 13",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [
+        "১৩ নম্বর"
+      ],
+      "geocode": "Mirpur 13, Dhaka"
+    },
+    "mirpur-14": {
+      "nameBn": "মিরপুর ১৪",
+      "nameEn": "Mirpur 14",
+      "lat": 23.79843,
+      "lng": 90.38716,
+      "source": "osm",
+      "verified": false,
+      "aliases": [
+        "১৪ নম্বর"
+      ],
+      "geocode": "Mirpur 14, Dhaka"
+    },
+    "mirpur-2": {
+      "nameBn": "মিরপুর-২",
+      "nameEn": "Mirpur 2",
+      "lat": 23.80634,
+      "lng": 90.35703,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Mirpur 2, Dhaka"
+    },
+    "mirpur-6": {
+      "nameBn": "মিরপুর-৬",
+      "nameEn": "Mirpur 6",
+      "lat": 23.81072,
+      "lng": 90.36419,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Mirpur 6, Dhaka"
+    },
+    "mirpur-panir-tanki": {
+      "nameBn": "পানির ট্যাংকি",
+      "nameEn": "Panir Tanki (Mirpur)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": []
+    },
+    "moddho-badda": {
+      "nameBn": "মধ্য বাড্ডা",
+      "nameEn": "Moddho Badda",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Middle Badda, Dhaka"
+    },
+    "mograpara": {
+      "nameBn": "মোগড়াপাড়া",
+      "nameEn": "Mograpara",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Mograpara, Sonargaon"
+    },
+    "mohakhali": {
+      "nameBn": "মহাখালী",
+      "nameEn": "Mohakhali",
+      "lat": 23.77991,
+      "lng": 90.40832,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Mohakhali, Dhaka"
+    },
+    "mohammadpur-bus-stand": {
+      "nameBn": "মোহাম্মদপুর বাসস্ট্যান্ড",
+      "nameEn": "Mohammadpur Bus Stand",
+      "lat": 23.75699,
+      "lng": 90.36174,
+      "source": "osm",
+      "verified": false,
+      "aliases": [
+        "বাস স্ট্যান্ড"
+      ],
+      "geocode": "Mohammadpur Bus Stand, Dhaka"
+    },
+    "mohammadpur-club-park": {
+      "nameBn": "মোহাম্মদপুর ক্লাব পার্ক",
+      "nameEn": "Mohammadpur Club Park",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": []
+    },
+    "mohammadpur-townhall": {
+      "nameBn": "টাউনহল",
+      "nameEn": "Mohammadpur Town Hall",
+      "lat": 23.75996,
+      "lng": 90.36618,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Town Hall, Mohammadpur, Dhaka"
+    },
+    "moitree-counter": {
+      "nameBn": "মৈত্রী কাউন্টার",
+      "nameEn": "Moitree Counter",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": []
+    },
+    "mol-chottor": {
+      "nameBn": "মল চত্ত্বর",
+      "nameEn": "Mol Chottor",
+      "lat": 23.7339,
+      "lng": 90.3947,
+      "source": "manual",
+      "verified": false,
+      "aliases": [
+        "মলচত্বর",
+        "মল চত্বর",
+        "MOLL CHATTAR"
+      ]
+    },
+    "motahar-bhaban": {
+      "nameBn": "মোতাহার হোসেন ভবন",
+      "nameEn": "Qazi Motahar Hossain Building",
+      "lat": 23.729,
+      "lng": 90.399,
+      "source": "manual",
+      "verified": false,
+      "aliases": []
+    },
+    "mouchak": {
+      "nameBn": "Mouchak",
+      "nameEn": "Mouchak",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Mouchak, Dhaka"
+    },
+    "mouchak-siddhirganj": {
+      "nameBn": "মৌচাক",
+      "nameEn": "Mouchak (Siddhirganj)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Mouchak, Siddhirganj, Narayanganj"
+    },
+    "mugda-garments": {
+      "nameBn": "মুগদা গার্মেন্টস",
+      "nameEn": "Mugda Garments",
+      "lat": 23.7285,
+      "lng": 90.432,
+      "source": "manual",
+      "verified": false,
+      "aliases": []
+    },
+    "mugda-highway": {
+      "nameBn": "মুগদা হাইওয়ে",
+      "nameEn": "Mugda Highway",
+      "lat": 23.73,
+      "lng": 90.434,
+      "source": "manual",
+      "verified": false,
+      "aliases": []
+    },
+    "mugda-medical": {
+      "nameBn": "মুগদা মেডিকেল",
+      "nameEn": "Mugda Medical",
+      "lat": 23.7312,
+      "lng": 90.4305,
+      "source": "manual",
+      "verified": false,
+      "aliases": []
+    },
+    "mugda-stadium": {
+      "nameBn": "মুগদা স্টেডিয়াম",
+      "nameEn": "Mugda Stadium",
+      "lat": 23.727,
+      "lng": 90.437,
+      "source": "manual",
+      "verified": false,
+      "aliases": []
+    },
+    "muktarpur": {
+      "nameBn": "মুক্তারপুর",
+      "nameEn": "Muktarpur",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Muktarpur, Munshiganj"
+    },
+    "nabinagar-joya": {
+      "nameBn": "নবীনগর জয়া",
+      "nameEn": "Nabinagar Joya",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Nabinagar, Savar"
+    },
+    "nabinagar-jurain": {
+      "nameBn": "নবীনগর",
+      "nameEn": "Nabinagar (Jurain)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Nabinagar, Jurain, Dhaka"
+    },
+    "nabinagar-savar": {
+      "nameBn": "সাভার / নবীনগর",
+      "nameEn": "Nabinagar (Savar)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Nabinagar, Savar"
+    },
+    "nabisco": {
+      "nameBn": "নাবিস্কো",
+      "nameEn": "Nabisco",
+      "lat": 23.76926,
+      "lng": 90.40122,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Nabisco, Tejgaon, Dhaka"
+    },
+    "nandirpara": {
+      "nameBn": "নন্দিরপাড়া",
+      "nameEn": "Nandirpara",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": []
+    },
+    "narayanganj": {
+      "nameBn": "নারায়ণগঞ্জ",
+      "nameEn": "Narayanganj",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Narayanganj"
+    },
+    "narayanganj-2-gate": {
+      "nameBn": "২ নম্বর গেট",
+      "nameEn": "No. 2 Gate (Narayanganj)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": []
+    },
+    "narayanganj-dc-office": {
+      "nameBn": "জেলা প্রশাসন",
+      "nameEn": "DC Office (Narayanganj)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Deputy Commissioner Office, Narayanganj"
+    },
+    "narayanganj-stadium": {
+      "nameBn": "স্টেডিয়াম",
+      "nameEn": "Stadium (Narayanganj)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Khan Saheb Osman Ali Stadium, Fatullah"
+    },
+    "narayanganj-upazila": {
+      "nameBn": "উপজেলা",
+      "nameEn": "Upazila (Narayanganj)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Narayanganj Sadar Upazila"
+    },
+    "nilkhet": {
+      "nameBn": "নীলক্ষেত মোড়",
+      "nameEn": "Nilkhet Mor",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Nilkhet, Dhaka"
+    },
+    "nimtoli-sirajdikhan": {
+      "nameBn": "নিমতলী",
+      "nameEn": "Nimtoli",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Nimtoli, Sirajdikhan, Munshiganj"
+    },
+    "notun-bazar": {
+      "nameBn": "নতুন বাজার",
+      "nameEn": "Notun Bazar",
+      "lat": 23.7977,
+      "lng": 90.42354,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Notun Bazar, Dhaka"
+    },
+    "nurjahan-road": {
+      "nameBn": "নূরজাহান রোড",
+      "nameEn": "Nurjahan Road",
+      "lat": 23.76053,
+      "lng": 90.3607,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Nurjahan Road, Mohammadpur, Dhaka"
+    },
+    "olain": {
+      "nameBn": "ওলাইন",
+      "nameEn": "Olain",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": []
+    },
+    "panchabati": {
+      "nameBn": "পঞ্চবটি",
+      "nameEn": "Panchabati",
+      "lat": 23.63299,
+      "lng": 90.47548,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Panchabati, Fatullah, Narayanganj"
+    },
+    "panchdona": {
+      "nameBn": "পাঁচদোনা",
+      "nameEn": "Panchdona",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Panchdona, Narsingdi"
+    },
+    "pathantoli": {
+      "nameBn": "পাঠানটোলি",
+      "nameEn": "Pathantoli",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Pathantoli, Narayanganj"
+    },
+    "police-college": {
+      "nameBn": "পুলিশ কলেজ",
+      "nameEn": "Police College",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": []
+    },
+    "police-staff-college": {
+      "nameBn": "পুলিশ স্টাফ কলেজ",
+      "nameEn": "Police Staff College",
+      "lat": 23.80219,
+      "lng": 90.38117,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Police Staff College, Mirpur, Dhaka"
+    },
+    "postogola": {
+      "nameBn": "পোস্তগোলা",
+      "nameEn": "Postogola",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Postogola, Dhaka"
+    },
+    "pulpar": {
+      "nameBn": "পুলপাড়",
+      "nameEn": "Pulpar",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Pulpar, Mirpur, Dhaka"
+    },
+    "purinda": {
+      "nameBn": "পুরিন্দা",
+      "nameEn": "Purinda",
+      "lat": 23.84629,
+      "lng": 90.62931,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Purinda, Araihazar, Narayanganj"
+    },
+    "rajarbagh": {
+      "nameBn": "Rajarbagh",
+      "nameEn": "Rajarbagh",
+      "lat": 23.73826,
+      "lng": 90.41758,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Rajarbagh, Dhaka"
+    },
+    "rajendrapur-keraniganj": {
+      "nameBn": "রাজেন্দ্রপুর",
+      "nameEn": "Rajendrapur (Keraniganj)",
+      "lat": 23.6636,
+      "lng": 90.39171,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Rajendrapur, Keraniganj"
+    },
+    "rampura-bazar": {
+      "nameBn": "রামপুরা বাজার",
+      "nameEn": "Rampura Bazar",
+      "lat": 23.76024,
+      "lng": 90.41862,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Rampura Bazar, Dhaka"
+    },
+    "rampura-tv": {
+      "nameBn": "রামপুরা টিভি সেন্টার",
+      "nameEn": "Rampura TV Center",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Rampura TV Center, Dhaka"
+    },
+    "ranimahal": {
+      "nameBn": "রানীমহল",
+      "nameEn": "Ranimahal",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Rani Mahal, Demra, Dhaka"
+    },
+    "rayerbag": {
+      "nameBn": "রায়েরবাগ",
+      "nameEn": "Rayerbag",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Rayer Bag, Dhaka"
+    },
+    "roni-market": {
+      "nameBn": "রনি মার্কেট",
+      "nameEn": "Roni Market",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Roni Market, Narayanganj"
+    },
+    "saddam-market": {
+      "nameBn": "সাদ্দাম মার্কেট",
+      "nameEn": "Saddam Market",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Saddam Market, Matuail, Dhaka"
+    },
+    "sahepratap": {
+      "nameBn": "সাহেপ্রতাপ",
+      "nameEn": "Sahepratap",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Sahepratap, Narsingdi"
+    },
+    "salimullah-road": {
+      "nameBn": "সলিমউল্লাহ রোড",
+      "nameEn": "Salimullah Road",
+      "lat": 23.75882,
+      "lng": 90.3635,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Salimullah Road, Mohammadpur, Dhaka"
+    },
+    "sanarpar": {
+      "nameBn": "সানারপাড়",
+      "nameEn": "Sanarpar",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Sanarpar, Siddhirganj"
+    },
+    "sarulia-bazar": {
+      "nameBn": "সারুলিয়া বাজার",
+      "nameEn": "Sarulia Bazar",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Sarulia, Demra, Dhaka"
+    },
+    "sau-second-gate": {
+      "nameBn": "শেরে বাংলা কৃষি বিশ্ববিদ্যালয় সেকেন্ড গেট",
+      "nameEn": "Sher-e-Bangla Agricultural University 2nd gate",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Sher-e-Bangla Agricultural University, Dhaka"
+    },
+    "savar-bus-stand": {
+      "nameBn": "সাভার স্ট্যান্ড",
+      "nameEn": "Savar Bus Stand",
+      "lat": 23.84571,
+      "lng": 90.25664,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Savar Bus Stand, Savar"
+    },
+    "senate": {
+      "nameBn": "সিনেট",
+      "nameEn": "Senate Bhaban",
+      "lat": 23.7318,
+      "lng": 90.3984,
+      "source": "manual",
+      "verified": false,
+      "aliases": [
+        "Senate"
+      ]
+    },
+    "shahid-minar": {
+      "nameBn": "শহীদ মিনার",
+      "nameEn": "Shahid Minar",
+      "lat": 23.727,
+      "lng": 90.3968,
+      "source": "manual",
+      "verified": false,
+      "aliases": []
+    },
+    "shahjadpur": {
+      "nameBn": "শাহজাদপুর",
+      "nameEn": "Shahjadpur",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Shahjadpur, Dhaka"
+    },
+    "shankar": {
+      "nameBn": "শংকর",
+      "nameEn": "Shankar",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Shankar, Dhanmondi, Dhaka"
+    },
+    "sheora": {
+      "nameBn": "শ্যাওড়া",
+      "nameEn": "Sheora",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Sheora, Cantonment, Dhaka"
+    },
+    "shewrapara": {
+      "nameBn": "শেওড়াপাড়া",
+      "nameEn": "Shewrapara",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Shewrapara, Mirpur, Dhaka"
+    },
+    "shewrapara-bus-stand": {
+      "nameBn": "শেওড়াপাড়া বাসস্ট্যান্ড",
+      "nameEn": "Shewrapara Bus Stand",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [
+        "শেওড়াপাড়া বাসস্ট্যান্ড (পুলিশ বক্সের পাশে)"
+      ],
+      "geocode": "Shewrapara, Mirpur, Dhaka",
+      "hintEn": "Next to the police box",
+      "hintBn": "পুলিশ বক্সের পাশে"
+    },
+    "shewrapara-technical": {
+      "nameBn": "শেওড়াপাড়া টেকনিক্যাল",
+      "nameEn": "Shewrapara Technical",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Shewrapara, Mirpur, Dhaka"
+    },
+    "shibbari": {
+      "nameBn": "শিববাড়ি",
+      "nameEn": "Shibbari",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Shibbari, Gazipur"
+    },
+    "shibu-market": {
+      "nameBn": "শিবু মার্কেট",
+      "nameEn": "Shibu Market",
+      "lat": 23.64411,
+      "lng": 90.49348,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Shibu Market, Fatullah, Narayanganj"
+    },
+    "shologhor": {
+      "nameBn": "ষোলঘর",
+      "nameEn": "Shologhor",
+      "lat": 23.55815,
+      "lng": 90.29919,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Shologhar, Sreenagar, Munshiganj"
+    },
+    "shonir-akhra": {
+      "nameBn": "শনির আখড়া",
+      "nameEn": "Shonir Akhra",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Shonir Akhra, Dhaka"
+    },
+    "shyamoli": {
+      "nameBn": "শ্যামলী",
+      "nameEn": "Shyamoli",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Shyamoli, Dhaka"
+    },
+    "siddhirganj": {
+      "nameBn": "সিদ্ধিরগঞ্জ",
+      "nameEn": "Siddhirganj",
+      "lat": 23.68497,
+      "lng": 90.516,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Siddhirganj, Narayanganj"
+    },
+    "siddhirganj-power-house": {
+      "nameBn": "পাওয়ার হাউস",
+      "nameEn": "Power House",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Siddhirganj Power Station"
+    },
+    "signboard-ctg": {
+      "nameBn": "সাইনবোর্ড",
+      "nameEn": "Signboard (Narayanganj road)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Signboard, Siddhirganj, Narayanganj"
+    },
+    "signboard-gazipur": {
+      "nameBn": "সাইনবোর্ড",
+      "nameEn": "Signboard (Gazipur)",
+      "lat": 23.95395,
+      "lng": 90.38228,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Signboard, Gazipur"
+    },
+    "somaspur": {
+      "nameBn": "সমাসপুর",
+      "nameEn": "Somaspur",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Samaspur, Louhajang, Munshiganj"
+    },
+    "sonbari": {
+      "nameBn": "সনবাড়ি",
+      "nameEn": "Sonbari",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": []
+    },
+    "sreenagar-bhejgaon": {
+      "nameBn": "শ্রীনগর ভেজগাঁও",
+      "nameEn": "Sreenagar Bhejgaon",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Sreenagar, Munshiganj"
+    },
+    "sreenagar-ferighat": {
+      "nameBn": "শ্রীনগর ফেরিঘাট",
+      "nameEn": "Sreenagar Ferighat",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Sreenagar, Munshiganj"
+    },
+    "staff-quarter-demra": {
+      "nameBn": "স্টাফকোয়াটার",
+      "nameEn": "Staff Quarter (Demra)",
+      "lat": 23.71983,
+      "lng": 90.49046,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Staff Quarter, Demra, Dhaka"
+    },
+    "star-kabab": {
+      "nameBn": "স্টার কাবাব",
+      "nameEn": "Star Kabab",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Star Kabab, Dhanmondi, Dhaka"
+    },
+    "suvastu": {
+      "nameBn": "সুবাস্তু",
+      "nameEn": "Suvastu",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Suvastu, Shahjadpur, Dhaka"
+    },
+    "taltola": {
+      "nameBn": "তালতলা",
+      "nameEn": "Taltola",
+      "lat": 23.78237,
+      "lng": 90.37833,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Taltola, Agargaon, Dhaka"
+    },
+    "tatibazar": {
+      "nameBn": "তাঁতীবাজার",
+      "nameEn": "Tatibazar",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Tanti Bazar, Dhaka"
+    },
+    "tb-gate": {
+      "nameBn": "টিবি গেইট",
+      "nameEn": "TB Gate",
+      "lat": 23.77932,
+      "lng": 90.40914,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "TB Gate, Mohakhali, Dhaka"
+    },
+    "technical-mor": {
+      "nameBn": "টেকনিক্যাল",
+      "nameEn": "Technical Mor",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Technical Mor, Darussalam, Dhaka"
+    },
+    "tikatuli": {
+      "nameBn": "টিকাটুলী",
+      "nameEn": "Tikatuli",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [
+        "টিকাটুলী (ফ্লাইওভার)"
+      ],
+      "geocode": "Tikatuli, Dhaka"
+    },
+    "tongi-bazar": {
+      "nameBn": "টঙ্গী বাজার",
+      "nameEn": "Tongi Bazar",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Tongi Bazar, Gazipur"
+    },
+    "tongi-station-road": {
+      "nameBn": "স্টেশনরোড",
+      "nameEn": "Station Road (Tongi)",
+      "lat": 23.89199,
+      "lng": 90.40228,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Station Road, Tongi"
+    },
+    "tsc": {
+      "nameBn": "টিএসসি",
+      "nameEn": "TSC",
+      "lat": 23.7322,
+      "lng": 90.3958,
+      "source": "manual",
+      "verified": false,
+      "aliases": []
+    },
+    "uttar-badda": {
+      "nameBn": "উত্তর বাড্ডা",
+      "nameEn": "Uttar Badda",
+      "lat": 23.7857,
+      "lng": 90.42561,
+      "source": "osm",
+      "verified": false,
+      "aliases": [],
+      "geocode": "Uttar Badda, Dhaka"
+    },
+    "vc-chottor": {
+      "nameBn": "ভিসি চত্বর",
+      "nameEn": "VC Chottor",
+      "lat": 23.7337,
+      "lng": 90.3929,
+      "source": "manual",
+      "verified": false,
+      "aliases": [
+        "ভিসি চত্ত্বর",
+        "VC Chattar"
+      ]
+    },
+    "wireless-moghbazar": {
+      "nameBn": "Wireless",
+      "nameEn": "Wireless (Moghbazar)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Wireless Gate, Moghbazar, Dhaka"
+    },
+    "wireless-mohakhali": {
+      "nameBn": "ওয়্যারলেস",
+      "nameEn": "Wireless Gate (Mohakhali)",
+      "lat": null,
+      "lng": null,
+      "source": null,
+      "verified": false,
+      "aliases": [],
+      "geocode": "Wireless Gate, Mohakhali, Dhaka"
+    }
   },
-
   "buses": [
     {
       "id": "srabon",
@@ -43,31 +2129,127 @@
       "nameBn": "শ্রাবন",
       "route": "Curzon Hall ↔ Mugdapara",
       "lastUpdated": "~5 months before Dec 2026",
-      "stops": {
-        "up": ["Golapbag", "Manik Nogor", "Mugda Stadium", "Mugda Garments", "Mugda Highway", "Mugda Medical", "Boddho Mondir", "Basabo", "Khilgaon Railgate", "Khilgaon Police Fari", "Burn Unit", "Shahid Minar", "TSC", "IML", "VC Chottor"],
-        "down": ["VC Chottor", "IML", "TSC", "Shahid Minar", "Burn Unit", "Khilgaon Police Fari", "Khilgaon Railgate", "Basabo", "Boddho Mondir", "Mugda Medical", "Mugda Highway", "Mugda Garments", "Mugda Stadium", "Manik Nogor", "Golapbag"]
-      },
       "stopsNote": "The poster lists the stops but not their exact order along the road; this order is inferred from geography.",
+      "stops": {
+        "up": [
+          "golapbag",
+          "manik-nogor",
+          "mugda-stadium",
+          "mugda-garments",
+          "mugda-highway",
+          "mugda-medical",
+          "boddho-mondir",
+          "basabo",
+          "khilgaon-railgate",
+          "khilgaon-police-fari",
+          "burn-unit",
+          "shahid-minar",
+          "tsc",
+          "iml",
+          "vc-chottor"
+        ],
+        "down": [
+          "vc-chottor",
+          "iml",
+          "tsc",
+          "shahid-minar",
+          "burn-unit",
+          "khilgaon-police-fari",
+          "khilgaon-railgate",
+          "basabo",
+          "boddho-mondir",
+          "mugda-medical",
+          "mugda-highway",
+          "mugda-garments",
+          "mugda-stadium",
+          "manik-nogor",
+          "golapbag"
+        ]
+      },
       "trips": [
-        { "dir": "up", "time": "07:00", "from": "Mugda Stadium" },
-        { "dir": "up", "time": "07:20", "from": "Mugda Stadium" },
-        { "dir": "up", "time": "07:55", "from": "Mugda Garments" },
-        { "dir": "up", "time": "08:15", "from": "Mugda Stadium" },
-        { "dir": "up", "time": "09:00", "from": "Mugda Stadium" },
-        { "dir": "up", "time": "10:00", "from": "Mugda Stadium" },
-        { "dir": "up", "time": "10:30", "from": "Mugda Stadium" },
-        { "dir": "down", "time": "12:15", "from": "VC Chottor", "note": "Returns to campus" },
-        { "dir": "down", "time": "13:30", "from": "VC Chottor" },
-        { "dir": "down", "time": "14:20", "from": "VC Chottor" },
-        { "dir": "down", "time": "15:00", "from": "VC Chottor" },
-        { "dir": "down", "time": "15:40", "from": "VC Chottor" },
-        { "dir": "down", "time": "16:30", "from": "VC Chottor" },
-        { "dir": "down", "time": "17:00", "from": "VC Chottor" },
-        { "dir": "down", "time": "17:30", "from": "VC Chottor" },
-        { "dir": "down", "time": "20:00", "from": "VC Chottor" }
+        {
+          "dir": "up",
+          "time": "07:00",
+          "from": "mugda-stadium"
+        },
+        {
+          "dir": "up",
+          "time": "07:20",
+          "from": "mugda-stadium"
+        },
+        {
+          "dir": "up",
+          "time": "07:55",
+          "from": "mugda-garments"
+        },
+        {
+          "dir": "up",
+          "time": "08:15",
+          "from": "mugda-stadium"
+        },
+        {
+          "dir": "up",
+          "time": "09:00",
+          "from": "mugda-stadium"
+        },
+        {
+          "dir": "up",
+          "time": "10:00",
+          "from": "mugda-stadium"
+        },
+        {
+          "dir": "up",
+          "time": "10:30",
+          "from": "mugda-stadium"
+        },
+        {
+          "dir": "down",
+          "time": "12:15",
+          "from": "vc-chottor",
+          "note": "Returns to campus"
+        },
+        {
+          "dir": "down",
+          "time": "13:30",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "14:20",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "15:00",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "15:40",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "16:30",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "17:00",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "17:30",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "20:00",
+          "from": "vc-chottor"
+        }
       ]
     },
-
     {
       "id": "isha-kha",
       "name": "Isha Kha",
@@ -75,35 +2257,189 @@
       "route": "Curzon Hall ↔ Mograpara",
       "lastUpdated": "~5 months before Dec 2026",
       "stops": {
-        "up": ["মোগড়াপাড়া", "মদনপুর", "কাঁচপুর", "চিটাগাংরোড", "দশতলা", "মৌচাক", "সানারপাড়", "সাইনবোর্ড", "সাদ্দাম মার্কেট", "মাতুয়াইল", "রায়েরবাগ", "শনির আখড়া", "কাজলা", "ঢাবি"],
-        "down": ["ঢাবি", "কাজলা", "শনির আখড়া", "রায়েরবাগ", "মাতুয়াইল", "সাদ্দাম মার্কেট", "সাইনবোর্ড", "সানারপাড়", "মৌচাক", "দশতলা", "চিটাগাংরোড", "কাঁচপুর", "মদনপুর", "মোগড়াপাড়া"]
+        "up": [
+          "mograpara",
+          "madanpur",
+          "kanchpur",
+          "chittagong-road",
+          "doshtola",
+          "mouchak-siddhirganj",
+          "sanarpar",
+          "signboard-ctg",
+          "saddam-market",
+          "matuail",
+          "rayerbag",
+          "shonir-akhra",
+          "kajla",
+          "du-campus"
+        ],
+        "down": [
+          "du-campus",
+          "kajla",
+          "shonir-akhra",
+          "rayerbag",
+          "matuail",
+          "saddam-market",
+          "signboard-ctg",
+          "sanarpar",
+          "mouchak-siddhirganj",
+          "doshtola",
+          "chittagong-road",
+          "kanchpur",
+          "madanpur",
+          "mograpara"
+        ]
       },
       "trips": [
-        { "dir": "up", "time": "06:25", "from": "ভবেরচর", "deck": "single" },
-        { "dir": "up", "time": "06:50", "from": "কাঁচপুর", "deck": "double" },
-        { "dir": "up", "time": "07:10", "from": "মোগড়াপাড়া", "deck": "single" },
-        { "dir": "up", "time": "07:30", "from": "মোগড়াপাড়া", "deck": "double" },
-        { "dir": "up", "time": "07:40", "from": "ভবেরচর", "deck": "single", "staff": true },
-        { "dir": "up", "time": "07:55", "from": "কাঁচপুর", "deck": "double", "staff": true },
-        { "dir": "up", "time": "08:20", "from": "কাঁচপুর", "deck": "single" },
-        { "dir": "up", "time": "08:40", "from": "কাঁচপুর", "deck": "double" },
-        { "dir": "up", "time": "09:00", "from": "মাতুয়াইল", "deck": "single" },
-        { "dir": "up", "time": "09:30", "from": "মোগড়াপাড়া", "deck": "single" },
-        { "dir": "up", "time": "10:00", "from": "মাতুয়াইল", "deck": "single" },
-        { "dir": "down", "time": "12:20", "from": "ভিসি চত্বর", "to": "কাঁচপুর", "deck": "single" },
-        { "dir": "down", "time": "13:35", "from": "সিনেট", "to": "ভবেরচর", "deck": "single" },
-        { "dir": "down", "time": "13:35", "from": "ভিসি চত্বর", "to": "কাঁচপুর", "deck": "double" },
-        { "dir": "down", "time": "14:30", "from": "ভিসি চত্বর", "to": "কাঁচপুর", "deck": "double" },
-        { "dir": "down", "time": "15:30", "from": "ভিসি চত্বর", "to": "মোগড়াপাড়া", "deck": "single" },
-        { "dir": "down", "time": "16:05", "from": "ভিসি চত্বর", "to": "ভবেরচর", "deck": "single", "staff": true },
-        { "dir": "down", "time": "16:10", "from": "ভিসি চত্বর", "to": "কাঁচপুর", "deck": "double", "staff": true },
-        { "dir": "down", "time": "16:40", "from": "সিনেট", "to": "কাঁচপুর", "deck": "single" },
-        { "dir": "down", "time": "17:10", "from": "ভিসি চত্বর", "to": "কাঁচপুর", "deck": "double" },
-        { "dir": "down", "time": "17:40", "from": "ভিসি চত্বর", "to": "মোগড়াপাড়া", "deck": "double" },
-        { "dir": "down", "time": "20:00", "from": "ভিসি চত্বর", "to": "মোগড়াপাড়া", "deck": "single" }
+        {
+          "dir": "up",
+          "time": "06:25",
+          "from": "bhaberchar",
+          "deck": "single"
+        },
+        {
+          "dir": "up",
+          "time": "06:50",
+          "from": "kanchpur",
+          "deck": "double"
+        },
+        {
+          "dir": "up",
+          "time": "07:10",
+          "from": "mograpara",
+          "deck": "single"
+        },
+        {
+          "dir": "up",
+          "time": "07:30",
+          "from": "mograpara",
+          "deck": "double"
+        },
+        {
+          "dir": "up",
+          "time": "07:40",
+          "from": "bhaberchar",
+          "deck": "single",
+          "staff": true
+        },
+        {
+          "dir": "up",
+          "time": "07:55",
+          "from": "kanchpur",
+          "deck": "double",
+          "staff": true
+        },
+        {
+          "dir": "up",
+          "time": "08:20",
+          "from": "kanchpur",
+          "deck": "single"
+        },
+        {
+          "dir": "up",
+          "time": "08:40",
+          "from": "kanchpur",
+          "deck": "double"
+        },
+        {
+          "dir": "up",
+          "time": "09:00",
+          "from": "matuail",
+          "deck": "single"
+        },
+        {
+          "dir": "up",
+          "time": "09:30",
+          "from": "mograpara",
+          "deck": "single"
+        },
+        {
+          "dir": "up",
+          "time": "10:00",
+          "from": "matuail",
+          "deck": "single"
+        },
+        {
+          "dir": "down",
+          "time": "12:20",
+          "from": "vc-chottor",
+          "to": "kanchpur",
+          "deck": "single"
+        },
+        {
+          "dir": "down",
+          "time": "13:35",
+          "from": "senate",
+          "to": "bhaberchar",
+          "deck": "single"
+        },
+        {
+          "dir": "down",
+          "time": "13:35",
+          "from": "vc-chottor",
+          "to": "kanchpur",
+          "deck": "double"
+        },
+        {
+          "dir": "down",
+          "time": "14:30",
+          "from": "vc-chottor",
+          "to": "kanchpur",
+          "deck": "double"
+        },
+        {
+          "dir": "down",
+          "time": "15:30",
+          "from": "vc-chottor",
+          "to": "mograpara",
+          "deck": "single"
+        },
+        {
+          "dir": "down",
+          "time": "16:05",
+          "from": "vc-chottor",
+          "to": "bhaberchar",
+          "deck": "single",
+          "staff": true
+        },
+        {
+          "dir": "down",
+          "time": "16:10",
+          "from": "vc-chottor",
+          "to": "kanchpur",
+          "deck": "double",
+          "staff": true
+        },
+        {
+          "dir": "down",
+          "time": "16:40",
+          "from": "senate",
+          "to": "kanchpur",
+          "deck": "single"
+        },
+        {
+          "dir": "down",
+          "time": "17:10",
+          "from": "vc-chottor",
+          "to": "kanchpur",
+          "deck": "double"
+        },
+        {
+          "dir": "down",
+          "time": "17:40",
+          "from": "vc-chottor",
+          "to": "mograpara",
+          "deck": "double"
+        },
+        {
+          "dir": "down",
+          "time": "20:00",
+          "from": "vc-chottor",
+          "to": "mograpara",
+          "deck": "single"
+        }
       ]
     },
-
     {
       "id": "boishakhi",
       "name": "Boishakhi",
@@ -111,28 +2447,114 @@
       "route": "Campus ↔ Mirpur 14 / Kochukhet",
       "lastUpdated": "~5 months before Dec 2026",
       "stops": {
-        "up": ["পুলপাড়", "মিলি সুপার মার্কেট", "১৪ নম্বর", "পুলিশ কলেজ", "পুলিশ স্টাফ কলেজ", "১৩ নম্বর", "পানির ট্যাংকি", "১০ নম্বর (শাহজালাল ইসলামী ব্যাংকের পরে)", "কাজীপাড়া ওভারব্রীজ", "শেওড়াপাড়া বাসস্ট্যান্ড (পুলিশ বক্সের পাশে)", "তালতলা", "শেরে বাংলা কৃষি বিশ্ববিদ্যালয় সেকেন্ড গেট"],
-        "down": ["শেরে বাংলা কৃষি বিশ্ববিদ্যালয় সেকেন্ড গেট", "তালতলা", "শেওড়াপাড়া", "শেওড়াপাড়া টেকনিক্যাল", "কাজীপাড়া", "আল হেলাল এর অপোজিট", "১০ নম্বর ওভার ব্রীজ", "পানির ট্যাংকি", "১৩ নম্বর", "পুলিশ স্টাফ কলেজ", "পুলিশ কলেজ", "১৪ নম্বর", "পুলপাড়"]
+        "up": [
+          "pulpar",
+          "mili-super-market",
+          "mirpur-14",
+          "police-college",
+          "police-staff-college",
+          "mirpur-13",
+          "mirpur-panir-tanki",
+          "mirpur-10",
+          "kazipara-overbridge",
+          "shewrapara-bus-stand",
+          "taltola",
+          "sau-second-gate"
+        ],
+        "down": [
+          "sau-second-gate",
+          "taltola",
+          "shewrapara",
+          "shewrapara-technical",
+          "kazipara",
+          "al-helal-opposite",
+          "mirpur-10-overbridge",
+          "mirpur-panir-tanki",
+          "mirpur-13",
+          "police-staff-college",
+          "police-college",
+          "mirpur-14",
+          "pulpar"
+        ]
       },
       "trips": [
-        { "dir": "up", "time": "06:40", "from": "কচুক্ষেত" },
-        { "dir": "up", "time": "07:00", "from": "মিলি সুপার মার্কেট" },
-        { "dir": "up", "time": "07:30", "from": "মিলি সুপার মার্কেট" },
-        { "dir": "up", "time": "08:00", "from": "মিলি সুপার মার্কেট" },
-        { "dir": "up", "time": "08:45", "from": "মিলি সুপার মার্কেট" },
-        { "dir": "up", "time": "09:25", "from": "মিলি সুপার মার্কেট" },
-        { "dir": "up", "time": "10:00", "from": "মিলি সুপার মার্কেট" },
-        { "dir": "down", "time": "12:30", "from": "কার্জন হল" },
-        { "dir": "down", "time": "13:15", "from": "কার্জন হল" },
-        { "dir": "down", "time": "14:20", "from": "কার্জন হল" },
-        { "dir": "down", "time": "15:30", "from": "কার্জন হল" },
-        { "dir": "down", "time": "16:15", "from": "কার্জন হল" },
-        { "dir": "down", "time": "16:45", "from": "কার্জন হল" },
-        { "dir": "down", "time": "17:30", "from": "কার্জন হল" },
-        { "dir": "down", "time": "20:00", "from": "কার্জন হল" }
+        {
+          "dir": "up",
+          "time": "06:40",
+          "from": "kochukhet"
+        },
+        {
+          "dir": "up",
+          "time": "07:00",
+          "from": "mili-super-market"
+        },
+        {
+          "dir": "up",
+          "time": "07:30",
+          "from": "mili-super-market"
+        },
+        {
+          "dir": "up",
+          "time": "08:00",
+          "from": "mili-super-market"
+        },
+        {
+          "dir": "up",
+          "time": "08:45",
+          "from": "mili-super-market"
+        },
+        {
+          "dir": "up",
+          "time": "09:25",
+          "from": "mili-super-market"
+        },
+        {
+          "dir": "up",
+          "time": "10:00",
+          "from": "mili-super-market"
+        },
+        {
+          "dir": "down",
+          "time": "12:30",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "13:15",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "14:20",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "15:30",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "16:15",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "16:45",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "17:30",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "20:00",
+          "from": "curzon-hall"
+        }
       ]
     },
-
     {
       "id": "choitali",
       "name": "Choitali",
@@ -140,29 +2562,113 @@
       "route": "Curzon Hall ↔ Mirpur 12",
       "lastUpdated": "~5 months before Dec 2026",
       "stops": {
-        "up": ["মিরপুর-১২", "মিরপুর-১১.৩০", "মিরপুর-৬", "মিরপুর-২", "মিরপুর-১", "বাংলা কলেজ", "টেকনিক্যাল", "শ্যামলী", "মলচত্বর", "টিএসসি"],
-        "down": ["টিএসসি", "মলচত্বর", "শ্যামলী", "টেকনিক্যাল", "বাংলা কলেজ", "মিরপুর-১", "মিরপুর-২", "মিরপুর-৬", "মিরপুর-১১.৩০", "মিরপুর-১২"]
+        "up": [
+          "mirpur-12",
+          "mirpur-11-5",
+          "mirpur-6",
+          "mirpur-2",
+          "mirpur-1",
+          "bangla-college",
+          "technical-mor",
+          "shyamoli",
+          "mol-chottor",
+          "tsc"
+        ],
+        "down": [
+          "tsc",
+          "mol-chottor",
+          "shyamoli",
+          "technical-mor",
+          "bangla-college",
+          "mirpur-1",
+          "mirpur-2",
+          "mirpur-6",
+          "mirpur-11-5",
+          "mirpur-12"
+        ]
       },
       "trips": [
-        { "dir": "up", "time": "06:40", "from": "মিরপুর-১২" },
-        { "dir": "up", "time": "07:10", "from": "মিরপুর-১২" },
-        { "dir": "up", "time": "07:10", "from": "মিরপুর-১২" },
-        { "dir": "up", "time": "07:40", "from": "মিরপুর-১২" },
-        { "dir": "up", "time": "08:20", "from": "মিরপুর-১২" },
-        { "dir": "up", "time": "09:00", "from": "মিরপুর-১২" },
-        { "dir": "up", "time": "10:00", "from": "মিরপুর-১২" },
-        { "dir": "up", "time": "10:00", "from": "মিরপুর-১২" },
-        { "dir": "down", "time": "12:20", "from": "মল চত্ত্বর" },
-        { "dir": "down", "time": "13:35", "from": "মল চত্ত্বর" },
-        { "dir": "down", "time": "14:35", "from": "কার্জন হল" },
-        { "dir": "down", "time": "15:35", "from": "কার্জন হল" },
-        { "dir": "down", "time": "16:20", "from": "মল চত্ত্বর" },
-        { "dir": "down", "time": "17:10", "from": "কার্জন হল" },
-        { "dir": "down", "time": "17:40", "from": "কার্জন হল" },
-        { "dir": "down", "time": "19:30" }
+        {
+          "dir": "up",
+          "time": "06:40",
+          "from": "mirpur-12"
+        },
+        {
+          "dir": "up",
+          "time": "07:10",
+          "from": "mirpur-12"
+        },
+        {
+          "dir": "up",
+          "time": "07:10",
+          "from": "mirpur-12"
+        },
+        {
+          "dir": "up",
+          "time": "07:40",
+          "from": "mirpur-12"
+        },
+        {
+          "dir": "up",
+          "time": "08:20",
+          "from": "mirpur-12"
+        },
+        {
+          "dir": "up",
+          "time": "09:00",
+          "from": "mirpur-12"
+        },
+        {
+          "dir": "up",
+          "time": "10:00",
+          "from": "mirpur-12"
+        },
+        {
+          "dir": "up",
+          "time": "10:00",
+          "from": "mirpur-12"
+        },
+        {
+          "dir": "down",
+          "time": "12:20",
+          "from": "mol-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "13:35",
+          "from": "mol-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "14:35",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "15:35",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "16:20",
+          "from": "mol-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "17:10",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "17:40",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "19:30"
+        }
       ]
     },
-
     {
       "id": "torongo",
       "name": "Torongo",
@@ -170,32 +2676,138 @@
       "route": "Curzon Hall ↔ Mohammadpur",
       "lastUpdated": null,
       "stops": {
-        "up": ["ডিআরএমসি (শুধু ৭টার বাস)", "মৈত্রী কাউন্টার", "মোহাম্মদপুর বাসস্ট্যান্ড", "একাডেমিয়া", "ধানমন্ডি ২৭ যাত্রী ছাউনি", "ধানমন্ডি ১৯ (আবাহনি মাঠ)", "ধানমন্ডি ১৫ (কাকলী)", "জিগাতলা (এক্সট্যাসি শোরুমের সামনে)", "নীলক্ষেত মোড়", "কলা ভবন", "টিএসসি", "মোতাহার হোসেন ভবন", "কার্জন হল"],
-        "down": ["কার্জন হল", "মোতাহার হোসেন ভবন", "টিএসসি", "ভিসি চত্ত্বর", "জিগাতলা", "১৫ নাম্বার (বিএফসি)", "স্টার কাবাব", "শংকর", "গ্রাফিক্স কলেজ", "বাস স্ট্যান্ড", "নূরজাহান রোড", "সলিমউল্লাহ রোড", "টাউনহল", "আসাদ গেট"]
+        "up": [
+          "drmc",
+          "moitree-counter",
+          "mohammadpur-bus-stand",
+          "academia",
+          "dhanmondi-27",
+          "dhanmondi-19",
+          "dhanmondi-15",
+          "jigatola",
+          "nilkhet",
+          "kola-bhaban",
+          "tsc",
+          "motahar-bhaban",
+          "curzon-hall"
+        ],
+        "down": [
+          "curzon-hall",
+          "motahar-bhaban",
+          "tsc",
+          "vc-chottor",
+          "jigatola",
+          "dhanmondi-15",
+          "star-kabab",
+          "shankar",
+          "graphic-arts-institute",
+          "mohammadpur-bus-stand",
+          "nurjahan-road",
+          "salimullah-road",
+          "mohammadpur-townhall",
+          "asad-gate"
+        ]
       },
       "trips": [
-        { "dir": "up", "time": "07:10", "from": "মোহাম্মদপুর ক্লাব পার্ক" },
-        { "dir": "up", "time": "07:30", "from": "মোহাম্মদপুর ক্লাব পার্ক" },
-        { "dir": "up", "time": "08:00", "from": "মোহাম্মদপুর ক্লাব পার্ক" },
-        { "dir": "up", "time": "08:30", "from": "মোহাম্মদপুর ক্লাব পার্ক" },
-        { "dir": "up", "time": "08:45", "from": "বসিলা" },
-        { "dir": "up", "time": "09:30", "from": "মোহাম্মদপুর ক্লাব পার্ক" },
-        { "dir": "up", "time": "10:00", "from": "মোহাম্মদপুর ক্লাব পার্ক" },
-        { "dir": "up", "time": "10:15", "from": "মোহাম্মদপুর ক্লাব পার্ক" },
-        { "dir": "down", "time": "12:40", "from": "কার্জন হল", "deck": "single" },
-        { "dir": "down", "time": "13:10", "from": "কার্জন হল" },
-        { "dir": "down", "time": "13:50", "from": "কার্জন হল" },
-        { "dir": "down", "time": "14:30", "from": "কার্জন হল" },
-        { "dir": "down", "time": "15:10", "from": "কার্জন হল" },
-        { "dir": "down", "time": "15:40", "from": "কার্জন হল" },
-        { "dir": "down", "time": "16:10", "from": "কার্জন হল" },
-        { "dir": "down", "time": "16:40", "from": "কার্জন হল", "to": "বসিলা" },
-        { "dir": "down", "time": "17:10", "from": "কার্জন হল" },
-        { "dir": "down", "time": "17:30", "from": "কার্জন হল" },
-        { "dir": "down", "time": "20:00", "from": "কার্জন হল" }
+        {
+          "dir": "up",
+          "time": "07:10",
+          "from": "mohammadpur-club-park"
+        },
+        {
+          "dir": "up",
+          "time": "07:30",
+          "from": "mohammadpur-club-park"
+        },
+        {
+          "dir": "up",
+          "time": "08:00",
+          "from": "mohammadpur-club-park"
+        },
+        {
+          "dir": "up",
+          "time": "08:30",
+          "from": "mohammadpur-club-park"
+        },
+        {
+          "dir": "up",
+          "time": "08:45",
+          "from": "basila"
+        },
+        {
+          "dir": "up",
+          "time": "09:30",
+          "from": "mohammadpur-club-park"
+        },
+        {
+          "dir": "up",
+          "time": "10:00",
+          "from": "mohammadpur-club-park"
+        },
+        {
+          "dir": "up",
+          "time": "10:15",
+          "from": "mohammadpur-club-park"
+        },
+        {
+          "dir": "down",
+          "time": "12:40",
+          "from": "curzon-hall",
+          "deck": "single"
+        },
+        {
+          "dir": "down",
+          "time": "13:10",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "13:50",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "14:30",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "15:10",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "15:40",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "16:10",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "16:40",
+          "from": "curzon-hall",
+          "to": "basila"
+        },
+        {
+          "dir": "down",
+          "time": "17:10",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "17:30",
+          "from": "curzon-hall"
+        },
+        {
+          "dir": "down",
+          "time": "20:00",
+          "from": "curzon-hall"
+        }
       ]
     },
-
     {
       "id": "khonika",
       "name": "Khonika",
@@ -204,35 +2816,178 @@
       "lastUpdated": null,
       "notes": "The 3:30, 5:10 and 5:40 down trips leave Curzon, come to TSC, then go via Shahbag towards Gazipur. These 3 buses do not go round VC Chottor.",
       "stops": {
-        "up": ["শিববাড়ি", "চৌরাস্তা", "বাইপাস", "মালেকের বাড়ি", "সাইনবোর্ড", "বোর্ডবাজার", "বড়বাড়ি", "কলেজগেইট", "স্টেশনরোড", "টঙ্গী বাজার", "আবদুল্লাহপুর", "হাউজবিল্ডিং", "আজমপুর", "জসিমউদ্দিন", "বিমানবন্দর", "কাওলা", "খিলক্ষেত", "বিশ্বরোড", "শ্যাওড়া", "কুর্মিটোলা"],
-        "down": ["কুর্মিটোলা", "শ্যাওড়া", "বিশ্বরোড", "খিলক্ষেত", "কাওলা", "বিমানবন্দর", "জসিমউদ্দিন", "আজমপুর", "হাউজবিল্ডিং", "আবদুল্লাহপুর", "টঙ্গী বাজার", "স্টেশনরোড", "কলেজগেইট", "বড়বাড়ি", "বোর্ডবাজার", "সাইনবোর্ড", "মালেকের বাড়ি", "বাইপাস", "চৌরাস্তা", "শিববাড়ি"]
+        "up": [
+          "shibbari",
+          "gazipur-chowrasta",
+          "gazipur-bypass",
+          "maleker-bari",
+          "signboard-gazipur",
+          "board-bazar",
+          "borobari",
+          "college-gate-tongi",
+          "tongi-station-road",
+          "tongi-bazar",
+          "abdullahpur-uttara",
+          "house-building",
+          "azampur",
+          "jasimuddin",
+          "airport",
+          "kawla",
+          "khilkhet",
+          "bishwa-road",
+          "sheora",
+          "kurmitola"
+        ],
+        "down": [
+          "kurmitola",
+          "sheora",
+          "bishwa-road",
+          "khilkhet",
+          "kawla",
+          "airport",
+          "jasimuddin",
+          "azampur",
+          "house-building",
+          "abdullahpur-uttara",
+          "tongi-bazar",
+          "tongi-station-road",
+          "college-gate-tongi",
+          "borobari",
+          "board-bazar",
+          "signboard-gazipur",
+          "maleker-bari",
+          "gazipur-bypass",
+          "gazipur-chowrasta",
+          "shibbari"
+        ]
       },
       "trips": [
-        { "dir": "up", "time": "06:15", "from": "শিববাড়ি" },
-        { "dir": "up", "time": "06:30", "from": "কোনাবাড়ি" },
-        { "dir": "up", "time": "06:30", "from": "কলেজগেইট" },
-        { "dir": "up", "time": "06:45", "from": "চৌরাস্তা" },
-        { "dir": "up", "time": "07:00", "from": "কলেজগেইট" },
-        { "dir": "up", "time": "07:10", "from": "শিববাড়ি" },
-        { "dir": "up", "time": "07:30", "from": "কলেজগেইট" },
-        { "dir": "up", "time": "08:15", "from": "শিববাড়ি" },
-        { "dir": "up", "time": "08:15", "from": "কলেজগেইট" },
-        { "dir": "up", "time": "08:45", "from": "কলেজগেইট" },
-        { "dir": "up", "time": "09:30", "from": "কলেজগেইট" },
-        { "dir": "down", "time": "12:15", "from": "কার্জন হল", "to": "কলেজগেইট" },
-        { "dir": "down", "time": "13:10", "from": "কার্জন হল", "to": "শিববাড়ি" },
-        { "dir": "down", "time": "13:50", "from": "ভিসি চত্বর", "to": "কলেজগেইট" },
-        { "dir": "down", "time": "14:45", "from": "কার্জন হল", "to": "কোনাবাড়ি" },
-        { "dir": "down", "time": "15:20", "from": "ভিসি চত্বর", "to": "শিববাড়ি" },
-        { "dir": "down", "time": "15:50", "from": "কার্জন হল", "to": "কলেজগেইট", "note": "Expressway via Kuril" },
-        { "dir": "down", "time": "16:15", "from": "ভিসি চত্বর", "to": "শিববাড়ি", "note": "Expressway via Kuril" },
-        { "dir": "down", "time": "16:40", "from": "কার্জন হল", "to": "কলেজগেইট" },
-        { "dir": "down", "time": "17:10", "from": "কার্জন হল", "to": "শিববাড়ি", "note": "Expressway via Airport" },
-        { "dir": "down", "time": "17:40", "from": "ভিসি চত্বর", "to": "কলেজগেইট" },
-        { "dir": "down", "time": "19:30", "from": "ভিসি চত্বর", "to": "কলেজগেইট" }
+        {
+          "dir": "up",
+          "time": "06:15",
+          "from": "shibbari"
+        },
+        {
+          "dir": "up",
+          "time": "06:30",
+          "from": "konabari"
+        },
+        {
+          "dir": "up",
+          "time": "06:30",
+          "from": "college-gate-tongi"
+        },
+        {
+          "dir": "up",
+          "time": "06:45",
+          "from": "gazipur-chowrasta"
+        },
+        {
+          "dir": "up",
+          "time": "07:00",
+          "from": "college-gate-tongi"
+        },
+        {
+          "dir": "up",
+          "time": "07:10",
+          "from": "shibbari"
+        },
+        {
+          "dir": "up",
+          "time": "07:30",
+          "from": "college-gate-tongi"
+        },
+        {
+          "dir": "up",
+          "time": "08:15",
+          "from": "shibbari"
+        },
+        {
+          "dir": "up",
+          "time": "08:15",
+          "from": "college-gate-tongi"
+        },
+        {
+          "dir": "up",
+          "time": "08:45",
+          "from": "college-gate-tongi"
+        },
+        {
+          "dir": "up",
+          "time": "09:30",
+          "from": "college-gate-tongi"
+        },
+        {
+          "dir": "down",
+          "time": "12:15",
+          "from": "curzon-hall",
+          "to": "college-gate-tongi"
+        },
+        {
+          "dir": "down",
+          "time": "13:10",
+          "from": "curzon-hall",
+          "to": "shibbari"
+        },
+        {
+          "dir": "down",
+          "time": "13:50",
+          "from": "vc-chottor",
+          "to": "college-gate-tongi"
+        },
+        {
+          "dir": "down",
+          "time": "14:45",
+          "from": "curzon-hall",
+          "to": "konabari"
+        },
+        {
+          "dir": "down",
+          "time": "15:20",
+          "from": "vc-chottor",
+          "to": "shibbari"
+        },
+        {
+          "dir": "down",
+          "time": "15:50",
+          "from": "curzon-hall",
+          "to": "college-gate-tongi",
+          "note": "Expressway via Kuril"
+        },
+        {
+          "dir": "down",
+          "time": "16:15",
+          "from": "vc-chottor",
+          "to": "shibbari",
+          "note": "Expressway via Kuril"
+        },
+        {
+          "dir": "down",
+          "time": "16:40",
+          "from": "curzon-hall",
+          "to": "college-gate-tongi"
+        },
+        {
+          "dir": "down",
+          "time": "17:10",
+          "from": "curzon-hall",
+          "to": "shibbari",
+          "note": "Expressway via Airport"
+        },
+        {
+          "dir": "down",
+          "time": "17:40",
+          "from": "vc-chottor",
+          "to": "college-gate-tongi"
+        },
+        {
+          "dir": "down",
+          "time": "19:30",
+          "from": "vc-chottor",
+          "to": "college-gate-tongi"
+        }
       ]
     },
-
     {
       "id": "falguni",
       "name": "Falguni",
@@ -240,22 +2995,86 @@
       "route": "Curzon Hall ↔ Badda, Gulshan",
       "lastUpdated": "~5 months before Dec 2026",
       "stops": {
-        "up": ["লিংক রোড", "হোসেন মার্কেট", "উত্তর বাড্ডা", "সুবাস্তু", "শাহজাদপুর", "বাঁশতলা", "নতুন বাজার", "গুলশান ১", "টিবি গেইট", "ওয়্যারলেস", "আমতলী", "মহাখালী", "নাবিস্কো"],
-        "down": ["নাবিস্কো", "মহাখালী", "আমতলী", "ওয়্যারলেস", "টিবি গেইট", "গুলশান ১", "গুদারাঘাট", "লিংক রোড", "মধ্য বাড্ডা", "হোসেন মার্কেট", "উত্তর বাড্ডা", "সুবাস্তু", "শাহজাদপুর", "বাঁশতলা", "নতুন বাজার"]
+        "up": [
+          "link-road-badda",
+          "hossain-market",
+          "uttar-badda",
+          "suvastu",
+          "shahjadpur",
+          "bashtola",
+          "notun-bazar",
+          "gulshan-1",
+          "tb-gate",
+          "wireless-mohakhali",
+          "amtoli",
+          "mohakhali",
+          "nabisco"
+        ],
+        "down": [
+          "nabisco",
+          "mohakhali",
+          "amtoli",
+          "wireless-mohakhali",
+          "tb-gate",
+          "gulshan-1",
+          "gudaraghat",
+          "link-road-badda",
+          "moddho-badda",
+          "hossain-market",
+          "uttar-badda",
+          "suvastu",
+          "shahjadpur",
+          "bashtola",
+          "notun-bazar"
+        ]
       },
       "trips": [
-        { "dir": "up", "time": "06:40" },
-        { "dir": "up", "time": "07:30", "from": "বসুন্ধরা" },
-        { "dir": "up", "time": "08:40", "from": "নতুন বাজার" },
-        { "dir": "up", "time": "09:40", "from": "বসুন্ধরা" },
-        { "dir": "down", "time": "13:10", "from": "ভিসি চত্বর" },
-        { "dir": "down", "time": "14:30", "from": "ভিসি চত্বর" },
-        { "dir": "down", "time": "16:10", "from": "ভিসি চত্বর" },
-        { "dir": "down", "time": "17:10", "from": "ভিসি চত্বর" },
-        { "dir": "down", "time": "19:30", "from": "ভিসি চত্বর" }
+        {
+          "dir": "up",
+          "time": "06:40"
+        },
+        {
+          "dir": "up",
+          "time": "07:30",
+          "from": "bashundhara"
+        },
+        {
+          "dir": "up",
+          "time": "08:40",
+          "from": "notun-bazar"
+        },
+        {
+          "dir": "up",
+          "time": "09:40",
+          "from": "bashundhara"
+        },
+        {
+          "dir": "down",
+          "time": "13:10",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "14:30",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "16:10",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "17:10",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "19:30",
+          "from": "vc-chottor"
+        }
       ]
     },
-
     {
       "id": "moitree",
       "name": "Moitree",
@@ -263,24 +3082,114 @@
       "route": "Curzon Hall ↔ Adamjee I.E.T School",
       "lastUpdated": "2025-07-23",
       "stops": {
-        "up": ["আই. ই. টি স্কুল", "পাঠানটোলি", "চৌধুরী পাড়া", "২ নম্বর", "জাউলাপার", "আদমজী", "পাওয়ার হাউস", "সিদ্ধিরগঞ্জ", "চিটাগাং রোড", "গলাকাটা", "রানীমহল", "সারুলিয়া বাজার", "স্টাফকোয়াটার", "বাঁশেরপুল", "কোনাপাড়া", "মাতুয়াইল", "ভাংগা প্রেস", "যাত্রাবাড়ী"],
-        "down": ["যাত্রাবাড়ী", "ভাংগা প্রেস", "মাতুয়াইল", "কোনাপাড়া", "বাঁশেরপুল", "স্টাফকোয়াটার", "সারুলিয়া বাজার", "রানীমহল", "গলাকাটা", "চিটাগাং রোড", "সিদ্ধিরগঞ্জ", "পাওয়ার হাউস", "আদমজী", "জাউলাপার", "২ নম্বর", "চৌধুরী পাড়া", "পাঠানটোলি", "আই. ই. টি স্কুল"]
+        "up": [
+          "iet-school",
+          "pathantoli",
+          "chowdhury-para-adamjee",
+          "adamjee-2-number",
+          "jaulapar",
+          "adamjee",
+          "siddhirganj-power-house",
+          "siddhirganj",
+          "chittagong-road",
+          "golakata",
+          "ranimahal",
+          "sarulia-bazar",
+          "staff-quarter-demra",
+          "basherpul",
+          "konapara",
+          "matuail",
+          "bhanga-press",
+          "jatrabari"
+        ],
+        "down": [
+          "jatrabari",
+          "bhanga-press",
+          "matuail",
+          "konapara",
+          "basherpul",
+          "staff-quarter-demra",
+          "sarulia-bazar",
+          "ranimahal",
+          "golakata",
+          "chittagong-road",
+          "siddhirganj",
+          "siddhirganj-power-house",
+          "adamjee",
+          "jaulapar",
+          "adamjee-2-number",
+          "chowdhury-para-adamjee",
+          "pathantoli",
+          "iet-school"
+        ]
       },
       "trips": [
-        { "dir": "up", "time": "06:25", "from": "আই. ই. টি স্কুল" },
-        { "dir": "up", "time": "07:10", "from": "আই. ই. টি স্কুল" },
-        { "dir": "up", "time": "08:00", "from": "রানীমহল", "staff": true },
-        { "dir": "up", "time": "08:20", "from": "আই. ই. টি স্কুল" },
-        { "dir": "up", "time": "09:20", "from": "আই. ই. টি স্কুল" },
-        { "dir": "down", "time": "12:15", "from": "ভিসি চত্বর", "to": "আই. ই. টি স্কুল" },
-        { "dir": "down", "time": "13:15", "from": "ভিসি চত্বর", "to": "আই. ই. টি স্কুল" },
-        { "dir": "down", "time": "14:15", "from": "ভিসি চত্বর", "to": "আই. ই. টি স্কুল" },
-        { "dir": "down", "time": "15:35", "from": "ভিসি চত্বর", "to": "আই. ই. টি স্কুল" },
-        { "dir": "down", "time": "17:05", "from": "ভিসি চত্বর", "to": "রানীমহল", "staff": true },
-        { "dir": "down", "time": "17:15", "from": "ভিসি চত্বর", "to": "আই. ই. টি স্কুল", "staff": true }
+        {
+          "dir": "up",
+          "time": "06:25",
+          "from": "iet-school"
+        },
+        {
+          "dir": "up",
+          "time": "07:10",
+          "from": "iet-school"
+        },
+        {
+          "dir": "up",
+          "time": "08:00",
+          "from": "ranimahal",
+          "staff": true
+        },
+        {
+          "dir": "up",
+          "time": "08:20",
+          "from": "iet-school"
+        },
+        {
+          "dir": "up",
+          "time": "09:20",
+          "from": "iet-school"
+        },
+        {
+          "dir": "down",
+          "time": "12:15",
+          "from": "vc-chottor",
+          "to": "iet-school"
+        },
+        {
+          "dir": "down",
+          "time": "13:15",
+          "from": "vc-chottor",
+          "to": "iet-school"
+        },
+        {
+          "dir": "down",
+          "time": "14:15",
+          "from": "vc-chottor",
+          "to": "iet-school"
+        },
+        {
+          "dir": "down",
+          "time": "15:35",
+          "from": "vc-chottor",
+          "to": "iet-school"
+        },
+        {
+          "dir": "down",
+          "time": "17:05",
+          "from": "vc-chottor",
+          "to": "ranimahal",
+          "staff": true
+        },
+        {
+          "dir": "down",
+          "time": "17:15",
+          "from": "vc-chottor",
+          "to": "iet-school",
+          "staff": true
+        }
       ]
     },
-
     {
       "id": "boshonto",
       "name": "Boshonto",
@@ -288,25 +3197,83 @@
       "route": "Curzon Hall ↔ Rampura",
       "lastUpdated": "~5 months before Dec 2026",
       "stops": {
-        "up": ["রামপুরা টিভি সেন্টার", "রামপুরা বাজার", "হাজীপাড়া পেট্রোল পাম্প", "মালিবাগ কমিউনিটি সেন্টার", "খিলগাঁও পুলিশ ফাঁড়ি"],
-        "down": ["ভিসি চত্বর", "কেন্দ্রীয় লাইব্রেরি", "এনেক্স বিল্ডিং", "দোয়েল চত্ত্বর", "খিলগাঁও পুলিশ ফাঁড়ি", "মালিবাগ কমিউনিটি সেন্টার", "হাজীপাড়া পেট্রোল পাম্প", "রামপুরা বাজার", "রামপুরা টিভি সেন্টার"]
+        "up": [
+          "rampura-tv",
+          "rampura-bazar",
+          "hajipara-pump",
+          "malibagh-community-center",
+          "khilgaon-police-fari"
+        ],
+        "down": [
+          "vc-chottor",
+          "central-library",
+          "annex-building",
+          "doyel-chottor",
+          "khilgaon-police-fari",
+          "malibagh-community-center",
+          "hajipara-pump",
+          "rampura-bazar",
+          "rampura-tv"
+        ]
       },
       "trips": [
-        { "dir": "up", "time": "07:20" },
-        { "dir": "up", "time": "08:00" },
-        { "dir": "up", "time": "09:00" },
-        { "dir": "up", "time": "09:50" },
-        { "dir": "up", "time": "10:30" },
-        { "dir": "down", "time": "12:35", "from": "ভিসি চত্বর" },
-        { "dir": "down", "time": "13:35", "from": "ভিসি চত্বর" },
-        { "dir": "down", "time": "14:35", "from": "ভিসি চত্বর" },
-        { "dir": "down", "time": "15:35", "from": "ভিসি চত্বর" },
-        { "dir": "down", "time": "16:35", "from": "ভিসি চত্বর" },
-        { "dir": "down", "time": "17:35", "from": "ভিসি চত্বর" },
-        { "dir": "down", "time": "20:00", "from": "ভিসি চত্বর" }
+        {
+          "dir": "up",
+          "time": "07:20"
+        },
+        {
+          "dir": "up",
+          "time": "08:00"
+        },
+        {
+          "dir": "up",
+          "time": "09:00"
+        },
+        {
+          "dir": "up",
+          "time": "09:50"
+        },
+        {
+          "dir": "up",
+          "time": "10:30"
+        },
+        {
+          "dir": "down",
+          "time": "12:35",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "13:35",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "14:35",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "15:35",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "16:35",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "17:35",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "20:00",
+          "from": "vc-chottor"
+        }
       ]
     },
-
     {
       "id": "kinchit",
       "name": "Kinchit",
@@ -314,25 +3281,76 @@
       "route": "Curzon Hall ↔ Kamalapur",
       "lastUpdated": "~5 months before Dec 2026",
       "stops": {
-        "up": ["Arambagh", "Kamalapur", "Ideal School & College gate", "Rajarbagh", "Malibagh", "Mouchak", "Wireless"],
-        "down": ["Wireless", "Mouchak", "Malibagh", "Rajarbagh", "Ideal School & College gate", "Kamalapur", "Arambagh"]
+        "up": [
+          "arambagh",
+          "kamalapur",
+          "ideal-school",
+          "rajarbagh",
+          "malibagh",
+          "mouchak",
+          "wireless-moghbazar"
+        ],
+        "down": [
+          "wireless-moghbazar",
+          "mouchak",
+          "malibagh",
+          "rajarbagh",
+          "ideal-school",
+          "kamalapur",
+          "arambagh"
+        ]
       },
       "trips": [
-        { "dir": "up", "time": "07:00" },
-        { "dir": "up", "time": "08:00" },
-        { "dir": "up", "time": "08:50" },
-        { "dir": "up", "time": "09:50" },
-        { "dir": "down", "time": "12:30" },
-        { "dir": "down", "time": "13:30" },
-        { "dir": "down", "time": "14:30" },
-        { "dir": "down", "time": "15:20" },
-        { "dir": "down", "time": "16:20" },
-        { "dir": "down", "time": "17:00" },
-        { "dir": "down", "time": "17:30" },
-        { "dir": "down", "time": "20:00" }
+        {
+          "dir": "up",
+          "time": "07:00"
+        },
+        {
+          "dir": "up",
+          "time": "08:00"
+        },
+        {
+          "dir": "up",
+          "time": "08:50"
+        },
+        {
+          "dir": "up",
+          "time": "09:50"
+        },
+        {
+          "dir": "down",
+          "time": "12:30"
+        },
+        {
+          "dir": "down",
+          "time": "13:30"
+        },
+        {
+          "dir": "down",
+          "time": "14:30"
+        },
+        {
+          "dir": "down",
+          "time": "15:20"
+        },
+        {
+          "dir": "down",
+          "time": "16:20"
+        },
+        {
+          "dir": "down",
+          "time": "17:00"
+        },
+        {
+          "dir": "down",
+          "time": "17:30"
+        },
+        {
+          "dir": "down",
+          "time": "20:00"
+        }
       ]
     },
-
     {
       "id": "ullash",
       "name": "Ullash",
@@ -340,27 +3358,100 @@
       "route": "Curzon Hall ↔ Postogola",
       "lastUpdated": "~5 months before Dec 2026",
       "stops": {
-        "up": ["পোস্তগোলা", "জুরাইন", "ধোলাইপাড়", "নবীনগর", "মীর হাজীরবাগ", "দয়াগঞ্জ", "টিকাটুলী", "ঢাবি"],
-        "down": ["ঢাবি", "টিকাটুলী (ফ্লাইওভার)", "ধোলাইপাড়", "পোস্তগোলা", "জুরাইন", "নবীনগর", "মীর হাজীরবাগ", "দয়াগঞ্জ"]
+        "up": [
+          "postogola",
+          "jurain",
+          "dholaipar",
+          "nabinagar-jurain",
+          "mir-hajirbag",
+          "dayaganj",
+          "tikatuli",
+          "du-campus"
+        ],
+        "down": [
+          "du-campus",
+          "tikatuli",
+          "dholaipar",
+          "postogola",
+          "jurain",
+          "nabinagar-jurain",
+          "mir-hajirbag",
+          "dayaganj"
+        ]
       },
       "trips": [
-        { "dir": "up", "time": "07:00", "from": "পোস্তগোলা" },
-        { "dir": "up", "time": "08:00", "from": "পোস্তগোলা" },
-        { "dir": "up", "time": "08:30", "from": "পোস্তগোলা" },
-        { "dir": "up", "time": "09:00", "from": "পোস্তগোলা" },
-        { "dir": "up", "time": "09:30", "from": "পোস্তগোলা" },
-        { "dir": "up", "time": "10:00", "from": "পোস্তগোলা" },
-        { "dir": "down", "time": "12:10", "from": "ভিসি চত্বর" },
-        { "dir": "down", "time": "13:10", "from": "ভিসি চত্বর" },
-        { "dir": "down", "time": "14:10", "from": "ভিসি চত্বর" },
-        { "dir": "down", "time": "15:10", "from": "ভিসি চত্বর" },
-        { "dir": "down", "time": "16:15", "from": "ভিসি চত্বর" },
-        { "dir": "down", "time": "17:10", "from": "ভিসি চত্বর" },
-        { "dir": "down", "time": "17:35", "from": "ভিসি চত্বর" },
-        { "dir": "down", "time": "19:30", "from": "ভিসি চত্বর" }
+        {
+          "dir": "up",
+          "time": "07:00",
+          "from": "postogola"
+        },
+        {
+          "dir": "up",
+          "time": "08:00",
+          "from": "postogola"
+        },
+        {
+          "dir": "up",
+          "time": "08:30",
+          "from": "postogola"
+        },
+        {
+          "dir": "up",
+          "time": "09:00",
+          "from": "postogola"
+        },
+        {
+          "dir": "up",
+          "time": "09:30",
+          "from": "postogola"
+        },
+        {
+          "dir": "up",
+          "time": "10:00",
+          "from": "postogola"
+        },
+        {
+          "dir": "down",
+          "time": "12:10",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "13:10",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "14:10",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "15:10",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "16:15",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "17:10",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "17:35",
+          "from": "vc-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "19:30",
+          "from": "vc-chottor"
+        }
       ]
     },
-
     {
       "id": "idrakpur",
       "name": "Idrakpur",
@@ -368,15 +3459,46 @@
       "route": "Campus ↔ Idrakpur (Munshiganj)",
       "lastUpdated": "2024-10-06",
       "stops": {
-        "up": ["ইদ্রাকপুর", "মুক্তারপুর", "পঞ্চবটি", "গোরস্তান", "চাষাঢ়া", "উপজেলা", "শিবু মার্কেট", "স্টেডিয়াম", "জালকুড়ি", "ভুইগড়", "সাইনবোর্ড", "মলচত্বর"],
-        "down": ["মলচত্বর", "সাইনবোর্ড", "ভুইগড়", "জালকুড়ি", "স্টেডিয়াম", "শিবু মার্কেট", "উপজেলা", "চাষাঢ়া", "গোরস্তান", "পঞ্চবটি", "মুক্তারপুর", "ইদ্রাকপুর"]
+        "up": [
+          "idrakpur",
+          "muktarpur",
+          "panchabati",
+          "gorostan-fatullah",
+          "chashara",
+          "narayanganj-upazila",
+          "shibu-market",
+          "narayanganj-stadium",
+          "jalkuri",
+          "bhuigar",
+          "signboard-ctg",
+          "mol-chottor"
+        ],
+        "down": [
+          "mol-chottor",
+          "signboard-ctg",
+          "bhuigar",
+          "jalkuri",
+          "narayanganj-stadium",
+          "shibu-market",
+          "narayanganj-upazila",
+          "chashara",
+          "gorostan-fatullah",
+          "panchabati",
+          "muktarpur",
+          "idrakpur"
+        ]
       },
       "trips": [
-        { "dir": "up", "time": "06:35" },
-        { "dir": "down", "time": "15:10" }
+        {
+          "dir": "up",
+          "time": "06:35"
+        },
+        {
+          "dir": "down",
+          "time": "15:10"
+        }
       ]
     },
-
     {
       "id": "wari-bateshwar",
       "name": "Wari-Bateshwar",
@@ -384,17 +3506,54 @@
       "route": "Curzon Hall ↔ Baroicha",
       "lastUpdated": "2024-10-06",
       "stops": {
-        "up": ["ইটাখোলা", "বেলানগর", "সাহেপ্রতাপ", "পাঁচদোনা", "মাধবদী", "পুরিন্দা", "গাউসিয়া ব্রীজ", "বরফা", "বরাবর", "ক্যাম্পাস"],
-        "down": ["ক্যাম্পাস", "বরাবর", "বরফা", "গাউসিয়া ব্রীজ", "পুরিন্দা", "মাধবদী", "পাঁচদোনা", "সাহেপ্রতাপ", "বেলানগর", "ইটাখোলা"]
+        "up": [
+          "itakhola",
+          "belanagar",
+          "sahepratap",
+          "panchdona",
+          "madhabdi",
+          "purinda",
+          "gausia-bridge",
+          "borfa",
+          "barabo",
+          "du-campus"
+        ],
+        "down": [
+          "du-campus",
+          "barabo",
+          "borfa",
+          "gausia-bridge",
+          "purinda",
+          "madhabdi",
+          "panchdona",
+          "sahepratap",
+          "belanagar",
+          "itakhola"
+        ]
       },
       "trips": [
-        { "dir": "up", "time": "06:20", "busNo": "11-0061" },
-        { "dir": "up", "time": "06:30", "from": "বারৈচা" },
-        { "dir": "down", "time": "14:00", "from": "মল চত্ত্বর" },
-        { "dir": "down", "time": "16:45", "from": "মল চত্ত্বর" }
+        {
+          "dir": "up",
+          "time": "06:20",
+          "busNo": "11-0061"
+        },
+        {
+          "dir": "up",
+          "time": "06:30",
+          "from": "baroicha"
+        },
+        {
+          "dir": "down",
+          "time": "14:00",
+          "from": "mol-chottor"
+        },
+        {
+          "dir": "down",
+          "time": "16:45",
+          "from": "mol-chottor"
+        }
       ]
     },
-
     {
       "id": "hemonto",
       "name": "Hemonto",
@@ -402,20 +3561,64 @@
       "route": "Curzon Hall ↔ Savar / Nabinagar",
       "lastUpdated": "2024-10-06",
       "stops": {
-        "up": ["সাভার / নবীনগর", "নবীনগর জয়া", "বিশমাইল", "সি এম বি", "সাভার স্ট্যান্ড", "খানা স্ট্যান্ড", "গেন্ডা", "ফুলবাড়ীয়া", "ওলাইন", "গাবতলী", "ক্যাম্পাস"],
-        "down": ["ক্যাম্পাস", "গাবতলী", "ওলাইন", "ফুলবাড়ীয়া", "গেন্ডা", "খানা স্ট্যান্ড", "সাভার স্ট্যান্ড", "সি এম বি", "বিশমাইল", "নবীনগর জয়া", "সাভার / নবীনগর"]
+        "up": [
+          "nabinagar-savar",
+          "nabinagar-joya",
+          "bishmile",
+          "cmb-savar",
+          "savar-bus-stand",
+          "khana-stand",
+          "genda",
+          "fulbaria-savar",
+          "olain",
+          "gabtoli",
+          "du-campus"
+        ],
+        "down": [
+          "du-campus",
+          "gabtoli",
+          "olain",
+          "fulbaria-savar",
+          "genda",
+          "khana-stand",
+          "savar-bus-stand",
+          "cmb-savar",
+          "bishmile",
+          "nabinagar-joya",
+          "nabinagar-savar"
+        ]
       },
       "trips": [
-        { "dir": "up", "time": "06:10" },
-        { "dir": "up", "time": "07:00" },
-        { "dir": "up", "time": "07:30" },
-        { "dir": "up", "time": "08:30" },
-        { "dir": "down", "time": "13:10" },
-        { "dir": "down", "time": "15:10" },
-        { "dir": "down", "time": "17:00" }
+        {
+          "dir": "up",
+          "time": "06:10"
+        },
+        {
+          "dir": "up",
+          "time": "07:00"
+        },
+        {
+          "dir": "up",
+          "time": "07:30"
+        },
+        {
+          "dir": "up",
+          "time": "08:30"
+        },
+        {
+          "dir": "down",
+          "time": "13:10"
+        },
+        {
+          "dir": "down",
+          "time": "15:10"
+        },
+        {
+          "dir": "down",
+          "time": "17:00"
+        }
       ]
     },
-
     {
       "id": "anondo",
       "name": "Anondo",
@@ -423,21 +3626,85 @@
       "route": "Campus ↔ Narayanganj",
       "lastUpdated": "2024-10-06",
       "stops": {
-        "up": ["নন্দিরপাড়া", "২ নম্বর গেট", "কালীরবাজার", "চাষাঢ়া", "জেলা প্রশাসন", "রনি মার্কেট", "স্টেডিয়াম", "ভুইগড়", "জালকুড়ি", "সাইনবোর্ড", "কার্জন হল", "টিএসসি", "মল চত্ত্বর"],
-        "down": ["মল চত্ত্বর", "টিএসসি", "কার্জন হল", "সাইনবোর্ড", "জালকুড়ি", "ভুইগড়", "স্টেডিয়াম", "রনি মার্কেট", "জেলা প্রশাসন", "চাষাঢ়া", "কালীরবাজার", "২ নম্বর গেট", "নন্দিরপাড়া"]
+        "up": [
+          "nandirpara",
+          "narayanganj-2-gate",
+          "kalir-bazar",
+          "chashara",
+          "narayanganj-dc-office",
+          "roni-market",
+          "narayanganj-stadium",
+          "bhuigar",
+          "jalkuri",
+          "signboard-ctg",
+          "curzon-hall",
+          "tsc",
+          "mol-chottor"
+        ],
+        "down": [
+          "mol-chottor",
+          "tsc",
+          "curzon-hall",
+          "signboard-ctg",
+          "jalkuri",
+          "bhuigar",
+          "narayanganj-stadium",
+          "roni-market",
+          "narayanganj-dc-office",
+          "chashara",
+          "kalir-bazar",
+          "narayanganj-2-gate",
+          "nandirpara"
+        ]
       },
       "trips": [
-        { "dir": "up", "time": "06:50", "from": "নারায়ণগঞ্জ", "busNo": "4168" },
-        { "dir": "up", "time": "07:30", "from": "নারায়ণগঞ্জ" },
-        { "dir": "up", "time": "08:50", "from": "নারায়ণগঞ্জ", "busNo": "14-0064" },
-        { "dir": "up", "time": "09:50", "from": "নারায়ণগঞ্জ" },
-        { "dir": "down", "time": "13:05", "from": "মল চত্ত্বর", "busNo": "14-0064" },
-        { "dir": "down", "time": "14:30", "from": "মল চত্ত্বর", "busNo": "08-0035" },
-        { "dir": "down", "time": "16:05", "from": "মল চত্ত্বর", "busNo": "4168" },
-        { "dir": "down", "time": "17:10", "from": "ভিসি চত্বর" }
+        {
+          "dir": "up",
+          "time": "06:50",
+          "from": "narayanganj",
+          "busNo": "4168"
+        },
+        {
+          "dir": "up",
+          "time": "07:30",
+          "from": "narayanganj"
+        },
+        {
+          "dir": "up",
+          "time": "08:50",
+          "from": "narayanganj",
+          "busNo": "14-0064"
+        },
+        {
+          "dir": "up",
+          "time": "09:50",
+          "from": "narayanganj"
+        },
+        {
+          "dir": "down",
+          "time": "13:05",
+          "from": "mol-chottor",
+          "busNo": "14-0064"
+        },
+        {
+          "dir": "down",
+          "time": "14:30",
+          "from": "mol-chottor",
+          "busNo": "08-0035"
+        },
+        {
+          "dir": "down",
+          "time": "16:05",
+          "from": "mol-chottor",
+          "busNo": "4168"
+        },
+        {
+          "dir": "down",
+          "time": "17:10",
+          "from": "vc-chottor"
+        }
       ]
     },
-
     {
       "id": "mawa",
       "name": "Mawa (Bikrampur)",
@@ -445,12 +3712,54 @@
       "route": "Campus ↔ Mawa (Bikrampur)",
       "lastUpdated": "2024-10-06",
       "stops": {
-        "up": ["মাওয়া ঘাট", "মাওয়া চৌরাস্তা", "সমাসপুর", "শ্রীনগর ফেরিঘাট", "শ্রীনগর ভেজগাঁও", "সনবাড়ি", "ষোলঘর", "হাসাড়া স্কুল গেট", "হাসাড়া কলেজ গেট", "নিমতলী", "কয়ছাপাড়া কলেজ গেট", "কয়ছাপাড়া টোল প্লাজা", "আব্দুল্লাপুর", "রাজেন্দ্রপুর", "চলকটিয়া চৌরাস্তা", "কদমতলী চৌরাস্তা", "বাবুবাজার ব্রীজ", "তাঁতীবাজার", "ক্যাম্পাস"],
-        "down": ["ক্যাম্পাস", "রাজেন্দ্রপুর", "আব্দুল্লাপুর", "কয়ছাপাড়া টোল প্লাজা", "কয়ছাপাড়া কলেজ গেট", "নিমতলী", "হাসাড়া কলেজ গেট", "হাসাড়া স্কুল গেট", "ষোলঘর", "সনবাড়ি", "শ্রীনগর ভেজগাঁও", "শ্রীনগর ফেরিঘাট", "সমাসপুর", "মাওয়া চৌরাস্তা", "মাওয়া ঘাট"]
+        "up": [
+          "mawa-ghat",
+          "mawa-chowrasta",
+          "somaspur",
+          "sreenagar-ferighat",
+          "sreenagar-bhejgaon",
+          "sonbari",
+          "shologhor",
+          "hasara-school-gate",
+          "hasara-college-gate",
+          "nimtoli-sirajdikhan",
+          "koychhapara-college-gate",
+          "koychhapara-toll-plaza",
+          "abdullapur-keraniganj",
+          "rajendrapur-keraniganj",
+          "cholokotia-chowrasta",
+          "kadamtoli-keraniganj",
+          "babubazar-bridge",
+          "tatibazar",
+          "du-campus"
+        ],
+        "down": [
+          "du-campus",
+          "rajendrapur-keraniganj",
+          "abdullapur-keraniganj",
+          "koychhapara-toll-plaza",
+          "koychhapara-college-gate",
+          "nimtoli-sirajdikhan",
+          "hasara-college-gate",
+          "hasara-school-gate",
+          "shologhor",
+          "sonbari",
+          "sreenagar-bhejgaon",
+          "sreenagar-ferighat",
+          "somaspur",
+          "mawa-chowrasta",
+          "mawa-ghat"
+        ]
       },
       "trips": [
-        { "dir": "up", "time": "06:35" },
-        { "dir": "down", "time": "15:10" }
+        {
+          "dir": "up",
+          "time": "06:35"
+        },
+        {
+          "dir": "down",
+          "time": "15:10"
+        }
       ]
     }
   ]
