@@ -1,0 +1,3 @@
+# Raw chat export used as the data source (contains a private Gemini chat link)
+Gemini_*.json
+.claude/settings.local.json

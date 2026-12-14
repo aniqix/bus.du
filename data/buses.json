@@ -1,0 +1,457 @@
+{
+  "meta": {
+    "university": "University of Dhaka",
+    "operator": "BRTC",
+    "timezone": "Asia/Dhaka",
+    "serviceDays": [0, 1, 2, 3, 4],
+    "serviceDaysNote": "0 = Sunday ... 6 = Saturday. Assumed Sunday to Thursday; check with the transport office.",
+    "source": "DU transport office route sheets (16 pages), transcribed. Srabon stop list from the route poster.",
+    "contact": "+88-09666-911-463 (Ext-4316)",
+    "directions": {
+      "up": "To campus",
+      "down": "From campus"
+    }
+  },
+
+  "places": {
+    "vc-chottor":     { "name": "VC Chottor",      "nameBn": "ভিসি চত্বর",       "lat": 23.7337, "lng": 90.3929, "approx": true, "aliases": ["ভিসি চত্ত্বর", "VC Chattar"] },
+    "tsc":            { "name": "TSC",             "nameBn": "টিএসসি",          "lat": 23.7322, "lng": 90.3958, "approx": true, "aliases": [] },
+    "iml":            { "name": "IML",             "nameBn": "আইএমএল",          "lat": 23.7344, "lng": 90.3907, "approx": true, "aliases": ["Institute of Modern Languages"] },
+    "shahid-minar":   { "name": "Shahid Minar",    "nameBn": "শহীদ মিনার",       "lat": 23.7270, "lng": 90.3968, "approx": true, "aliases": [] },
+    "burn-unit":      { "name": "Burn Unit",       "nameBn": "বার্ন ইউনিট",       "lat": 23.7253, "lng": 90.3978, "approx": true, "aliases": [] },
+    "curzon-hall":    { "name": "Curzon Hall",     "nameBn": "কার্জন হল",        "lat": 23.7267, "lng": 90.4019, "approx": true, "aliases": ["CURZON HALL", "কার্জন"] },
+    "mol-chottor":    { "name": "Mol Chottor",     "nameBn": "মল চত্ত্বর",        "lat": 23.7339, "lng": 90.3947, "approx": true, "aliases": ["মলচত্বর", "মল চত্বর", "MOLL CHATTAR"] },
+    "senate":         { "name": "Senate Bhaban",   "nameBn": "সিনেট",            "lat": 23.7318, "lng": 90.3984, "approx": true, "aliases": ["Senate"] },
+    "doyel-chottor":  { "name": "Doyel Chottor",   "nameBn": "দোয়েল চত্ত্বর",     "lat": 23.7282, "lng": 90.4007, "approx": true, "aliases": ["দোয়েল চত্ত্বর (কার্জন)"] },
+
+    "khilgaon-police-fari": { "name": "Khilgaon Police Fari", "nameBn": "খিলগাঁও পুলিশ ফাঁড়ি", "lat": 23.7495, "lng": 90.4235, "approx": true, "aliases": ["খিলগাও পুলিশ ফাঁড়ি"] },
+    "khilgaon-railgate":    { "name": "Khilgaon Railgate",    "nameBn": "খিলগাঁও রেলগেট",     "lat": 23.7469, "lng": 90.4206, "approx": true, "aliases": [] },
+    "basabo":               { "name": "Basabo",               "nameBn": "বাসাবো",             "lat": 23.7409, "lng": 90.4290, "approx": true, "aliases": [] },
+    "boddho-mondir":        { "name": "Boddho Mondir",        "nameBn": "বৌদ্ধ মন্দির",        "lat": 23.7343, "lng": 90.4285, "approx": true, "aliases": ["Buddhist Monastery"] },
+    "mugda-medical":        { "name": "Mugda Medical",        "nameBn": "মুগদা মেডিকেল",       "lat": 23.7312, "lng": 90.4305, "approx": true, "aliases": [] },
+    "mugda-highway":        { "name": "Mugda Highway",        "nameBn": "মুগদা হাইওয়ে",        "lat": 23.7300, "lng": 90.4340, "approx": true, "aliases": [] },
+    "mugda-garments":       { "name": "Mugda Garments",       "nameBn": "মুগদা গার্মেন্টস",     "lat": 23.7285, "lng": 90.4320, "approx": true, "aliases": [] },
+    "mugda-stadium":        { "name": "Mugda Stadium",        "nameBn": "মুগদা স্টেডিয়াম",     "lat": 23.7270, "lng": 90.4370, "approx": true, "aliases": [] },
+    "manik-nogor":          { "name": "Manik Nogor",          "nameBn": "মানিক নগর",          "lat": 23.7215, "lng": 90.4330, "approx": true, "aliases": ["Manik Nagar"] },
+    "golapbag":             { "name": "Golapbag",             "nameBn": "গোলাপবাগ",           "lat": 23.7135, "lng": 90.4330, "approx": true, "aliases": [] }
+  },
+
+  "buses": [
+    {
+      "id": "srabon",
+      "name": "Srabon",
+      "nameBn": "শ্রাবন",
+      "route": "Curzon Hall ↔ Mugdapara",
+      "lastUpdated": "~5 months before Dec 2026",
+      "stops": {
+        "up": ["Golapbag", "Manik Nogor", "Mugda Stadium", "Mugda Garments", "Mugda Highway", "Mugda Medical", "Boddho Mondir", "Basabo", "Khilgaon Railgate", "Khilgaon Police Fari", "Burn Unit", "Shahid Minar", "TSC", "IML", "VC Chottor"],
+        "down": ["VC Chottor", "IML", "TSC", "Shahid Minar", "Burn Unit", "Khilgaon Police Fari", "Khilgaon Railgate", "Basabo", "Boddho Mondir", "Mugda Medical", "Mugda Highway", "Mugda Garments", "Mugda Stadium", "Manik Nogor", "Golapbag"]
+      },
+      "stopsNote": "The poster lists the stops but not their exact order along the road; this order is inferred from geography.",
+      "trips": [
+        { "dir": "up", "time": "07:00", "from": "Mugda Stadium" },
+        { "dir": "up", "time": "07:20", "from": "Mugda Stadium" },
+        { "dir": "up", "time": "07:55", "from": "Mugda Garments" },
+        { "dir": "up", "time": "08:15", "from": "Mugda Stadium" },
+        { "dir": "up", "time": "09:00", "from": "Mugda Stadium" },
+        { "dir": "up", "time": "10:00", "from": "Mugda Stadium" },
+        { "dir": "up", "time": "10:30", "from": "Mugda Stadium" },
+        { "dir": "down", "time": "12:15", "from": "VC Chottor", "note": "Returns to campus" },
+        { "dir": "down", "time": "13:30", "from": "VC Chottor" },
+        { "dir": "down", "time": "14:20", "from": "VC Chottor" },
+        { "dir": "down", "time": "15:00", "from": "VC Chottor" },
+        { "dir": "down", "time": "15:40", "from": "VC Chottor" },
+        { "dir": "down", "time": "16:30", "from": "VC Chottor" },
+        { "dir": "down", "time": "17:00", "from": "VC Chottor" },
+        { "dir": "down", "time": "17:30", "from": "VC Chottor" },
+        { "dir": "down", "time": "20:00", "from": "VC Chottor" }
+      ]
+    },
+
+    {
+      "id": "isha-kha",
+      "name": "Isha Kha",
+      "nameBn": "ঈশা খাঁ",
+      "route": "Curzon Hall ↔ Mograpara",
+      "lastUpdated": "~5 months before Dec 2026",
+      "stops": {
+        "up": ["মোগড়াপাড়া", "মদনপুর", "কাঁচপুর", "চিটাগাংরোড", "দশতলা", "মৌচাক", "সানারপাড়", "সাইনবোর্ড", "সাদ্দাম মার্কেট", "মাতুয়াইল", "রায়েরবাগ", "শনির আখড়া", "কাজলা", "ঢাবি"],
+        "down": ["ঢাবি", "কাজলা", "শনির আখড়া", "রায়েরবাগ", "মাতুয়াইল", "সাদ্দাম মার্কেট", "সাইনবোর্ড", "সানারপাড়", "মৌচাক", "দশতলা", "চিটাগাংরোড", "কাঁচপুর", "মদনপুর", "মোগড়াপাড়া"]
+      },
+      "trips": [
+        { "dir": "up", "time": "06:25", "from": "ভবেরচর", "deck": "single" },
+        { "dir": "up", "time": "06:50", "from": "কাঁচপুর", "deck": "double" },
+        { "dir": "up", "time": "07:10", "from": "মোগড়াপাড়া", "deck": "single" },
+        { "dir": "up", "time": "07:30", "from": "মোগড়াপাড়া", "deck": "double" },
+        { "dir": "up", "time": "07:40", "from": "ভবেরচর", "deck": "single", "staff": true },
+        { "dir": "up", "time": "07:55", "from": "কাঁচপুর", "deck": "double", "staff": true },
+        { "dir": "up", "time": "08:20", "from": "কাঁচপুর", "deck": "single" },
+        { "dir": "up", "time": "08:40", "from": "কাঁচপুর", "deck": "double" },
+        { "dir": "up", "time": "09:00", "from": "মাতুয়াইল", "deck": "single" },
+        { "dir": "up", "time": "09:30", "from": "মোগড়াপাড়া", "deck": "single" },
+        { "dir": "up", "time": "10:00", "from": "মাতুয়াইল", "deck": "single" },
+        { "dir": "down", "time": "12:20", "from": "ভিসি চত্বর", "to": "কাঁচপুর", "deck": "single" },
+        { "dir": "down", "time": "13:35", "from": "সিনেট", "to": "ভবেরচর", "deck": "single" },
+        { "dir": "down", "time": "13:35", "from": "ভিসি চত্বর", "to": "কাঁচপুর", "deck": "double" },
+        { "dir": "down", "time": "14:30", "from": "ভিসি চত্বর", "to": "কাঁচপুর", "deck": "double" },
+        { "dir": "down", "time": "15:30", "from": "ভিসি চত্বর", "to": "মোগড়াপাড়া", "deck": "single" },
+        { "dir": "down", "time": "16:05", "from": "ভিসি চত্বর", "to": "ভবেরচর", "deck": "single", "staff": true },
+        { "dir": "down", "time": "16:10", "from": "ভিসি চত্বর", "to": "কাঁচপুর", "deck": "double", "staff": true },
+        { "dir": "down", "time": "16:40", "from": "সিনেট", "to": "কাঁচপুর", "deck": "single" },
+        { "dir": "down", "time": "17:10", "from": "ভিসি চত্বর", "to": "কাঁচপুর", "deck": "double" },
+        { "dir": "down", "time": "17:40", "from": "ভিসি চত্বর", "to": "মোগড়াপাড়া", "deck": "double" },
+        { "dir": "down", "time": "20:00", "from": "ভিসি চত্বর", "to": "মোগড়াপাড়া", "deck": "single" }
+      ]
+    },
+
+    {
+      "id": "boishakhi",
+      "name": "Boishakhi",
+      "nameBn": "বৈশাখী",
+      "route": "Campus ↔ Mirpur 14 / Kochukhet",
+      "lastUpdated": "~5 months before Dec 2026",
+      "stops": {
+        "up": ["পুলপাড়", "মিলি সুপার মার্কেট", "১৪ নম্বর", "পুলিশ কলেজ", "পুলিশ স্টাফ কলেজ", "১৩ নম্বর", "পানির ট্যাংকি", "১০ নম্বর (শাহজালাল ইসলামী ব্যাংকের পরে)", "কাজীপাড়া ওভারব্রীজ", "শেওড়াপাড়া বাসস্ট্যান্ড (পুলিশ বক্সের পাশে)", "তালতলা", "শেরে বাংলা কৃষি বিশ্ববিদ্যালয় সেকেন্ড গেট"],
+        "down": ["শেরে বাংলা কৃষি বিশ্ববিদ্যালয় সেকেন্ড গেট", "তালতলা", "শেওড়াপাড়া", "শেওড়াপাড়া টেকনিক্যাল", "কাজীপাড়া", "আল হেলাল এর অপোজিট", "১০ নম্বর ওভার ব্রীজ", "পানির ট্যাংকি", "১৩ নম্বর", "পুলিশ স্টাফ কলেজ", "পুলিশ কলেজ", "১৪ নম্বর", "পুলপাড়"]
+      },
+      "trips": [
+        { "dir": "up", "time": "06:40", "from": "কচুক্ষেত" },
+        { "dir": "up", "time": "07:00", "from": "মিলি সুপার মার্কেট" },
+        { "dir": "up", "time": "07:30", "from": "মিলি সুপার মার্কেট" },
+        { "dir": "up", "time": "08:00", "from": "মিলি সুপার মার্কেট" },
+        { "dir": "up", "time": "08:45", "from": "মিলি সুপার মার্কেট" },
+        { "dir": "up", "time": "09:25", "from": "মিলি সুপার মার্কেট" },
+        { "dir": "up", "time": "10:00", "from": "মিলি সুপার মার্কেট" },
+        { "dir": "down", "time": "12:30", "from": "কার্জন হল" },
+        { "dir": "down", "time": "13:15", "from": "কার্জন হল" },
+        { "dir": "down", "time": "14:20", "from": "কার্জন হল" },
+        { "dir": "down", "time": "15:30", "from": "কার্জন হল" },
+        { "dir": "down", "time": "16:15", "from": "কার্জন হল" },
+        { "dir": "down", "time": "16:45", "from": "কার্জন হল" },
+        { "dir": "down", "time": "17:30", "from": "কার্জন হল" },
+        { "dir": "down", "time": "20:00", "from": "কার্জন হল" }
+      ]
+    },
+
+    {
+      "id": "choitali",
+      "name": "Choitali",
+      "nameBn": "চৈতালী",
+      "route": "Curzon Hall ↔ Mirpur 12",
+      "lastUpdated": "~5 months before Dec 2026",
+      "stops": {
+        "up": ["মিরপুর-১২", "মিরপুর-১১.৩০", "মিরপুর-৬", "মিরপুর-২", "মিরপুর-১", "বাংলা কলেজ", "টেকনিক্যাল", "শ্যামলী", "মলচত্বর", "টিএসসি"],
+        "down": ["টিএসসি", "মলচত্বর", "শ্যামলী", "টেকনিক্যাল", "বাংলা কলেজ", "মিরপুর-১", "মিরপুর-২", "মিরপুর-৬", "মিরপুর-১১.৩০", "মিরপুর-১২"]
+      },
+      "trips": [
+        { "dir": "up", "time": "06:40", "from": "মিরপুর-১২" },
+        { "dir": "up", "time": "07:10", "from": "মিরপুর-১২" },
+        { "dir": "up", "time": "07:10", "from": "মিরপুর-১২" },
+        { "dir": "up", "time": "07:40", "from": "মিরপুর-১২" },
+        { "dir": "up", "time": "08:20", "from": "মিরপুর-১২" },
+        { "dir": "up", "time": "09:00", "from": "মিরপুর-১২" },
+        { "dir": "up", "time": "10:00", "from": "মিরপুর-১২" },
+        { "dir": "up", "time": "10:00", "from": "মিরপুর-১২" },
+        { "dir": "down", "time": "12:20", "from": "মল চত্ত্বর" },
+        { "dir": "down", "time": "13:35", "from": "মল চত্ত্বর" },
+        { "dir": "down", "time": "14:35", "from": "কার্জন হল" },
+        { "dir": "down", "time": "15:35", "from": "কার্জন হল" },
+        { "dir": "down", "time": "16:20", "from": "মল চত্ত্বর" },
+        { "dir": "down", "time": "17:10", "from": "কার্জন হল" },
+        { "dir": "down", "time": "17:40", "from": "কার্জন হল" },
+        { "dir": "down", "time": "19:30" }
+      ]
+    },
+
+    {
+      "id": "torongo",
+      "name": "Torongo",
+      "nameBn": "তরঙ্গ",
+      "route": "Curzon Hall ↔ Mohammadpur",
+      "lastUpdated": null,
+      "stops": {
+        "up": ["ডিআরএমসি (শুধু ৭টার বাস)", "মৈত্রী কাউন্টার", "মোহাম্মদপুর বাসস্ট্যান্ড", "একাডেমিয়া", "ধানমন্ডি ২৭ যাত্রী ছাউনি", "ধানমন্ডি ১৯ (আবাহনি মাঠ)", "ধানমন্ডি ১৫ (কাকলী)", "জিগাতলা (এক্সট্যাসি শোরুমের সামনে)", "নীলক্ষেত মোড়", "কলা ভবন", "টিএসসি", "মোতাহার হোসেন ভবন", "কার্জন হল"],
+        "down": ["কার্জন হল", "মোতাহার হোসেন ভবন", "টিএসসি", "ভিসি চত্ত্বর", "জিগাতলা", "১৫ নাম্বার (বিএফসি)", "স্টার কাবাব", "শংকর", "গ্রাফিক্স কলেজ", "বাস স্ট্যান্ড", "নূরজাহান রোড", "সলিমউল্লাহ রোড", "টাউনহল", "আসাদ গেট"]
+      },
+      "trips": [
+        { "dir": "up", "time": "07:10", "from": "মোহাম্মদপুর ক্লাব পার্ক" },
+        { "dir": "up", "time": "07:30", "from": "মোহাম্মদপুর ক্লাব পার্ক" },
+        { "dir": "up", "time": "08:00", "from": "মোহাম্মদপুর ক্লাব পার্ক" },
+        { "dir": "up", "time": "08:30", "from": "মোহাম্মদপুর ক্লাব পার্ক" },
+        { "dir": "up", "time": "08:45", "from": "বসিলা" },
+        { "dir": "up", "time": "09:30", "from": "মোহাম্মদপুর ক্লাব পার্ক" },
+        { "dir": "up", "time": "10:00", "from": "মোহাম্মদপুর ক্লাব পার্ক" },
+        { "dir": "up", "time": "10:15", "from": "মোহাম্মদপুর ক্লাব পার্ক" },
+        { "dir": "down", "time": "12:40", "from": "কার্জন হল", "deck": "single" },
+        { "dir": "down", "time": "13:10", "from": "কার্জন হল" },
+        { "dir": "down", "time": "13:50", "from": "কার্জন হল" },
+        { "dir": "down", "time": "14:30", "from": "কার্জন হল" },
+        { "dir": "down", "time": "15:10", "from": "কার্জন হল" },
+        { "dir": "down", "time": "15:40", "from": "কার্জন হল" },
+        { "dir": "down", "time": "16:10", "from": "কার্জন হল" },
+        { "dir": "down", "time": "16:40", "from": "কার্জন হল", "to": "বসিলা" },
+        { "dir": "down", "time": "17:10", "from": "কার্জন হল" },
+        { "dir": "down", "time": "17:30", "from": "কার্জন হল" },
+        { "dir": "down", "time": "20:00", "from": "কার্জন হল" }
+      ]
+    },
+
+    {
+      "id": "khonika",
+      "name": "Khonika",
+      "nameBn": "ক্ষণিকা",
+      "route": "Curzon Hall ↔ Tongi / Gazipur",
+      "lastUpdated": null,
+      "notes": "The 3:30, 5:10 and 5:40 down trips leave Curzon, come to TSC, then go via Shahbag towards Gazipur. These 3 buses do not go round VC Chottor.",
+      "stops": {
+        "up": ["শিববাড়ি", "চৌরাস্তা", "বাইপাস", "মালেকের বাড়ি", "সাইনবোর্ড", "বোর্ডবাজার", "বড়বাড়ি", "কলেজগেইট", "স্টেশনরোড", "টঙ্গী বাজার", "আবদুল্লাহপুর", "হাউজবিল্ডিং", "আজমপুর", "জসিমউদ্দিন", "বিমানবন্দর", "কাওলা", "খিলক্ষেত", "বিশ্বরোড", "শ্যাওড়া", "কুর্মিটোলা"],
+        "down": ["কুর্মিটোলা", "শ্যাওড়া", "বিশ্বরোড", "খিলক্ষেত", "কাওলা", "বিমানবন্দর", "জসিমউদ্দিন", "আজমপুর", "হাউজবিল্ডিং", "আবদুল্লাহপুর", "টঙ্গী বাজার", "স্টেশনরোড", "কলেজগেইট", "বড়বাড়ি", "বোর্ডবাজার", "সাইনবোর্ড", "মালেকের বাড়ি", "বাইপাস", "চৌরাস্তা", "শিববাড়ি"]
+      },
+      "trips": [
+        { "dir": "up", "time": "06:15", "from": "শিববাড়ি" },
+        { "dir": "up", "time": "06:30", "from": "কোনাবাড়ি" },
+        { "dir": "up", "time": "06:30", "from": "কলেজগেইট" },
+        { "dir": "up", "time": "06:45", "from": "চৌরাস্তা" },
+        { "dir": "up", "time": "07:00", "from": "কলেজগেইট" },
+        { "dir": "up", "time": "07:10", "from": "শিববাড়ি" },
+        { "dir": "up", "time": "07:30", "from": "কলেজগেইট" },
+        { "dir": "up", "time": "08:15", "from": "শিববাড়ি" },
+        { "dir": "up", "time": "08:15", "from": "কলেজগেইট" },
+        { "dir": "up", "time": "08:45", "from": "কলেজগেইট" },
+        { "dir": "up", "time": "09:30", "from": "কলেজগেইট" },
+        { "dir": "down", "time": "12:15", "from": "কার্জন হল", "to": "কলেজগেইট" },
+        { "dir": "down", "time": "13:10", "from": "কার্জন হল", "to": "শিববাড়ি" },
+        { "dir": "down", "time": "13:50", "from": "ভিসি চত্বর", "to": "কলেজগেইট" },
+        { "dir": "down", "time": "14:45", "from": "কার্জন হল", "to": "কোনাবাড়ি" },
+        { "dir": "down", "time": "15:20", "from": "ভিসি চত্বর", "to": "শিববাড়ি" },
+        { "dir": "down", "time": "15:50", "from": "কার্জন হল", "to": "কলেজগেইট", "note": "Expressway via Kuril" },
+        { "dir": "down", "time": "16:15", "from": "ভিসি চত্বর", "to": "শিববাড়ি", "note": "Expressway via Kuril" },
+        { "dir": "down", "time": "16:40", "from": "কার্জন হল", "to": "কলেজগেইট" },
+        { "dir": "down", "time": "17:10", "from": "কার্জন হল", "to": "শিববাড়ি", "note": "Expressway via Airport" },
+        { "dir": "down", "time": "17:40", "from": "ভিসি চত্বর", "to": "কলেজগেইট" },
+        { "dir": "down", "time": "19:30", "from": "ভিসি চত্বর", "to": "কলেজগেইট" }
+      ]
+    },
+
+    {
+      "id": "falguni",
+      "name": "Falguni",
+      "nameBn": "ফাল্গুনী",
+      "route": "Curzon Hall ↔ Badda, Gulshan",
+      "lastUpdated": "~5 months before Dec 2026",
+      "stops": {
+        "up": ["লিংক রোড", "হোসেন মার্কেট", "উত্তর বাড্ডা", "সুবাস্তু", "শাহজাদপুর", "বাঁশতলা", "নতুন বাজার", "গুলশান ১", "টিবি গেইট", "ওয়্যারলেস", "আমতলী", "মহাখালী", "নাবিস্কো"],
+        "down": ["নাবিস্কো", "মহাখালী", "আমতলী", "ওয়্যারলেস", "টিবি গেইট", "গুলশান ১", "গুদারাঘাট", "লিংক রোড", "মধ্য বাড্ডা", "হোসেন মার্কেট", "উত্তর বাড্ডা", "সুবাস্তু", "শাহজাদপুর", "বাঁশতলা", "নতুন বাজার"]
+      },
+      "trips": [
+        { "dir": "up", "time": "06:40" },
+        { "dir": "up", "time": "07:30", "from": "বসুন্ধরা" },
+        { "dir": "up", "time": "08:40", "from": "নতুন বাজার" },
+        { "dir": "up", "time": "09:40", "from": "বসুন্ধরা" },
+        { "dir": "down", "time": "13:10", "from": "ভিসি চত্বর" },
+        { "dir": "down", "time": "14:30", "from": "ভিসি চত্বর" },
+        { "dir": "down", "time": "16:10", "from": "ভিসি চত্বর" },
+        { "dir": "down", "time": "17:10", "from": "ভিসি চত্বর" },
+        { "dir": "down", "time": "19:30", "from": "ভিসি চত্বর" }
+      ]
+    },
+
+    {
+      "id": "moitree",
+      "name": "Moitree",
+      "nameBn": "মৈত্রী",
+      "route": "Curzon Hall ↔ Adamjee I.E.T School",
+      "lastUpdated": "2025-07-23",
+      "stops": {
+        "up": ["আই. ই. টি স্কুল", "পাঠানটোলি", "চৌধুরী পাড়া", "২ নম্বর", "জাউলাপার", "আদমজী", "পাওয়ার হাউস", "সিদ্ধিরগঞ্জ", "চিটাগাং রোড", "গলাকাটা", "রানীমহল", "সারুলিয়া বাজার", "স্টাফকোয়াটার", "বাঁশেরপুল", "কোনাপাড়া", "মাতুয়াইল", "ভাংগা প্রেস", "যাত্রাবাড়ী"],
+        "down": ["যাত্রাবাড়ী", "ভাংগা প্রেস", "মাতুয়াইল", "কোনাপাড়া", "বাঁশেরপুল", "স্টাফকোয়াটার", "সারুলিয়া বাজার", "রানীমহল", "গলাকাটা", "চিটাগাং রোড", "সিদ্ধিরগঞ্জ", "পাওয়ার হাউস", "আদমজী", "জাউলাপার", "২ নম্বর", "চৌধুরী পাড়া", "পাঠানটোলি", "আই. ই. টি স্কুল"]
+      },
+      "trips": [
+        { "dir": "up", "time": "06:25", "from": "আই. ই. টি স্কুল" },
+        { "dir": "up", "time": "07:10", "from": "আই. ই. টি স্কুল" },
+        { "dir": "up", "time": "08:00", "from": "রানীমহল", "staff": true },
+        { "dir": "up", "time": "08:20", "from": "আই. ই. টি স্কুল" },
+        { "dir": "up", "time": "09:20", "from": "আই. ই. টি স্কুল" },
+        { "dir": "down", "time": "12:15", "from": "ভিসি চত্বর", "to": "আই. ই. টি স্কুল" },
+        { "dir": "down", "time": "13:15", "from": "ভিসি চত্বর", "to": "আই. ই. টি স্কুল" },
+        { "dir": "down", "time": "14:15", "from": "ভিসি চত্বর", "to": "আই. ই. টি স্কুল" },
+        { "dir": "down", "time": "15:35", "from": "ভিসি চত্বর", "to": "আই. ই. টি স্কুল" },
+        { "dir": "down", "time": "17:05", "from": "ভিসি চত্বর", "to": "রানীমহল", "staff": true },
+        { "dir": "down", "time": "17:15", "from": "ভিসি চত্বর", "to": "আই. ই. টি স্কুল", "staff": true }
+      ]
+    },
+
+    {
+      "id": "boshonto",
+      "name": "Boshonto",
+      "nameBn": "বসন্ত",
+      "route": "Curzon Hall ↔ Rampura",
+      "lastUpdated": "~5 months before Dec 2026",
+      "stops": {
+        "up": ["রামপুরা টিভি সেন্টার", "রামপুরা বাজার", "হাজীপাড়া পেট্রোল পাম্প", "মালিবাগ কমিউনিটি সেন্টার", "খিলগাঁও পুলিশ ফাঁড়ি"],
+        "down": ["ভিসি চত্বর", "কেন্দ্রীয় লাইব্রেরি", "এনেক্স বিল্ডিং", "দোয়েল চত্ত্বর", "খিলগাঁও পুলিশ ফাঁড়ি", "মালিবাগ কমিউনিটি সেন্টার", "হাজীপাড়া পেট্রোল পাম্প", "রামপুরা বাজার", "রামপুরা টিভি সেন্টার"]
+      },
+      "trips": [
+        { "dir": "up", "time": "07:20" },
+        { "dir": "up", "time": "08:00" },
+        { "dir": "up", "time": "09:00" },
+        { "dir": "up", "time": "09:50" },
+        { "dir": "up", "time": "10:30" },
+        { "dir": "down", "time": "12:35", "from": "ভিসি চত্বর" },
+        { "dir": "down", "time": "13:35", "from": "ভিসি চত্বর" },
+        { "dir": "down", "time": "14:35", "from": "ভিসি চত্বর" },
+        { "dir": "down", "time": "15:35", "from": "ভিসি চত্বর" },
+        { "dir": "down", "time": "16:35", "from": "ভিসি চত্বর" },
+        { "dir": "down", "time": "17:35", "from": "ভিসি চত্বর" },
+        { "dir": "down", "time": "20:00", "from": "ভিসি চত্বর" }
+      ]
+    },
+
+    {
+      "id": "kinchit",
+      "name": "Kinchit",
+      "nameBn": "কিঞ্চিৎ",
+      "route": "Curzon Hall ↔ Kamalapur",
+      "lastUpdated": "~5 months before Dec 2026",
+      "stops": {
+        "up": ["Arambagh", "Kamalapur", "Ideal School & College gate", "Rajarbagh", "Malibagh", "Mouchak", "Wireless"],
+        "down": ["Wireless", "Mouchak", "Malibagh", "Rajarbagh", "Ideal School & College gate", "Kamalapur", "Arambagh"]
+      },
+      "trips": [
+        { "dir": "up", "time": "07:00" },
+        { "dir": "up", "time": "08:00" },
+        { "dir": "up", "time": "08:50" },
+        { "dir": "up", "time": "09:50" },
+        { "dir": "down", "time": "12:30" },
+        { "dir": "down", "time": "13:30" },
+        { "dir": "down", "time": "14:30" },
+        { "dir": "down", "time": "15:20" },
+        { "dir": "down", "time": "16:20" },
+        { "dir": "down", "time": "17:00" },
+        { "dir": "down", "time": "17:30" },
+        { "dir": "down", "time": "20:00" }
+      ]
+    },
+
+    {
+      "id": "ullash",
+      "name": "Ullash",
+      "nameBn": "উল্লাস",
+      "route": "Curzon Hall ↔ Postogola",
+      "lastUpdated": "~5 months before Dec 2026",
+      "stops": {
+        "up": ["পোস্তগোলা", "জুরাইন", "ধোলাইপাড়", "নবীনগর", "মীর হাজীরবাগ", "দয়াগঞ্জ", "টিকাটুলী", "ঢাবি"],
+        "down": ["ঢাবি", "টিকাটুলী (ফ্লাইওভার)", "ধোলাইপাড়", "পোস্তগোলা", "জুরাইন", "নবীনগর", "মীর হাজীরবাগ", "দয়াগঞ্জ"]
+      },
+      "trips": [
+        { "dir": "up", "time": "07:00", "from": "পোস্তগোলা" },
+        { "dir": "up", "time": "08:00", "from": "পোস্তগোলা" },
+        { "dir": "up", "time": "08:30", "from": "পোস্তগোলা" },
+        { "dir": "up", "time": "09:00", "from": "পোস্তগোলা" },
+        { "dir": "up", "time": "09:30", "from": "পোস্তগোলা" },
+        { "dir": "up", "time": "10:00", "from": "পোস্তগোলা" },
+        { "dir": "down", "time": "12:10", "from": "ভিসি চত্বর" },
+        { "dir": "down", "time": "13:10", "from": "ভিসি চত্বর" },
+        { "dir": "down", "time": "14:10", "from": "ভিসি চত্বর" },
+        { "dir": "down", "time": "15:10", "from": "ভিসি চত্বর" },
+        { "dir": "down", "time": "16:15", "from": "ভিসি চত্বর" },
+        { "dir": "down", "time": "17:10", "from": "ভিসি চত্বর" },
+        { "dir": "down", "time": "17:35", "from": "ভিসি চত্বর" },
+        { "dir": "down", "time": "19:30", "from": "ভিসি চত্বর" }
+      ]
+    },
+
+    {
+      "id": "idrakpur",
+      "name": "Idrakpur",
+      "nameBn": "ইদ্রাকপুর",
+      "route": "Campus ↔ Idrakpur (Munshiganj)",
+      "lastUpdated": "2024-10-06",
+      "stops": {
+        "up": ["ইদ্রাকপুর", "মুক্তারপুর", "পঞ্চবটি", "গোরস্তান", "চাষাঢ়া", "উপজেলা", "শিবু মার্কেট", "স্টেডিয়াম", "জালকুড়ি", "ভুইগড়", "সাইনবোর্ড", "মলচত্বর"],
+        "down": ["মলচত্বর", "সাইনবোর্ড", "ভুইগড়", "জালকুড়ি", "স্টেডিয়াম", "শিবু মার্কেট", "উপজেলা", "চাষাঢ়া", "গোরস্তান", "পঞ্চবটি", "মুক্তারপুর", "ইদ্রাকপুর"]
+      },
+      "trips": [
+        { "dir": "up", "time": "06:35" },
+        { "dir": "down", "time": "15:10" }
+      ]
+    },
+
+    {
+      "id": "wari-bateshwar",
+      "name": "Wari-Bateshwar",
+      "nameBn": "উয়ারী-বটেশ্বর",
+      "route": "Curzon Hall ↔ Baroicha",
+      "lastUpdated": "2024-10-06",
+      "stops": {
+        "up": ["ইটাখোলা", "বেলানগর", "সাহেপ্রতাপ", "পাঁচদোনা", "মাধবদী", "পুরিন্দা", "গাউসিয়া ব্রীজ", "বরফা", "বরাবর", "ক্যাম্পাস"],
+        "down": ["ক্যাম্পাস", "বরাবর", "বরফা", "গাউসিয়া ব্রীজ", "পুরিন্দা", "মাধবদী", "পাঁচদোনা", "সাহেপ্রতাপ", "বেলানগর", "ইটাখোলা"]
+      },
+      "trips": [
+        { "dir": "up", "time": "06:20", "busNo": "11-0061" },
+        { "dir": "up", "time": "06:30", "from": "বারৈচা" },
+        { "dir": "down", "time": "14:00", "from": "মল চত্ত্বর" },
+        { "dir": "down", "time": "16:45", "from": "মল চত্ত্বর" }
+      ]
+    },
+
+    {
+      "id": "hemonto",
+      "name": "Hemonto",
+      "nameBn": "হেমন্ত",
+      "route": "Curzon Hall ↔ Savar / Nabinagar",
+      "lastUpdated": "2024-10-06",
+      "stops": {
+        "up": ["সাভার / নবীনগর", "নবীনগর জয়া", "বিশমাইল", "সি এম বি", "সাভার স্ট্যান্ড", "খানা স্ট্যান্ড", "গেন্ডা", "ফুলবাড়ীয়া", "ওলাইন", "গাবতলী", "ক্যাম্পাস"],
+        "down": ["ক্যাম্পাস", "গাবতলী", "ওলাইন", "ফুলবাড়ীয়া", "গেন্ডা", "খানা স্ট্যান্ড", "সাভার স্ট্যান্ড", "সি এম বি", "বিশমাইল", "নবীনগর জয়া", "সাভার / নবীনগর"]
+      },
+      "trips": [
+        { "dir": "up", "time": "06:10" },
+        { "dir": "up", "time": "07:00" },
+        { "dir": "up", "time": "07:30" },
+        { "dir": "up", "time": "08:30" },
+        { "dir": "down", "time": "13:10" },
+        { "dir": "down", "time": "15:10" },
+        { "dir": "down", "time": "17:00" }
+      ]
+    },
+
+    {
+      "id": "anondo",
+      "name": "Anondo",
+      "nameBn": "আনন্দ",
+      "route": "Campus ↔ Narayanganj",
+      "lastUpdated": "2024-10-06",
+      "stops": {
+        "up": ["নন্দিরপাড়া", "২ নম্বর গেট", "কালীরবাজার", "চাষাঢ়া", "জেলা প্রশাসন", "রনি মার্কেট", "স্টেডিয়াম", "ভুইগড়", "জালকুড়ি", "সাইনবোর্ড", "কার্জন হল", "টিএসসি", "মল চত্ত্বর"],
+        "down": ["মল চত্ত্বর", "টিএসসি", "কার্জন হল", "সাইনবোর্ড", "জালকুড়ি", "ভুইগড়", "স্টেডিয়াম", "রনি মার্কেট", "জেলা প্রশাসন", "চাষাঢ়া", "কালীরবাজার", "২ নম্বর গেট", "নন্দিরপাড়া"]
+      },
+      "trips": [
+        { "dir": "up", "time": "06:50", "from": "নারায়ণগঞ্জ", "busNo": "4168" },
+        { "dir": "up", "time": "07:30", "from": "নারায়ণগঞ্জ" },
+        { "dir": "up", "time": "08:50", "from": "নারায়ণগঞ্জ", "busNo": "14-0064" },
+        { "dir": "up", "time": "09:50", "from": "নারায়ণগঞ্জ" },
+        { "dir": "down", "time": "13:05", "from": "মল চত্ত্বর", "busNo": "14-0064" },
+        { "dir": "down", "time": "14:30", "from": "মল চত্ত্বর", "busNo": "08-0035" },
+        { "dir": "down", "time": "16:05", "from": "মল চত্ত্বর", "busNo": "4168" },
+        { "dir": "down", "time": "17:10", "from": "ভিসি চত্বর" }
+      ]
+    },
+
+    {
+      "id": "mawa",
+      "name": "Mawa (Bikrampur)",
+      "nameBn": "মাওয়া (বিক্রমপুর)",
+      "route": "Campus ↔ Mawa (Bikrampur)",
+      "lastUpdated": "2024-10-06",
+      "stops": {
+        "up": ["মাওয়া ঘাট", "মাওয়া চৌরাস্তা", "সমাসপুর", "শ্রীনগর ফেরিঘাট", "শ্রীনগর ভেজগাঁও", "সনবাড়ি", "ষোলঘর", "হাসাড়া স্কুল গেট", "হাসাড়া কলেজ গেট", "নিমতলী", "কয়ছাপাড়া কলেজ গেট", "কয়ছাপাড়া টোল প্লাজা", "আব্দুল্লাপুর", "রাজেন্দ্রপুর", "চলকটিয়া চৌরাস্তা", "কদমতলী চৌরাস্তা", "বাবুবাজার ব্রীজ", "তাঁতীবাজার", "ক্যাম্পাস"],
+        "down": ["ক্যাম্পাস", "রাজেন্দ্রপুর", "আব্দুল্লাপুর", "কয়ছাপাড়া টোল প্লাজা", "কয়ছাপাড়া কলেজ গেট", "নিমতলী", "হাসাড়া কলেজ গেট", "হাসাড়া স্কুল গেট", "ষোলঘর", "সনবাড়ি", "শ্রীনগর ভেজগাঁও", "শ্রীনগর ফেরিঘাট", "সমাসপুর", "মাওয়া চৌরাস্তা", "মাওয়া ঘাট"]
+      },
+      "trips": [
+        { "dir": "up", "time": "06:35" },
+        { "dir": "down", "time": "15:10" }
+      ]
+    }
+  ]
+}

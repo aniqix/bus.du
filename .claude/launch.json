@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lal-bus",
+      "runtimeExecutable": "py",
+      "runtimeArgs": ["-m", "http.server", "8000", "--directory", "C:/Users/Anik/Desktop/Project/lal bus"],
+      "port": 8000
+    }
+  ]
+}
