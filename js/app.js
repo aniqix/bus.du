@@ -1,25 +1,161 @@
-/* Lal Bus — University of Dhaka bus finder.
+/* Lal Bus: University of Dhaka bus finder.
    All data comes from data/buses.json. Times are Dhaka local time. */
 (() => {
   "use strict";
 
   const TZ = "Asia/Dhaka";
-  const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const PAGE = 12;
+  const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
+
+  /* ---------- strings ---------- */
+
+  const STR = {
+    bn: {
+      brand: "লাল বাস",
+      title: "লাল বাস · ঢাবি বাস",
+      finderTitle: "কোথায় যাবেন?",
+      finderLede: "জায়গার নাম লিখুন। কোন বাস সেখানে থামে আর পরেরটা কখন ছাড়ে, দেখাবে",
+      searchPlaceholder: "যেমন: বাসাবো, মিরপুর ১০, Gulshan",
+      searchLabel: "গন্তব্য",
+      nearestStop: "কাছের স্টপ",
+      locating: "খুঁজছি…",
+      nextBuses: "পরের বাস",
+      all: "সব",
+      toCampus: "ক্যাম্পাসে",
+      fromCampus: "ক্যাম্পাস থেকে",
+      showMore: "আরও দেখুন",
+      allBuses: "সব বাস",
+      close: "বন্ধ করুন",
+      disclaimer: "বাসের সময় বদলাতে পারে। ম্যাপের পিন আর পৌঁছানোর সময় আনুমানিক",
+      source: (c) => `তথ্য: ঢাবি পরিবহন অফিসের রুট শিট। পরিবহন অফিস: ${c}`,
+      today: "আজ",
+      tomorrow: "আগামীকাল",
+      days: ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"],
+      daysShort: ["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি"],
+      months: ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"],
+      now: "এখনই",
+      inMin: (m) => `${m} মিনিট পরে`,
+      inHour: (h, m) => (m ? `${h} ঘণ্টা ${m} মিনিট পরে` : `${h} ঘণ্টা পরে`),
+      campus: "ক্যাম্পাস",
+      stopsCount: (n) => `${n}টি স্টপ`,
+      holidayToday: "আজ বিশ্ববিদ্যালয় ছুটি: শুধু ছুটির দিনের বাস চলবে",
+      offDay: (d) => `${d} নিয়মিত বাস চলে না। ছুটির দিনের বাস আর পরের দিনের সময় দেখানো হচ্ছে`,
+      noMoreToday: "আজ আর বাস নেই। পরের দিনের সময় দেখানো হচ্ছে",
+      noTrips: "কোনো বাস পাওয়া যায়নি",
+      noUpcoming: "সামনে কোনো বাস নেই",
+      noResult: (q) => `“${q}” নামে কোনো স্টপ পাওয়া যায়নি। অন্য বানানে, বাংলায় বা ইংরেজিতে লিখে দেখুন`,
+      stopsAt: (x) => `${x}-এ থামে`,
+      leaveCampus: "ক্যাম্পাস থেকে",
+      toCampusLeg: "ক্যাম্পাসে",
+      atStop: (x, tm) => `${x}-এ ${tm}`,
+      nearest: (x, d) => `কাছের স্টপ: ${x} (${d} দূরে)`,
+      noGeo: "আপনার ব্রাউজার লোকেশন দিতে পারে না",
+      geoErr: (m) => `লোকেশন পাওয়া যায়নি: ${m}`,
+      staff: "স্টাফ বাস · ছাত্রছাত্রী যেতে পারবে",
+      double: "ডাবল ডেকার",
+      holidayOnly: "শুধু ছুটির দিনে",
+      alsoHoliday: "ছুটির দিনেও",
+      timetable: "সময়সূচি",
+      stops: "স্টপ",
+      updated: (d) => `হালনাগাদ ${d}`,
+      approxDate: "প্রায়",
+      noTimetable: "কোনো সময় দেওয়া নেই",
+      offset: (tm, x) => `${x} থেকে ${tm}`,
+      minutes: (a, b) => (a === b ? `+${a} মিনিট` : `+${a}–${b} মিনিট`),
+      approx: "আনুমানিক পিন",
+      verified: "যাচাই করা পিন",
+      map: "ম্যাপ",
+      findOnMap: "ম্যাপে খুঁজুন",
+      wrongPin: "ভুল জায়গা?",
+      openMaps: "গুগল ম্যাপে খুলুন",
+      loadErr: (e) => `বাসের তথ্য লোড হয়নি (${e})। ফাইলটি ডাবল-ক্লিক করে না খুলে একটি ওয়েব সার্ভার দিয়ে খুলুন`,
+      km: (n) => `${n} কিমি`,
+      m: (n) => `${n} মিটার`,
+    },
+    en: {
+      brand: "Lal Bus",
+      title: "Lal Bus · DU buses",
+      finderTitle: "Where are you going?",
+      finderLede: "Type a place to see which buses stop there and when the next one leaves",
+      searchPlaceholder: "e.g. Basabo, Mirpur 10, গুলশান",
+      searchLabel: "Destination",
+      nearestStop: "Nearest stop",
+      locating: "Locating…",
+      nextBuses: "Next buses",
+      all: "All",
+      toCampus: "To campus",
+      fromCampus: "From campus",
+      showMore: "Show more",
+      allBuses: "All buses",
+      close: "Close",
+      disclaimer: "Bus times can change. Map pins and arrival times are estimates",
+      source: (c) => `Source: DU transport office route sheets. Transport office: ${c}`,
+      today: "Today",
+      tomorrow: "Tomorrow",
+      days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      daysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+      months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+      now: "now",
+      inMin: (m) => `in ${m} min`,
+      inHour: (h, m) => (m ? `in ${h} h ${m} min` : `in ${h} h`),
+      campus: "Campus",
+      stopsCount: (n) => `${n} stops`,
+      holidayToday: "University holiday today: only holiday trips run",
+      offDay: (d) => `No regular buses on ${d}. Showing holiday trips and the next service day`,
+      noMoreToday: "No more buses today. Showing the next service day",
+      noTrips: "No trips found",
+      noUpcoming: "No upcoming trips",
+      noResult: (q) => `No stop found for “${q}”. Try another spelling, in English or Bangla`,
+      stopsAt: (x) => `stops at ${x}`,
+      leaveCampus: "From campus",
+      toCampusLeg: "To campus",
+      atStop: (x, tm) => `at ${x} ${tm}`,
+      nearest: (x, d) => `Nearest stop: ${x} (${d} away)`,
+      noGeo: "Your browser can't share its location",
+      geoErr: (m) => `Couldn't get your location: ${m}`,
+      staff: "Staff bus · students OK",
+      double: "Double decker",
+      holidayOnly: "Holidays only",
+      alsoHoliday: "Also on holidays",
+      timetable: "Timetable",
+      stops: "Stops",
+      updated: (d) => `updated ${d}`,
+      approxDate: "about",
+      noTimetable: "No times listed",
+      offset: (tm, x) => `${tm} from ${x}`,
+      minutes: (a, b) => (a === b ? `+${a} min` : `+${a}–${b} min`),
+      approx: "approx. pin",
+      verified: "verified pin",
+      map: "Map",
+      findOnMap: "Find on map",
+      wrongPin: "Wrong location?",
+      openMaps: "Open in Google Maps",
+      loadErr: (e) => `Couldn't load bus data (${e}). Open the site through a web server, not by double-clicking the file`,
+      km: (n) => `${n} km`,
+      m: (n) => `${n} m`,
+    },
+  };
 
   const state = {
     data: null,
+    lang: localStorage.getItem("lang") === "en" ? "en" : "bn",
     dir: "all",
     shown: PAGE,
+    dialog: null, // { busId, highlight, dir } while the dialog is open
   };
 
   const $ = (sel) => document.querySelector(sel);
+  const L10N = () => STR[state.lang];
+  const digits = (s) => (state.lang === "bn" ? String(s).replace(/[0-9]/g, (d) => BN_DIGITS[d]) : String(s));
+  /** Look up a string; functions get the remaining args. Digits are localised. */
+  const t = (key, ...args) => {
+    const v = L10N()[key];
+    return digits(typeof v === "function" ? v(...args) : v);
+  };
 
   /* ---------- helpers ---------- */
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-  const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
 
   /** Lowercase, Bangla digits -> ASCII, punctuation -> spaces. "মিরপুর-১০" and "Mirpur 10" share digits. */
   const norm = (s) => String(s ?? "")
@@ -35,49 +171,55 @@
     return h * 60 + m;
   };
 
-  const fmt12 = (hhmm) => {
-    let [h, m] = hhmm.split(":").map(Number);
-    const ap = h >= 12 ? "PM" : "AM";
-    h = h % 12 || 12;
-    return `${h}:${String(m).padStart(2, "0")} ${ap}`;
-  };
+  /** Minutes since midnight -> "7:05 AM" / "সকাল ৭:০৫". */
+  function fmtMin(total, { period = true } = {}) {
+    const m24 = ((total % 1440) + 1440) % 1440;
+    const h = Math.floor(m24 / 60), m = m24 % 60;
+    const clock = `${h % 12 || 12}:${String(m).padStart(2, "0")}`;
+    if (state.lang === "en") return period ? `${clock} ${h >= 12 ? "PM" : "AM"}` : clock;
+    const word = h < 4 ? "রাত" : h < 12 ? "সকাল" : h < 15 ? "দুপুর" : h < 18 ? "বিকাল" : h < 20 ? "সন্ধ্যা" : "রাত";
+    return digits(period ? `${word} ${clock}` : clock);
+  }
+  const fmtTime = (hhmm) => fmtMin(toMin(hhmm));
 
-  /** Minutes since midnight -> "7:05 AM". */
-  const fmtMin = (m) => {
-    m = ((m % 1440) + 1440) % 1440;
-    return fmt12(`${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`);
-  };
-
-  /** Current Dhaka time as { day (0=Sun), min (minutes since midnight), label } */
+  /** Current Dhaka time as { day (0 = Sun), min (minutes since midnight) }. */
   function dhakaNow() {
     const parts = new Intl.DateTimeFormat("en-US", {
       timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
     }).formatToParts(new Date());
-    const get = (t) => parts.find((p) => p.type === t).value;
-    const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
-    const min = Number(get("hour")) * 60 + Number(get("minute"));
-    return { day, min };
+    const get = (k) => parts.find((p) => p.type === k).value;
+    return {
+      day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday")),
+      min: Number(get("hour")) * 60 + Number(get("minute")),
+    };
   }
-
-  function eta(minutes) {
-    if (minutes <= 0) return "now";
-    if (minutes < 60) return `in ${minutes} min`;
-    const h = Math.floor(minutes / 60), m = minutes % 60;
-    return m ? `in ${h} h ${m} min` : `in ${h} h`;
-  }
-
-  /* ---------- service days & holidays ---------- */
 
   /** Dhaka calendar date `offset` days from today, as "YYYY-MM-DD". */
   function dhakaDate(offset = 0) {
-    const today = new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date()); // YYYY-MM-DD
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date());
     const [y, m, d] = today.split("-").map(Number);
     return new Date(Date.UTC(y, m - 1, d + offset)).toISOString().slice(0, 10);
   }
 
-  /** Off day = university holiday or a weekday outside meta.serviceDays (e.g. Friday). */
-  const isOffDay = (day, date) =>
-    (state.data.meta.holidays || []).includes(date) || !state.data.meta.serviceDays.includes(day);
+  function eta(minutes) {
+    if (minutes <= 0) return t("now");
+    if (minutes < 60) return t("inMin", minutes);
+    return t("inHour", Math.floor(minutes / 60), minutes % 60);
+  }
+
+  function dayLabel(offset, day, short = true) {
+    if (offset === 0) return t("today");
+    if (offset === 1) return t("tomorrow");
+    return L10N()[short ? "daysShort" : "days"][day];
+  }
+
+  /** The current language's text: obj[keyBn] in Bangla when present, else obj[key]. */
+  const pick = (obj, key, keyBn = key + "Bn") => (state.lang === "bn" && obj?.[keyBn] ? obj[keyBn] : obj?.[key]);
+
+  /* ---------- service days & holidays ---------- */
+
+  const isHolidayDate = (date) => (state.data.meta.holidays || []).includes(date);
+  const isOffDay = (day, date) => isHolidayDate(date) || !state.data.meta.serviceDays.includes(day);
 
   /** Does this trip run on the given weekday/date? trip.service: "regular" (default) | "holiday" | "both". */
   function runsOn(trip, day, date) {
@@ -87,16 +229,27 @@
     return isOffDay(day, date) ? service === "holiday" : service === "regular";
   }
 
-  /* ---------- places ---------- */
+  /* ---------- places & buses ---------- */
 
   const place = (id) => state.data.places[id] || null;
-  const placeName = (id) => place(id)?.nameEn ?? id;
-
-  function stopLabel(id) {
+  const placeName = (id) => {
     const p = place(id);
-    if (!p) return esc(id);
-    return `${esc(p.nameEn)}<span class="bn">${esc(p.nameBn)}</span>`;
-  }
+    if (!p) return id;
+    return state.lang === "bn" ? p.nameBn || p.nameEn : p.nameEn || p.nameBn;
+  };
+  const placeAlt = (id) => {
+    const p = place(id);
+    if (!p) return "";
+    return state.lang === "bn" ? p.nameEn : p.nameBn;
+  };
+  const busName = (bus) => (state.lang === "bn" ? bus.nameBn : bus.name);
+  const busAlt = (bus) => (state.lang === "bn" ? bus.name : bus.nameBn);
+  const busRoute = (bus) => digits(pick(bus, "route"));
+
+  const namesFor = (id) => {
+    const p = place(id);
+    return p ? [p.nameEn, p.nameBn, ...(p.aliases || [])] : [id];
+  };
 
   function mapUrl(id) {
     const p = place(id);
@@ -104,11 +257,15 @@
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
   }
 
-  /** Every name a place is known by. */
-  const namesFor = (id) => {
+  /** Google Form pre-filled link with the dummy answers STOP_ID / STOP_NAME swapped for this stop. */
+  function reportUrl(id) {
+    const url = state.data.meta.reportFormUrl;
+    if (!url) return null;
     const p = place(id);
-    return p ? [p.nameEn, p.nameBn, ...(p.aliases || [])] : [id];
-  };
+    return url
+      .replace("STOP_ID", encodeURIComponent(id))
+      .replace("STOP_NAME", encodeURIComponent(p ? `${p.nameEn} / ${p.nameBn}` : id));
+  }
 
   /* ---------- stops along a trip ---------- */
 
@@ -133,40 +290,33 @@
     const start = seq[s];
     if (stopId === start || !tm[stopId] || !passes(bus, trip, stopId)) return null;
     const base = tm[start] || [0, 0];
-    const t = toMin(trip.time);
-    const lo = t + tm[stopId][0] - base[0];
-    const hi = Math.max(lo, t + tm[stopId][1] - base[1]);
-    return lo === hi ? `≈ ${fmtMin(lo)}` : `≈ ${fmtMin(lo)}–${fmtMin(hi)}`;
+    const dep = toMin(trip.time);
+    const lo = dep + tm[stopId][0] - base[0];
+    const hi = Math.max(lo, dep + tm[stopId][1] - base[1]);
+    return lo === hi ? `≈ ${fmtMin(lo)}` : `≈ ${fmtMin(lo)}–${fmtMin(hi, { period: false })}`;
   }
 
-  /** "+3–5 min" from the first stop of this direction, or "". */
-  function offsetLabel(bus, dir, stopId) {
-    const t = bus.timing?.[dir]?.[stopId];
-    if (!t || (t[0] === 0 && t[1] === 0)) return "";
-    return t[0] === t[1] ? `+${t[0]} min` : `+${t[0]}–${t[1]} min`;
-  }
-
-  const dirLabel = (dir) => state.data.meta.directions[dir];
-  const dirTag = (dir) => `<span class="tag tag-${dir}">${dir === "up" ? "To campus" : "From campus"}</span>`;
-
-  function tripWhere(bus, t) {
-    if (t.dir === "up") return `From ${esc(placeName(t.from || bus.stops.up[0]))} → Campus`;
-    const from = t.from ? esc(placeName(t.from)) : "Campus";
-    const to = esc(placeName(t.to || bus.stops.down[bus.stops.down.length - 1]));
+  function tripWhere(bus, trip) {
+    if (trip.dir === "up") return `${esc(placeName(trip.from || bus.stops.up[0]))} → ${t("campus")}`;
+    const from = trip.from ? esc(placeName(trip.from)) : t("campus");
+    const to = esc(placeName(trip.to || bus.stops.down[bus.stops.down.length - 1]));
     return `${from} → ${to}`;
   }
 
-  function tripTags(t) {
-    let s = "";
-    if (t.staff) s += `<span class="tag tag-staff">Staff bus</span>`;
-    if (t.deck === "double") s += `<span class="tag tag-staff">Double decker</span>`;
-    if (t.note) s += `<span class="tag tag-note">${esc(t.note)}</span>`;
-    return s;
+  function tripTags(trip) {
+    const tags = [];
+    if (trip.staff) tags.push(t("staff"));
+    if (trip.deck === "double") tags.push(t("double"));
+    if (trip.service === "holiday") tags.push(t("holidayOnly"));
+    if (trip.service === "both") tags.push(t("alsoHoliday"));
+    const note = pick(trip, "note");
+    if (note) tags.push(esc(note));
+    return tags.map((x) => `<span class="tag">${x}</span>`).join("");
   }
 
   /* ---------- upcoming departures ---------- */
 
-  /** All departures from now onward over the next week, sorted. */
+  /** Departures from now onward over the next week, sorted. */
   function upcoming({ dir = "all", busId = null } = {}) {
     const now = dhakaNow();
     const out = [];
@@ -175,12 +325,12 @@
       const date = dhakaDate(offset);
       for (const bus of state.data.buses) {
         if (busId && bus.id !== busId) continue;
-        for (const t of bus.trips) {
-          if (dir !== "all" && t.dir !== dir) continue;
-          if (!runsOn(t, day, date)) continue;
-          const m = toMin(t.time);
+        for (const trip of bus.trips) {
+          if (dir !== "all" && trip.dir !== dir) continue;
+          if (!runsOn(trip, day, date)) continue;
+          const m = toMin(trip.time);
           if (offset === 0 && m < now.min) continue;
-          out.push({ bus, trip: t, offset, day, wait: offset * 1440 + m - now.min });
+          out.push({ bus, trip, offset, day, wait: offset * 1440 + m - now.min });
         }
       }
       if (out.length >= 60) break;
@@ -190,86 +340,124 @@
 
   /* ---------- rendering ---------- */
 
+  function applyStaticText() {
+    document.documentElement.lang = state.lang;
+    document.title = t("title");
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+    document.querySelectorAll("[data-i18n-label]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nLabel)); });
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === state.lang));
+
+    const m = state.data.meta;
+    $("#source-note").textContent = t("source", m.contact);
+    const ann = m.announcement && (typeof m.announcement === "string" ? m.announcement : pick(m.announcement, "en", "bn"));
+    $("#announcement").hidden = !ann;
+    $("#announcement-text").textContent = ann || "";
+
+    const names = new Set();
+    for (const p of Object.values(state.data.places)) { names.add(p.nameBn); names.add(p.nameEn); }
+    $("#place-list").innerHTML = [...names].filter(Boolean).sort((a, b) => a.localeCompare(b))
+      .map((n) => `<option value="${esc(n)}"></option>`).join("");
+  }
+
   function renderClock() {
-    const d = new Date();
-    $("#clock-time").textContent = new Intl.DateTimeFormat("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" }).format(d);
-    $("#clock-day").textContent = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "long", day: "numeric", month: "short" }).format(d);
+    const now = dhakaNow();
+    $("#clock-time").textContent = fmtMin(now.min);
+    const [, mo, d] = dhakaDate(0).split("-").map(Number);
+    $("#clock-day").textContent = digits(`${L10N().days[now.day]}, ${d} ${L10N().months[mo - 1]}`);
+  }
+
+  /** The signature route line: every stop as a dot, the departure stop filled, unserved stops greyed. */
+  function routeStrip(bus, trip) {
+    const { seq, s, e } = tripSpan(bus, trip);
+    if (seq.length < 2) return "";
+    const dots = seq.map((id, i) =>
+      `<span class="strip-dot${i === s ? " start" : ""}${i < s || i > e ? " off" : ""}"></span>`).join("");
+    return `
+      <div class="strip">
+        <div class="strip-line" aria-hidden="true">${dots}</div>
+        <div class="strip-labels">
+          <span>${esc(placeName(trip.from && !seq.includes(trip.from) ? trip.from : seq[s]))}</span>
+          <span class="strip-count">${t("stopsCount", e - s + 1)}</span>
+          <span>${esc(placeName(trip.to && !seq.includes(trip.to) ? trip.to : seq[e]))}</span>
+        </div>
+      </div>`;
   }
 
   function renderNext() {
     const list = upcoming({ dir: state.dir });
     const now = dhakaNow();
+    const today = dhakaDate(0);
     const note = $("#service-note");
-    const todayLeft = list.filter((x) => x.offset === 0).length;
+    if (isHolidayDate(today)) { note.hidden = false; note.textContent = t("holidayToday"); }
+    else if (isOffDay(now.day, today)) { note.hidden = false; note.textContent = t("offDay", L10N().days[now.day]); }
+    else if (!list.some((x) => x.offset === 0)) { note.hidden = false; note.textContent = t("noMoreToday"); }
+    else note.hidden = true;
 
-    if (isOffDay(now.day, dhakaDate(0))) {
-      note.hidden = false;
-      note.textContent = (state.data.meta.holidays || []).includes(dhakaDate(0))
-        ? "University holiday: only holiday trips run today."
-        : `No regular service on ${DAY_NAMES[now.day]}. Showing holiday trips and the next service day.`;
-    } else if (todayLeft === 0) {
-      note.hidden = false;
-      note.textContent = "No more buses today. Showing the next service day.";
-    } else {
-      note.hidden = true;
-    }
+    const [first, ...rest] = list;
+    $("#featured").innerHTML = first ? `
+      <button class="featured" data-bus="${esc(first.bus.id)}" type="button">
+        <span class="f-top">
+          <span>${first.trip.dir === "up" ? t("toCampus") : t("fromCampus")}</span>
+          <span class="f-eta ${first.offset === 0 && first.wait <= 15 ? "soon" : ""}">${first.offset === 0 ? eta(first.wait) : dayLabel(first.offset, first.day, false)}</span>
+        </span>
+        <span class="f-main">
+          <span class="f-time">${fmtTime(first.trip.time)}</span>
+          <span class="f-bus">${esc(busName(first.bus))}<span class="alt">${esc(busAlt(first.bus))}</span></span>
+        </span>
+        <span class="f-where">${tripWhere(first.bus, first.trip)}${tripTags(first.trip)}</span>
+        ${routeStrip(first.bus, first.trip)}
+      </button>` : "";
 
-    const items = list.slice(0, state.shown);
-    $("#next-list").innerHTML = items.length
+    const items = rest.slice(0, state.shown);
+    const listEl = $("#next-list");
+    listEl.hidden = !items.length && !!first;
+    listEl.innerHTML = items.length
       ? items.map(({ bus, trip, offset, day, wait }) => `
         <li>
-          <button class="next" data-bus="${esc(bus.id)}" type="button">
-            <div>
-              <div class="next-time">${fmt12(trip.time).replace(/ (AM|PM)/, "<small> $1</small>")}</div>
-              <div class="next-day">${offset === 0 ? "Today" : offset === 1 ? "Tomorrow" : DAY_NAMES[day].slice(0, 3)}</div>
-            </div>
-            <div class="next-main">
-              <div class="next-bus">${esc(bus.name)}<span class="bn">${esc(bus.nameBn)}</span>${dirTag(trip.dir)}${tripTags(trip)}</div>
-              <div class="next-where">${tripWhere(bus, trip)}</div>
-            </div>
-            <div class="next-eta ${wait <= 15 ? "soon" : ""}">${offset === 0 ? eta(wait) : ""}</div>
+          <button class="row" data-bus="${esc(bus.id)}" type="button">
+            <span class="row-when">
+              <span class="row-time">${fmtTime(trip.time)}</span>
+              <span class="row-day">${dayLabel(offset, day)}</span>
+            </span>
+            <span class="row-main">
+              <span class="row-bus">${esc(busName(bus))}<span class="alt">${esc(busAlt(bus))}</span>${tripTags(trip)}</span>
+              <span class="row-where">${tripWhere(bus, trip)}</span>
+            </span>
+            <span class="row-eta ${offset === 0 && wait <= 15 ? "soon" : ""}">${offset === 0 ? eta(wait) : ""}</span>
           </button>
         </li>`).join("")
-      : `<li class="empty">No trips found.</li>`;
+      : (first ? "" : `<li class="empty list-empty">${t("noTrips")}</li>`);
 
-    $("#more").hidden = list.length <= state.shown;
+    $("#more").hidden = rest.length <= state.shown;
   }
 
   function renderGrid() {
     $("#bus-grid").innerHTML = state.data.buses.map((bus) => {
       const nx = upcoming({ busId: bus.id })[0];
-      const nextTxt = nx
-        ? `Next: ${fmt12(nx.trip.time)}${nx.offset ? ` (${DAY_NAMES[nx.day].slice(0, 3)})` : ""} · ${dirLabel(nx.trip.dir).toLowerCase()}`
-        : "No upcoming trips";
+      const next = nx
+        ? `${fmtTime(nx.trip.time)}${nx.offset ? ` · ${dayLabel(nx.offset, nx.day)}` : ""} · ${nx.trip.dir === "up" ? t("toCampus") : t("fromCampus")}`
+        : t("noUpcoming");
       return `
         <button class="bus-card" data-bus="${esc(bus.id)}" type="button">
-          <span class="bus-card-name">${esc(bus.name)}<span class="bn">${esc(bus.nameBn)}</span></span>
-          <span class="bus-card-route">${esc(bus.route)}</span>
-          <span class="bus-card-next">${nextTxt}</span>
+          <span class="bus-card-name">${esc(busName(bus))}<span class="alt">${esc(busAlt(bus))}</span></span>
+          <span class="bus-card-route">${esc(busRoute(bus))}</span>
+          <span class="bus-card-next">${next}</span>
         </button>`;
     }).join("");
   }
 
   /* ---------- search ---------- */
 
-  function allPlaceNames() {
-    const set = new Set();
-    for (const p of Object.values(state.data.places)) {
-      set.add(p.nameEn); if (p.nameBn) set.add(p.nameBn);
-    }
-    return [...set].sort((a, b) => a.localeCompare(b));
-  }
-
   function searchBuses(query) {
     const q = norm(query);
     if (!q) return [];
     const results = [];
     for (const bus of state.data.buses) {
-      const candidates = [...new Set([
-        ...bus.stops.up, ...bus.stops.down,
-        ...bus.trips.flatMap((t) => [t.from, t.to].filter(Boolean)),
-      ])];
-      const hit = candidates.find((s) => namesFor(s).some((n) => norm(n).includes(q)));
+      const ids = [...new Set([...bus.stops.up, ...bus.stops.down, ...bus.trips.flatMap((x) => [x.from, x.to].filter(Boolean))])];
+      // an exact name match beats a partial one
+      const hit = ids.find((id) => namesFor(id).some((n) => norm(n) === q))
+        || ids.find((id) => namesFor(id).some((n) => norm(n).includes(q)));
       if (hit) results.push({ bus, stop: hit });
     }
     return results;
@@ -281,28 +469,27 @@
     const results = searchBuses(query);
     box.hidden = false;
     if (!results.length) {
-      box.innerHTML = `${heading}<p class="empty">No bus found for “${esc(query)}”. Try another spelling, in English or বাংলা.</p>`;
+      box.innerHTML = `${heading}<p class="empty">${esc(t("noResult", query))}</p>`;
       return;
     }
     box.innerHTML = heading + results.map(({ bus, stop }) => {
       const nextVia = (dir) => upcoming({ busId: bus.id, dir }).find((x) => passes(bus, x.trip, stop));
-      const down = nextVia("down");
-      const up = nextVia("up");
-      const when = (x) => {
-        if (!x) return "—";
+      const leg = (label, x) => {
+        if (!x) return `<span>${label}: —</span>`;
         const arr = arrival(bus, x.trip, stop);
-        return `<strong>${fmt12(x.trip.time)}</strong>${x.offset === 0 ? ` (${eta(x.wait)})` : ` (${DAY_NAMES[x.day].slice(0, 3)})`}`
-          + (arr ? ` · at ${esc(placeName(stop))} ${arr}` : "");
+        const when = x.offset === 0 ? eta(x.wait) : dayLabel(x.offset, x.day);
+        return `<span>${label}: <b>${fmtTime(x.trip.time)}</b> (${when})${arr ? ` · ${t("atStop", esc(placeName(stop)), arr)}` : ""}</span>`;
       };
+      const pinned = place(stop)?.lat != null;
       return `
         <div class="result">
           <div class="result-top">
-            <button class="result-name" data-bus="${esc(bus.id)}" data-stop="${esc(stop)}" type="button">${esc(bus.name)} · ${esc(bus.nameBn)}</button>
-            <span class="result-stop">stops at ${stopLabel(stop)}${place(stop)?.lat != null ? ` · <a href="${mapUrl(stop)}" target="_blank" rel="noopener">map</a>` : ""}</span>
+            <button class="result-name" data-bus="${esc(bus.id)}" data-stop="${esc(stop)}" type="button">${esc(busName(bus))}<span class="alt">${esc(busAlt(bus))}</span></button>
+            <span class="result-stop">${t("stopsAt", esc(placeName(stop)))}${pinned ? ` · <a href="${mapUrl(stop)}" target="_blank" rel="noopener">${t("map")}</a>` : ""}</span>
           </div>
           <div class="result-legs">
-            <span>Leave campus: ${when(down)}</span>
-            <span>To campus: ${when(up)}</span>
+            ${leg(t("leaveCampus"), nextVia("down"))}
+            ${leg(t("toCampusLeg"), nextVia("up"))}
           </div>
         </div>`;
     }).join("");
@@ -317,28 +504,36 @@
 
   function nearestStop() {
     const btn = $("#near-me");
-    if (!navigator.geolocation) { alert("Your browser can't share location."); return; }
-    btn.disabled = true; btn.textContent = "Locating…";
+    const label = btn.querySelector("span");
+    if (!navigator.geolocation) { alert(t("noGeo")); return; }
+    btn.disabled = true; label.textContent = t("locating");
+    const done = () => { btn.disabled = false; label.textContent = t("nearestStop"); };
     navigator.geolocation.getCurrentPosition((pos) => {
-      btn.disabled = false; btn.textContent = "Nearest stop";
+      done();
       const me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-      const best = Object.values(state.data.places)
-        .filter((p) => p.lat != null)
-        .map((p) => ({ p, d: distanceKm(me, p) }))
+      const best = Object.entries(state.data.places)
+        .filter(([, p]) => p.lat != null)
+        .map(([id, p]) => ({ id, d: distanceKm(me, p) }))
         .sort((a, b) => a.d - b.d)[0];
       if (!best) return;
-      const dist = best.d < 1 ? `${Math.round(best.d * 1000)} m` : `${best.d.toFixed(1)} km`;
-      $("#search").value = best.p.nameEn;
-      renderSearch(best.p.nameEn, `<p class="muted">Nearest mapped stop: <strong>${esc(best.p.nameEn)}</strong> (${dist} away)</p>`);
-    }, (err) => {
-      btn.disabled = false; btn.textContent = "Nearest stop";
-      alert(`Couldn't get your location: ${err.message}`);
-    }, { enableHighAccuracy: true, timeout: 10000 });
+      const dist = best.d < 1 ? t("m", Math.round(best.d * 1000)) : t("km", best.d.toFixed(1));
+      const name = placeName(best.id);
+      $("#search").value = name;
+      renderSearch(name, `<p class="lede">${esc(t("nearest", name, dist))}</p>`);
+    }, (err) => { done(); alert(t("geoErr", err.message)); }, { enableHighAccuracy: true, timeout: 10000 });
   }
 
   /* ---------- bus detail dialog ---------- */
 
   let map = null;
+
+  function fmtUpdated(bus) {
+    if (!bus.lastUpdated) return "";
+    const [y, mo, d] = bus.lastUpdated.split("-").map(Number);
+    const month = L10N().months[mo - 1];
+    const date = d ? `${d} ${month} ${y}` : `${month} ${y}`;
+    return t("updated", `${bus.lastUpdatedApprox ? L10N().approxDate + " " : ""}${date}`);
+  }
 
   function openBus(busId, highlight = null, dir = null) {
     const bus = state.data.buses.find((b) => b.id === busId);
@@ -347,84 +542,108 @@
     const isHit = (id) => !!highlight && (id === highlight || namesFor(id).some((n) => norm(n).includes(hl)));
     const now = dhakaNow();
     const today = dhakaDate(0);
-    const nextAny = upcoming({ busId });
-    const activeDir = dir || (nextAny[0]?.trip.dir ?? "up");
+    const activeDir = dir || (upcoming({ busId })[0]?.trip.dir ?? "up");
+    state.dialog = { busId, highlight, dir: activeDir };
 
-    $("#dlg-title").innerHTML = `${esc(bus.name)} <span class="muted" style="font-weight:400">${esc(bus.nameBn)}</span>`;
-    $("#dlg-route").textContent = `${bus.route}${bus.lastUpdated ? ` · schedule updated ${bus.lastUpdated}` : ""}`;
+    $("#dlg-title").innerHTML = `${esc(busName(bus))}<span class="alt">${esc(busAlt(bus))}</span>`;
+    $("#dlg-route").textContent = [busRoute(bus), fmtUpdated(bus)].filter(Boolean).join(" · ");
 
-    const timetable = (d) => {
-      const trips = bus.trips.filter((t) => t.dir === d);
-      const firstNext = trips.find((t) => runsOn(t, now.day, today) && toMin(t.time) >= now.min);
-      return trips.map((t) => {
-        const runsToday = runsOn(t, now.day, today);
-        const past = !runsToday || toMin(t.time) < now.min;
-        const cls = t === firstNext ? "next" : past ? "past" : "";
-        const extra = [
-          t.from && d === "up" ? placeName(t.from) : null,
-          t.to ? `→ ${placeName(t.to)}` : null,
-          t.staff ? "staff" : null,
-          t.service === "holiday" ? "holiday only" : t.service === "both" ? "also on holidays" : null,
-          t.note,
-        ].filter(Boolean).join(" · ");
-        return `<span class="tt ${cls}" title="${esc(extra)}">${fmt12(t.time)}${extra ? `<small>${esc(extra)}</small>` : ""}</span>`;
-      }).join("") || `<span class="muted">No trips listed.</span>`;
-    };
+    const trips = bus.trips.filter((x) => x.dir === activeDir);
+    const firstNext = trips.find((x) => runsOn(x, now.day, today) && toMin(x.time) >= now.min);
+    const timetable = trips.map((x) => {
+      const past = !runsOn(x, now.day, today) || toMin(x.time) < now.min;
+      const extra = [
+        x.from && activeDir === "up" && x.from !== bus.stops.up[0] ? placeName(x.from) : null,
+        x.to ? `→ ${placeName(x.to)}` : null,
+        x.staff ? t("staff") : null,
+        x.service === "holiday" ? t("holidayOnly") : x.service === "both" ? t("alsoHoliday") : null,
+        pick(x, "note"),
+      ].filter(Boolean).join(" · ");
+      return `<span class="tt ${x === firstNext ? "next" : past ? "past" : ""}">${fmtTime(x.time)}${extra ? `<small>${esc(extra)}</small>` : ""}</span>`;
+    }).join("") || `<span class="lede">${t("noTimetable")}</span>`;
 
-    const stopsList = (d) => bus.stops[d].map((s) => {
-      const p = place(s);
-      return `<li class="${isHit(s) ? "hit" : ""}">
-        <span class="stop-name">${stopLabel(s)}${p?.hintEn ? `<small class="hint">${esc(p.hintEn)}</small>` : ""}${offsetLabel(bus, d, s) ? `<small class="hint">${offsetLabel(bus, d, s)} from ${esc(placeName(bus.stops[d][0]))}</small>` : ""}</span>
-        <a class="map-link" href="${mapUrl(s)}" target="_blank" rel="noopener">${p && p.lat != null ? `<span class="pin">●</span> GPS` : "Search map"}</a>
+    const first = bus.stops[activeDir][0];
+    const stops = bus.stops[activeDir].map((id) => {
+      const p = place(id) || {};
+      const hint = pick(p, "hintEn", "hintBn");
+      const off = bus.timing?.[activeDir]?.[id];
+      const offTxt = off && (off[0] || off[1]) && id !== first ? t("offset", L10N().minutes(off[0], off[1]), placeName(first)) : "";
+      const pinned = p.lat != null;
+      const report = pinned && reportUrl(id);
+      return `<li class="${isHit(id) ? "hit" : ""}">
+        <span class="stop-name">${esc(placeName(id))}<span class="alt">${esc(placeAlt(id))}</span>${hint ? `<span class="hint">${esc(hint)}</span>` : ""}${offTxt ? `<span class="hint num">${esc(offTxt)}</span>` : ""}</span>
+        <span class="stop-side">
+          ${pinned ? `<span class="pin-state">${t(p.verified ? "verified" : "approx")}</span>` : ""}
+          ${report ? `<a class="map-link" href="${esc(report)}" target="_blank" rel="noopener">${t("wrongPin")}</a>` : ""}
+          <a class="map-link" href="${mapUrl(id)}" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>${t(pinned ? "map" : "findOnMap")}</a>
+        </span>
       </li>`;
     }).join("");
 
-    const hasGps = [...bus.stops.up, ...bus.stops.down].some((s) => place(s)?.lat != null);
+    const pins = bus.stops[activeDir].map((id) => ({ id, p: place(id) })).filter((x) => x.p?.lat != null);
+    const notes = pick(bus, "notes");
+    const stopsNote = pick(bus, "stopsNote");
 
     $("#dlg-body").innerHTML = `
-      ${bus.notes ? `<div class="note-box">${esc(bus.notes)}</div>` : ""}
+      ${notes ? `<p class="note">${esc(notes)}</p>` : ""}
       <div>
-        <div class="seg dir-tabs" role="tablist" aria-label="Direction">
-          <button role="tab" data-d="up" aria-selected="${activeDir === "up"}">To campus</button>
-          <button role="tab" data-d="down" aria-selected="${activeDir === "down"}">From campus</button>
+        <div class="seg dlg-tabs" role="tablist">
+          <button role="tab" data-d="up" aria-selected="${activeDir === "up"}">${t("toCampus")}</button>
+          <button role="tab" data-d="down" aria-selected="${activeDir === "down"}">${t("fromCampus")}</button>
         </div>
-        <h3>Timetable</h3>
-        <div class="timetable" style="margin-top:8px">${timetable(activeDir)}</div>
+        <h3>${t("timetable")}</h3>
+        <div class="timetable">${timetable}</div>
       </div>
-      ${hasGps ? `<div id="bus-map" class="map" role="img" aria-label="Map of stops"></div>` : ""}
+      ${pins.length ? `<div id="bus-map" class="map" role="img" aria-label="${t("map")}"></div>` : ""}
       <div>
-        <h3>Stops (${dirLabel(activeDir).toLowerCase()})</h3>
-        <ol class="stops" style="margin-top:8px">${stopsList(activeDir)}</ol>
-        ${bus.stopsNote ? `<p class="note-box soft" style="margin-top:10px">${esc(bus.stopsNote)}</p>` : ""}
+        <h3>${t("stops")}</h3>
+        <ol class="stops">${stops}</ol>
+        ${stopsNote ? `<p class="note stops-note">${esc(stopsNote)}</p>` : ""}
       </div>`;
 
-    $("#dlg-body").querySelectorAll(".dir-tabs button").forEach((b) =>
+    $("#dlg-body").querySelectorAll("[data-d]").forEach((b) =>
       b.addEventListener("click", () => openBus(busId, highlight, b.dataset.d)));
 
     const dlg = $("#bus-dialog");
     if (!dlg.open) dlg.showModal();
 
     if (map) { map.remove(); map = null; }
-    if (hasGps && window.L) {
-      const pts = bus.stops[activeDir].map((s) => ({ s, p: place(s) })).filter((x) => x.p?.lat != null);
+    if (pins.length && window.L) {
       map = L.map("bus-map", { scrollWheelZoom: false });
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19, attribution: "&copy; OpenStreetMap contributors",
       }).addTo(map);
-      const latlngs = pts.map(({ p }) => [p.lat, p.lng]);
-      L.polyline(latlngs, { color: "#c8102e", weight: 3, opacity: 0.6, dashArray: "6 6" }).addTo(map);
-      pts.forEach(({ s, p }) => {
-        const hit = isHit(s);
+      const latlngs = pins.map(({ p }) => [p.lat, p.lng]);
+      if (latlngs.length > 1) L.polyline(latlngs, { color: "#c8102e", weight: 3, opacity: 0.5 }).addTo(map);
+      pins.forEach(({ id, p }) => {
+        const hit = isHit(id);
         L.circleMarker([p.lat, p.lng], {
-          radius: hit ? 9 : 6, color: "#c8102e", weight: 2, fillColor: hit ? "#c8102e" : "#fff", fillOpacity: 1,
-        }).addTo(map).bindPopup(`<strong>${esc(p.nameEn)}</strong><br>${esc(p.nameBn || "")}<br><a href="${mapUrl(s)}" target="_blank" rel="noopener">Open in Google Maps</a>`);
+          radius: hit ? 8 : 6, color: "#c8102e", weight: 2, fillColor: hit ? "#c8102e" : "#fff", fillOpacity: 1,
+        }).addTo(map).bindPopup(`<b>${esc(placeName(id))}</b><br>${esc(placeAlt(id))}<br><a href="${mapUrl(id)}" target="_blank" rel="noopener">${t("openMaps")}</a>`);
       });
       const m = map;
-      requestAnimationFrame(() => { m.invalidateSize(); m.fitBounds(latlngs, { padding: [24, 24] }); });
+      requestAnimationFrame(() => {
+        m.invalidateSize();
+        if (latlngs.length > 1) m.fitBounds(latlngs, { padding: [24, 24] });
+        else m.setView(latlngs[0], 16);
+      });
     }
   }
 
   /* ---------- wiring ---------- */
+
+  function renderLive() {
+    renderClock();
+    renderNext();
+    renderGrid();
+    if ($("#search").value) renderSearch($("#search").value);
+  }
+
+  function renderAll() {
+    applyStaticText();
+    renderLive();
+    if ($("#bus-dialog").open && state.dialog) openBus(state.dialog.busId, state.dialog.highlight, state.dialog.dir);
+  }
 
   function bind() {
     document.querySelectorAll(".section-head .seg button").forEach((b) => {
@@ -433,6 +652,14 @@
         state.dir = b.dataset.dir;
         state.shown = PAGE;
         renderNext();
+      });
+    });
+
+    document.querySelectorAll(".lang button").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.lang = b.dataset.lang;
+        localStorage.setItem("lang", state.lang);
+        renderAll();
       });
     });
 
@@ -445,20 +672,11 @@
 
     $("#search").addEventListener("input", (e) => renderSearch(e.target.value));
     $("#near-me").addEventListener("click", nearestStop);
-    // Nothing to measure against until some stop has a pin
-    $("#near-me").hidden = !Object.values(state.data.places).some((p) => p.lat != null);
 
     const dlg = $("#bus-dialog");
     $("#dlg-close").addEventListener("click", () => dlg.close());
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener("close", () => { if (map) { map.remove(); map = null; } });
-  }
-
-  function tick() {
-    renderClock();
-    renderNext();
-    renderGrid();
-    if ($("#search").value) renderSearch($("#search").value);
+    dlg.addEventListener("close", () => { state.dialog = null; if (map) { map.remove(); map = null; } });
   }
 
   async function init() {
@@ -467,18 +685,14 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.data = await res.json();
     } catch (err) {
-      $("#next-list").innerHTML = `<li class="empty">Couldn't load bus data (${esc(err.message)}). Open this site through a web server, not by double-clicking the file.</li>`;
+      $("#next-list").innerHTML = `<li class="empty list-empty">${esc(t("loadErr", err.message))}</li>`;
       return;
     }
-
-
-    $("#place-list").innerHTML = allPlaceNames().map((n) => `<option value="${esc(n)}"></option>`).join("");
-    const m = state.data.meta;
-    $("#source-note").textContent = `${m.source} Transport office: ${m.contact}.`;
-
+    // nothing to measure against until some stop has a pin
+    $("#near-me").hidden = !Object.values(state.data.places).some((p) => p.lat != null);
     bind();
-    tick();
-    setInterval(tick, 30 * 1000);
+    renderAll();
+    setInterval(renderLive, 30 * 1000);
   }
 
   init();

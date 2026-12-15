@@ -25,9 +25,10 @@
       "stops": "buses[].stops.up/down and trips[].from/to are place IDs.",
       "service": "trips[].service: \"regular\" (default, runs on serviceDays), \"holiday\" (runs only on holidays and non-service days), \"both\". trips[].days: optional list of weekdays (0 = Sunday) the trip is limited to.",
       "holidays": "meta.holidays: dates (YYYY-MM-DD) the university is closed; only holiday/both trips run.",
-      "announcement": "meta.announcement: banner text shown at the top, or null.",
-      "reportFormUrl": "meta.reportFormUrl: Google Form pre-filled link for 'Wrong location?', or null to hide it.",
-      "timing": "buses[].timing.up/down: {placeId: [minMinutes, maxMinutes]} after the bus leaves the first stop of that direction."
+      "announcement": "meta.announcement: banner text, either a string or {\"bn\": \"...\", \"en\": \"...\"}, or null.",
+      "reportFormUrl": "meta.reportFormUrl: a Google Form pre-filled link made with the dummy answers STOP_ID and STOP_NAME; the site swaps in the real stop. null hides the 'Wrong location?' link.",
+      "timing": "buses[].timing.up/down: {placeId: [minMinutes, maxMinutes]} after the bus leaves the first stop of that direction.",
+      "lastUpdated": "buses[].lastUpdated: YYYY-MM or YYYY-MM-DD from the route sheet; lastUpdatedApprox: true when the sheet only said '5 months ago'."
     }
   },
   "places": {
@@ -113,13 +114,15 @@
       "aliases": []
     },
     "arambagh": {
-      "nameBn": "Arambagh",
+      "nameBn": "আরামবাগ",
       "nameEn": "Arambagh",
       "lat": null,
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": []
+      "aliases": [
+        "Arambagh"
+      ]
     },
     "asad-gate": {
       "nameBn": "আসাদ গেট",
@@ -418,7 +421,8 @@
         "ধানমন্ডি ১৫ (কাকলী)",
         "১৫ নাম্বার (বিএফসি)"
       ],
-      "hintEn": "Kakoli / BFC"
+      "hintEn": "Kakoli / BFC",
+      "hintBn": "কাকলী / বিএফসি"
     },
     "dhanmondi-19": {
       "nameBn": "ধানমন্ডি ১৯",
@@ -649,13 +653,15 @@
       "aliases": []
     },
     "ideal-school": {
-      "nameBn": "Ideal School & College gate",
+      "nameBn": "আইডিয়াল স্কুল অ্যান্ড কলেজ গেট",
       "nameEn": "Ideal School & College gate",
       "lat": null,
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": []
+      "aliases": [
+        "Ideal School & College gate"
+      ]
     },
     "idrakpur": {
       "nameBn": "ইদ্রাকপুর",
@@ -741,7 +747,8 @@
       "aliases": [
         "জিগাতলা (এক্সট্যাসি শোরুমের সামনে)"
       ],
-      "hintEn": "In front of Ecstasy showroom"
+      "hintEn": "In front of Ecstasy showroom",
+      "hintBn": "এক্সট্যাসি শোরুমের সামনে"
     },
     "jurain": {
       "nameBn": "জুরাইন",
@@ -780,13 +787,15 @@
       "aliases": []
     },
     "kamalapur": {
-      "nameBn": "Kamalapur",
+      "nameBn": "কমলাপুর",
       "nameEn": "Kamalapur",
       "lat": null,
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": []
+      "aliases": [
+        "Kamalapur"
+      ]
     },
     "kanchpur": {
       "nameBn": "কাঁচপুর",
@@ -962,13 +971,15 @@
       "aliases": []
     },
     "malibagh": {
-      "nameBn": "Malibagh",
+      "nameBn": "মালিবাগ",
       "nameEn": "Malibagh",
       "lat": null,
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": []
+      "aliases": [
+        "Malibagh"
+      ]
     },
     "malibagh-community-center": {
       "nameBn": "মালিবাগ কমিউনিটি সেন্টার",
@@ -1223,13 +1234,15 @@
       "aliases": []
     },
     "mouchak": {
-      "nameBn": "Mouchak",
+      "nameBn": "মৌচাক",
       "nameEn": "Mouchak",
       "lat": null,
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": []
+      "aliases": [
+        "Mouchak"
+      ]
     },
     "mouchak-siddhirganj": {
       "nameBn": "মৌচাক",
@@ -1493,13 +1506,15 @@
       "aliases": []
     },
     "rajarbagh": {
-      "nameBn": "Rajarbagh",
+      "nameBn": "রাজারবাগ",
       "nameEn": "Rajarbagh",
       "lat": null,
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": []
+      "aliases": [
+        "Rajarbagh"
+      ]
     },
     "rajendrapur-keraniganj": {
       "nameBn": "রাজেন্দ্রপুর",
@@ -1936,13 +1951,15 @@
       ]
     },
     "wireless-moghbazar": {
-      "nameBn": "Wireless",
+      "nameBn": "ওয়্যারলেস",
       "nameEn": "Wireless (Moghbazar)",
       "lat": null,
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": []
+      "aliases": [
+        "Wireless"
+      ]
     },
     "wireless-mohakhali": {
       "nameBn": "ওয়্যারলেস",
@@ -1960,7 +1977,7 @@
       "name": "Srabon",
       "nameBn": "শ্রাবন",
       "route": "Curzon Hall ↔ Mugdapara",
-      "lastUpdated": "~5 months before Dec 2026",
+      "routeBn": "কার্জন হল ↔ মুগদাপাড়া",
       "stopsNote": "The poster lists the stops but not their exact order along the road; this order is inferred from geography.",
       "stops": {
         "up": [
@@ -2038,7 +2055,8 @@
           "dir": "down",
           "time": "12:15",
           "from": "vc-chottor",
-          "note": "Returns to campus"
+          "note": "Returns to campus",
+          "noteBn": "ক্যাম্পাসে ফিরে আসে"
         },
         {
           "dir": "down",
@@ -2084,14 +2102,17 @@
       "timing": {
         "up": {},
         "down": {}
-      }
+      },
+      "lastUpdated": "2026-07",
+      "lastUpdatedApprox": true,
+      "stopsNoteBn": "পোস্টারে স্টপগুলোর নাম আছে, কিন্তু রাস্তায় কোন ক্রমে থামে তা নেই; এই ক্রম ম্যাপ দেখে অনুমান করা।"
     },
     {
       "id": "isha-kha",
       "name": "Isha Kha",
       "nameBn": "ঈশা খাঁ",
       "route": "Curzon Hall ↔ Mograpara",
-      "lastUpdated": "~5 months before Dec 2026",
+      "routeBn": "কার্জন হল ↔ মোগড়াপাড়া",
       "stops": {
         "up": [
           "mograpara",
@@ -2278,14 +2299,16 @@
       "timing": {
         "up": {},
         "down": {}
-      }
+      },
+      "lastUpdated": "2026-07",
+      "lastUpdatedApprox": true
     },
     {
       "id": "boishakhi",
       "name": "Boishakhi",
       "nameBn": "বৈশাখী",
       "route": "Campus ↔ Mirpur 14 / Kochukhet",
-      "lastUpdated": "~5 months before Dec 2026",
+      "routeBn": "ঢাবি ↔ মিরপুর ১৪ / কচুক্ষেত",
       "stops": {
         "up": [
           "pulpar",
@@ -2397,14 +2420,16 @@
       "timing": {
         "up": {},
         "down": {}
-      }
+      },
+      "lastUpdated": "2026-07",
+      "lastUpdatedApprox": true
     },
     {
       "id": "choitali",
       "name": "Choitali",
       "nameBn": "চৈতালী",
       "route": "Curzon Hall ↔ Mirpur 12",
-      "lastUpdated": "~5 months before Dec 2026",
+      "routeBn": "কার্জন হল ↔ মিরপুর ১২",
       "stops": {
         "up": [
           "mirpur-12",
@@ -2515,14 +2540,16 @@
       "timing": {
         "up": {},
         "down": {}
-      }
+      },
+      "lastUpdated": "2026-07",
+      "lastUpdatedApprox": true
     },
     {
       "id": "torongo",
       "name": "Torongo",
       "nameBn": "তরঙ্গ",
       "route": "Curzon Hall ↔ Mohammadpur",
-      "lastUpdated": null,
+      "routeBn": "কার্জন হল ↔ মোহাম্মদপুর",
       "stops": {
         "up": [
           "drmc",
@@ -2658,14 +2685,15 @@
       "timing": {
         "up": {},
         "down": {}
-      }
+      },
+      "lastUpdated": null
     },
     {
       "id": "khonika",
       "name": "Khonika",
       "nameBn": "ক্ষণিকা",
       "route": "Curzon Hall ↔ Tongi / Gazipur",
-      "lastUpdated": null,
+      "routeBn": "কার্জন হল ↔ টঙ্গী / গাজীপুর",
       "notes": "The 3:30, 5:10 and 5:40 down trips leave Curzon, come to TSC, then go via Shahbag towards Gazipur. These 3 buses do not go round VC Chottor.",
       "stops": {
         "up": [
@@ -2804,14 +2832,16 @@
           "time": "15:50",
           "from": "curzon-hall",
           "to": "college-gate-tongi",
-          "note": "Expressway via Kuril"
+          "note": "Expressway via Kuril",
+          "noteBn": "এক্সপ্রেসওয়ে, কুড়িল হয়ে"
         },
         {
           "dir": "down",
           "time": "16:15",
           "from": "vc-chottor",
           "to": "shibbari",
-          "note": "Expressway via Kuril"
+          "note": "Expressway via Kuril",
+          "noteBn": "এক্সপ্রেসওয়ে, কুড়িল হয়ে"
         },
         {
           "dir": "down",
@@ -2824,7 +2854,8 @@
           "time": "17:10",
           "from": "curzon-hall",
           "to": "shibbari",
-          "note": "Expressway via Airport"
+          "note": "Expressway via Airport",
+          "noteBn": "এক্সপ্রেসওয়ে, এয়ারপোর্ট হয়ে"
         },
         {
           "dir": "down",
@@ -2842,14 +2873,16 @@
       "timing": {
         "up": {},
         "down": {}
-      }
+      },
+      "lastUpdated": null,
+      "notesBn": "৩:৩০, ৫:১০ ও ৫:৪০-এর ডাউন ট্রিপ কার্জন থেকে ছেড়ে টিএসসি এসে, টিএসসি থেকে শাহবাগ দিয়ে গাজীপুরের দিকে যাবে। এই ৩টি বাস ভিসি চত্বর ঘুরবে না।"
     },
     {
       "id": "falguni",
       "name": "Falguni",
       "nameBn": "ফাল্গুনী",
       "route": "Curzon Hall ↔ Badda, Gulshan",
-      "lastUpdated": "~5 months before Dec 2026",
+      "routeBn": "কার্জন হল ↔ বাড্ডা, গুলশান",
       "stops": {
         "up": [
           "link-road-badda",
@@ -2933,14 +2966,16 @@
       "timing": {
         "up": {},
         "down": {}
-      }
+      },
+      "lastUpdated": "2026-07",
+      "lastUpdatedApprox": true
     },
     {
       "id": "moitree",
       "name": "Moitree",
       "nameBn": "মৈত্রী",
       "route": "Curzon Hall ↔ Adamjee I.E.T School",
-      "lastUpdated": "2025-07-23",
+      "routeBn": "কার্জন হল ↔ আদমজী আই.ই.টি স্কুল",
       "stops": {
         "up": [
           "iet-school",
@@ -3052,14 +3087,15 @@
       "timing": {
         "up": {},
         "down": {}
-      }
+      },
+      "lastUpdated": "2025-07-23"
     },
     {
       "id": "boshonto",
       "name": "Boshonto",
       "nameBn": "বসন্ত",
       "route": "Curzon Hall ↔ Rampura",
-      "lastUpdated": "~5 months before Dec 2026",
+      "routeBn": "কার্জন হল ↔ রামপুরা",
       "stops": {
         "up": [
           "rampura-tv",
@@ -3140,14 +3176,16 @@
       "timing": {
         "up": {},
         "down": {}
-      }
+      },
+      "lastUpdated": "2026-07",
+      "lastUpdatedApprox": true
     },
     {
       "id": "kinchit",
       "name": "Kinchit",
       "nameBn": "কিঞ্চিৎ",
       "route": "Curzon Hall ↔ Kamalapur",
-      "lastUpdated": "~5 months before Dec 2026",
+      "routeBn": "কার্জন হল ↔ কমলাপুর",
       "stops": {
         "up": [
           "arambagh",
@@ -3221,14 +3259,16 @@
       "timing": {
         "up": {},
         "down": {}
-      }
+      },
+      "lastUpdated": "2026-07",
+      "lastUpdatedApprox": true
     },
     {
       "id": "ullash",
       "name": "Ullash",
       "nameBn": "উল্লাস",
       "route": "Curzon Hall ↔ Postogola",
-      "lastUpdated": "~5 months before Dec 2026",
+      "routeBn": "কার্জন হল ↔ পোস্তগোলা",
       "stops": {
         "up": [
           "postogola",
@@ -3326,14 +3366,16 @@
       "timing": {
         "up": {},
         "down": {}
-      }
+      },
+      "lastUpdated": "2026-07",
+      "lastUpdatedApprox": true
     },
     {
       "id": "idrakpur",
       "name": "Idrakpur",
       "nameBn": "ইদ্রাকপুর",
       "route": "Campus ↔ Idrakpur (Munshiganj)",
-      "lastUpdated": "2024-10-06",
+      "routeBn": "ঢাবি ↔ ইদ্রাকপুর (মুন্সিগঞ্জ)",
       "stops": {
         "up": [
           "idrakpur",
@@ -3377,14 +3419,15 @@
       "timing": {
         "up": {},
         "down": {}
-      }
+      },
+      "lastUpdated": "2024-10-06"
     },
     {
       "id": "wari-bateshwar",
       "name": "Wari-Bateshwar",
       "nameBn": "উয়ারী-বটেশ্বর",
       "route": "Curzon Hall ↔ Baroicha",
-      "lastUpdated": "2024-10-06",
+      "routeBn": "কার্জন হল ↔ বারৈচা",
       "stops": {
         "up": [
           "itakhola",
@@ -3436,14 +3479,15 @@
       "timing": {
         "up": {},
         "down": {}
-      }
+      },
+      "lastUpdated": "2024-10-06"
     },
     {
       "id": "hemonto",
       "name": "Hemonto",
       "nameBn": "হেমন্ত",
       "route": "Curzon Hall ↔ Savar / Nabinagar",
-      "lastUpdated": "2024-10-06",
+      "routeBn": "কার্জন হল ↔ সাভার / নবীনগর",
       "stops": {
         "up": [
           "nabinagar-savar",
@@ -3505,14 +3549,15 @@
       "timing": {
         "up": {},
         "down": {}
-      }
+      },
+      "lastUpdated": "2024-10-06"
     },
     {
       "id": "anondo",
       "name": "Anondo",
       "nameBn": "আনন্দ",
       "route": "Campus ↔ Narayanganj",
-      "lastUpdated": "2024-10-06",
+      "routeBn": "ঢাবি ↔ নারায়ণগঞ্জ",
       "stops": {
         "up": [
           "nandirpara",
@@ -3595,14 +3640,15 @@
       "timing": {
         "up": {},
         "down": {}
-      }
+      },
+      "lastUpdated": "2024-10-06"
     },
     {
       "id": "mawa",
       "name": "Mawa (Bikrampur)",
       "nameBn": "মাওয়া (বিক্রমপুর)",
       "route": "Campus ↔ Mawa (Bikrampur)",
-      "lastUpdated": "2024-10-06",
+      "routeBn": "ঢাবি ↔ মাওয়া (বিক্রমপুর)",
       "stops": {
         "up": [
           "mawa-ghat",
@@ -3656,7 +3702,8 @@
       "timing": {
         "up": {},
         "down": {}
-      }
+      },
+      "lastUpdated": "2024-10-06"
     }
   ]
 }

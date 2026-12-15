@@ -1,6 +1,6 @@
 # bus.du
 
-Lal Bus is a finder for University of Dhaka (BRTC) student buses. It shows:
+Lal Bus (লাল বাস) is a finder for University of Dhaka (BRTC) student buses, in Bangla by default with an English toggle. It shows:
 
 - **Next buses**, with a countdown, filtered by *to campus* or *from campus*
 - **Where are you going?** Type a place in English or বাংলা to see which buses stop there and when the next one leaves

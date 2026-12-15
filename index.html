@@ -1,73 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lal Bus · DU bus finder</title>
-  <meta name="description" content="Next University of Dhaka (BRTC) buses, routes, stops and timetables.">
-  <meta name="theme-color" content="#c8102e">
+  <title>লাল বাস · ঢাবি বাস</title>
+  <meta name="description" content="ঢাকা বিশ্ববিদ্যালয়ের (BRTC) বাস: পরের বাস কখন, কোন বাস কোথায় যায়, সময়সূচি ও স্টপ।">
+  <meta name="theme-color" content="#ffffff">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
   <header class="top">
     <div class="wrap top-inner">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1v1.5a1.5 1.5 0 0 1-3 0V18H9v1.5a1.5 1.5 0 0 1-3 0V18H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v5h14V6H5Zm2 8.25a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Zm10 0a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Z"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 3h12a3 3 0 0 1 3 3v11a2 2 0 0 1-2 2v1.5a1.5 1.5 0 0 1-3 0V19H8v1.5a1.5 1.5 0 0 1-3 0V19a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3Zm-1 4v4h14V7H5Zm2 7.25a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Zm10 0a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Z"/></svg>
         </span>
-        <div>
-          <div class="brand-name">Lal Bus</div>
-          <div class="brand-sub">University of Dhaka · BRTC</div>
-        </div>
+        <span class="brand-name" data-i18n="brand">লাল বাস</span>
       </div>
-      <div class="clock" aria-live="polite">
-        <div id="clock-time" class="clock-time">--:--</div>
-        <div id="clock-day" class="clock-day">Dhaka time</div>
+      <div class="top-right">
+        <div class="clock">
+          <span id="clock-time" class="clock-time">--:--</span>
+          <span id="clock-day" class="clock-day"></span>
+        </div>
+        <div class="lang" role="group" aria-label="Language / ভাষা">
+          <button type="button" data-lang="bn" aria-pressed="true">বাং</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
       </div>
     </div>
   </header>
 
+  <div id="announcement" class="announcement" hidden><div class="wrap" id="announcement-text"></div></div>
+
   <main class="wrap">
     <section class="finder" aria-labelledby="finder-title">
-      <h1 id="finder-title">Where are you going?</h1>
-      <p class="muted">Type a place. We'll show which buses stop there and when the next one leaves.</p>
+      <h1 id="finder-title" data-i18n="finderTitle">কোথায় যাবেন?</h1>
+      <p class="lede" data-i18n="finderLede"></p>
       <div class="search-row">
-        <input id="search" type="search" list="place-list" autocomplete="off"
-               placeholder="e.g. Basabo, মিরপুর-১০, Gulshan" aria-label="Destination">
+        <label class="search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="search" list="place-list" autocomplete="off" data-i18n-placeholder="searchPlaceholder" data-i18n-label="searchLabel">
+        </label>
         <datalist id="place-list"></datalist>
-        <button id="near-me" class="btn-secondary" type="button">Nearest stop</button>
+        <button id="near-me" class="btn" type="button" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/></svg>
+          <span data-i18n="nearestStop"></span>
+        </button>
       </div>
       <div id="search-results" class="search-results" hidden></div>
     </section>
 
     <section aria-labelledby="next-title">
       <div class="section-head">
-        <h2 id="next-title">Next buses</h2>
-        <div class="seg" role="tablist" aria-label="Direction">
-          <button role="tab" data-dir="all" aria-selected="true">All</button>
-          <button role="tab" data-dir="up" aria-selected="false">To campus</button>
-          <button role="tab" data-dir="down" aria-selected="false">From campus</button>
+        <h2 id="next-title" data-i18n="nextBuses"></h2>
+        <div class="seg" role="tablist" aria-labelledby="next-title">
+          <button role="tab" data-dir="all" aria-selected="true" data-i18n="all"></button>
+          <button role="tab" data-dir="up" aria-selected="false" data-i18n="toCampus"></button>
+          <button role="tab" data-dir="down" aria-selected="false" data-i18n="fromCampus"></button>
         </div>
       </div>
-      <div id="service-note" class="service-note" hidden></div>
-      <ol id="next-list" class="next-list"></ol>
-      <button id="more" class="btn-link" type="button" hidden>Show more</button>
+      <p id="service-note" class="service-note" hidden></p>
+      <div id="featured"></div>
+      <ol id="next-list" class="list next-list"></ol>
+      <button id="more" class="btn-link" type="button" hidden data-i18n="showMore"></button>
     </section>
 
     <section aria-labelledby="all-title">
       <div class="section-head">
-        <h2 id="all-title">All buses</h2>
+        <h2 id="all-title" data-i18n="allBuses"></h2>
       </div>
       <div id="bus-grid" class="bus-grid"></div>
     </section>
 
     <footer class="foot">
       <p id="source-note"></p>
-      <p>Bus timings can change. GPS points are approximate; tap a stop to open it in Google Maps.</p>
+      <p data-i18n="disclaimer"></p>
     </footer>
   </main>
 
@@ -75,16 +86,16 @@
     <div class="dlg-head">
       <div>
         <h2 id="dlg-title"></h2>
-        <p id="dlg-route" class="muted"></p>
+        <p id="dlg-route" class="dlg-route"></p>
       </div>
-      <button class="icon-btn" id="dlg-close" type="button" aria-label="Close">
-        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg>
+      <button class="icon-btn" id="dlg-close" type="button" data-i18n-label="close">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div id="dlg-body" class="dlg-body"></div>
   </dialog>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <script src="js/app.js?v=4" defer></script>
 </body>
 </html>
