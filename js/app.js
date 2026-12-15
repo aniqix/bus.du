@@ -42,6 +42,12 @@
     return `${h}:${String(m).padStart(2, "0")} ${ap}`;
   };
 
+  /** Minutes since midnight -> "7:05 AM". */
+  const fmtMin = (m) => {
+    m = ((m % 1440) + 1440) % 1440;
+    return fmt12(`${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`);
+  };
+
   /** Current Dhaka time as { day (0=Sun), min (minutes since midnight), label } */
   function dhakaNow() {
     const parts = new Intl.DateTimeFormat("en-US", {
@@ -103,6 +109,42 @@
     const p = place(id);
     return p ? [p.nameEn, p.nameBn, ...(p.aliases || [])] : [id];
   };
+
+  /* ---------- stops along a trip ---------- */
+
+  /** Index range of the route this trip actually covers (it may start or end mid-route). */
+  function tripSpan(bus, trip) {
+    const seq = bus.stops[trip.dir];
+    const s = trip.from && seq.includes(trip.from) ? seq.indexOf(trip.from) : 0;
+    const e = trip.to && seq.includes(trip.to) ? seq.indexOf(trip.to) : seq.length - 1;
+    return { seq, s, e };
+  }
+
+  function passes(bus, trip, stopId) {
+    const { seq, s, e } = tripSpan(bus, trip);
+    const i = seq.indexOf(stopId);
+    return i < 0 ? trip.from === stopId || trip.to === stopId : i >= s && i <= e;
+  }
+
+  /** Estimated time window at a stop, from buses[].timing (minutes after the route's first stop). */
+  function arrival(bus, trip, stopId) {
+    const tm = bus.timing?.[trip.dir] || {};
+    const { seq, s } = tripSpan(bus, trip);
+    const start = seq[s];
+    if (stopId === start || !tm[stopId] || !passes(bus, trip, stopId)) return null;
+    const base = tm[start] || [0, 0];
+    const t = toMin(trip.time);
+    const lo = t + tm[stopId][0] - base[0];
+    const hi = Math.max(lo, t + tm[stopId][1] - base[1]);
+    return lo === hi ? `≈ ${fmtMin(lo)}` : `≈ ${fmtMin(lo)}–${fmtMin(hi)}`;
+  }
+
+  /** "+3–5 min" from the first stop of this direction, or "". */
+  function offsetLabel(bus, dir, stopId) {
+    const t = bus.timing?.[dir]?.[stopId];
+    if (!t || (t[0] === 0 && t[1] === 0)) return "";
+    return t[0] === t[1] ? `+${t[0]} min` : `+${t[0]}–${t[1]} min`;
+  }
 
   const dirLabel = (dir) => state.data.meta.directions[dir];
   const dirTag = (dir) => `<span class="tag tag-${dir}">${dir === "up" ? "To campus" : "From campus"}</span>`;
@@ -243,18 +285,24 @@
       return;
     }
     box.innerHTML = heading + results.map(({ bus, stop }) => {
-      const down = upcoming({ busId: bus.id, dir: "down" })[0];
-      const up = upcoming({ busId: bus.id, dir: "up" })[0];
-      const when = (x) => x ? `<strong>${fmt12(x.trip.time)}</strong>${x.offset === 0 ? ` (${eta(x.wait)})` : ` (${DAY_NAMES[x.day].slice(0, 3)})`}` : "—";
+      const nextVia = (dir) => upcoming({ busId: bus.id, dir }).find((x) => passes(bus, x.trip, stop));
+      const down = nextVia("down");
+      const up = nextVia("up");
+      const when = (x) => {
+        if (!x) return "—";
+        const arr = arrival(bus, x.trip, stop);
+        return `<strong>${fmt12(x.trip.time)}</strong>${x.offset === 0 ? ` (${eta(x.wait)})` : ` (${DAY_NAMES[x.day].slice(0, 3)})`}`
+          + (arr ? ` · at ${esc(placeName(stop))} ${arr}` : "");
+      };
       return `
         <div class="result">
           <div class="result-top">
             <button class="result-name" data-bus="${esc(bus.id)}" data-stop="${esc(stop)}" type="button">${esc(bus.name)} · ${esc(bus.nameBn)}</button>
-            <span class="result-stop">stops at ${stopLabel(stop)} · <a href="${mapUrl(stop)}" target="_blank" rel="noopener">map</a></span>
+            <span class="result-stop">stops at ${stopLabel(stop)}${place(stop)?.lat != null ? ` · <a href="${mapUrl(stop)}" target="_blank" rel="noopener">map</a>` : ""}</span>
           </div>
           <div class="result-legs">
             <span>Leave campus: ${when(down)}</span>
-            <span>Back to campus: ${when(up)}</span>
+            <span>To campus: ${when(up)}</span>
           </div>
         </div>`;
     }).join("");
@@ -326,7 +374,7 @@
     const stopsList = (d) => bus.stops[d].map((s) => {
       const p = place(s);
       return `<li class="${isHit(s) ? "hit" : ""}">
-        <span class="stop-name">${stopLabel(s)}${p?.hintEn ? `<small class="hint">${esc(p.hintEn)}</small>` : ""}</span>
+        <span class="stop-name">${stopLabel(s)}${p?.hintEn ? `<small class="hint">${esc(p.hintEn)}</small>` : ""}${offsetLabel(bus, d, s) ? `<small class="hint">${offsetLabel(bus, d, s)} from ${esc(placeName(bus.stops[d][0]))}</small>` : ""}</span>
         <a class="map-link" href="${mapUrl(s)}" target="_blank" rel="noopener">${p && p.lat != null ? `<span class="pin">●</span> GPS` : "Search map"}</a>
       </li>`;
     }).join("");
@@ -397,6 +445,8 @@
 
     $("#search").addEventListener("input", (e) => renderSearch(e.target.value));
     $("#near-me").addEventListener("click", nearestStop);
+    // Nothing to measure against until some stop has a pin
+    $("#near-me").hidden = !Object.values(state.data.places).some((p) => p.lat != null);
 
     const dlg = $("#bus-dialog");
     $("#dlg-close").addEventListener("click", () => dlg.close());

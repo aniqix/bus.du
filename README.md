@@ -27,16 +27,19 @@ It's a plain static site, so it also works on GitHub Pages.
 | `meta.holidays` | Dates (`YYYY-MM-DD`) the university is closed; only holiday trips run |
 | `meta.announcement` | Banner text, or `null` |
 | `meta.reportFormUrl` | Google Form pre-filled link for reporting a wrong pin, or `null` |
-| `places.<id>` | One entry per stop: `nameBn`, `nameEn`, optional `hintBn`/`hintEn`, `lat`/`lng`, `source` (`manual`, `osm`, `gemini`), `verified`, `aliases` (other spellings used in the route sheets) |
+| `places.<id>` | One entry per stop: `nameBn`, `nameEn`, optional `hintBn`/`hintEn`, `lat`/`lng`, `source` (`manual`), `verified`, `aliases` (other spellings used in the route sheets) |
 | `buses[].stops.up` / `.down` | Ordered place IDs toward campus and away from campus |
+| `buses[].timing.up` / `.down` | `{placeId: [min, max]}` minutes after the bus leaves the first stop of that direction |
 | `buses[].trips[]` | `dir` (`up`/`down`), `time` (24 h `HH:MM`, Dhaka time), and optionally `from`/`to` (place IDs), `service` (`regular`, `holiday`, `both`), `days`, `deck`, `staff`, `note`, `busNo` |
 
 Places with the same name in different areas get different IDs, e.g. `signboard-ctg` and `signboard-gazipur`.
 
-## Filling in stop coordinates
+## Stop coordinates and travel times
 
-1. `py tools/geocode.py` looks up every place that has a `geocode` query and no coordinates on OpenStreetMap.
-2. For what's left, paste `tools/gemini-prompt.md` into Gemini and save its JSON answer, e.g. as `gemini-answer.json`.
-3. `py tools/apply_gemini.py gemini-answer.json` merges the high- and medium-confidence answers.
+Coordinates and minutes between stops are entered by hand, one spreadsheet per bus:
 
-Every pin stays `"verified": false` until someone checks it on the ground.
+1. `py tools/route_csv.py export srabon` writes `data/csv/srabon.csv` (any bus ID works).
+2. Fill it in as described in [data/csv/HOW-TO-FILL.md](data/csv/HOW-TO-FILL.md).
+3. `py tools/route_csv.py import data/csv/srabon.csv` updates `data/buses.json` and lists anything that looks wrong.
+
+A bus with no coordinates shows no map. Where minutes are filled in, the site shows an estimated time at each stop.

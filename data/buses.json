@@ -21,12 +21,13 @@
       "down": "From campus"
     },
     "notes": {
-      "places": "Keyed by stop ID. source: manual | osm | gemini; verified: true once someone has checked the pin on the ground.",
+      "places": "Keyed by stop ID. lat/lng are filled from the route CSVs (data/csv); verified: true once someone has checked the pin.",
       "stops": "buses[].stops.up/down and trips[].from/to are place IDs.",
       "service": "trips[].service: \"regular\" (default, runs on serviceDays), \"holiday\" (runs only on holidays and non-service days), \"both\". trips[].days: optional list of weekdays (0 = Sunday) the trip is limited to.",
       "holidays": "meta.holidays: dates (YYYY-MM-DD) the university is closed; only holiday/both trips run.",
       "announcement": "meta.announcement: banner text shown at the top, or null.",
-      "reportFormUrl": "meta.reportFormUrl: Google Form pre-filled link for 'Wrong location?', or null to hide it."
+      "reportFormUrl": "meta.reportFormUrl: Google Form pre-filled link for 'Wrong location?', or null to hide it.",
+      "timing": "buses[].timing.up/down: {placeId: [minMinutes, maxMinutes]} after the bus leaves the first stop of that direction."
     }
   },
   "places": {
@@ -37,8 +38,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Abdullahpur, Uttara, Dhaka"
+      "aliases": []
     },
     "abdullapur-keraniganj": {
       "nameBn": "আব্দুল্লাপুর",
@@ -47,18 +47,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Abdullapur, Keraniganj"
+      "aliases": []
     },
     "academia": {
       "nameBn": "একাডেমিয়া",
       "nameEn": "Academia",
-      "lat": 23.75499,
-      "lng": 90.36443,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Academia, Lalmatia, Dhaka"
+      "aliases": []
     },
     "adamjee": {
       "nameBn": "আদমজী",
@@ -67,8 +65,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Adamjee, Siddhirganj, Narayanganj"
+      "aliases": []
     },
     "adamjee-2-number": {
       "nameBn": "২ নম্বর",
@@ -86,8 +83,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Airport Railway Station, Dhaka"
+      "aliases": []
     },
     "al-helal-opposite": {
       "nameBn": "আল হেলাল এর অপোজিট",
@@ -96,37 +92,34 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Al Helal Specialized Hospital, Mirpur, Dhaka"
+      "aliases": []
     },
     "amtoli": {
       "nameBn": "আমতলী",
       "nameEn": "Amtoli",
-      "lat": 23.78517,
-      "lng": 90.39927,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Amtoli, Mohakhali, Dhaka"
+      "aliases": []
     },
     "annex-building": {
       "nameBn": "এনেক্স বিল্ডিং",
       "nameEn": "Annex Building",
-      "lat": 23.73,
-      "lng": 90.4005,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": []
     },
     "arambagh": {
       "nameBn": "Arambagh",
       "nameEn": "Arambagh",
-      "lat": 23.73201,
-      "lng": 90.42082,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Arambagh, Motijheel, Dhaka"
+      "aliases": []
     },
     "asad-gate": {
       "nameBn": "আসাদ গেট",
@@ -135,28 +128,25 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Asad Gate, Dhaka"
+      "aliases": []
     },
     "azampur": {
       "nameBn": "আজমপুর",
       "nameEn": "Azampur",
-      "lat": 23.86782,
-      "lng": 90.40005,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Azampur, Uttara, Dhaka"
+      "aliases": []
     },
     "babubazar-bridge": {
       "nameBn": "বাবুবাজার ব্রীজ",
       "nameEn": "Babubazar Bridge",
-      "lat": 23.71217,
-      "lng": 90.40266,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Babubazar Bridge, Dhaka"
+      "aliases": []
     },
     "bangla-college": {
       "nameBn": "বাংলা কলেজ",
@@ -165,8 +155,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Government Bangla College, Dhaka"
+      "aliases": []
     },
     "barabo": {
       "nameBn": "বরাবর",
@@ -175,8 +164,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Barabo, Rupganj, Narayanganj"
+      "aliases": []
     },
     "baroicha": {
       "nameBn": "বারৈচা",
@@ -185,15 +173,14 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Baraicha, Belabo, Narsingdi"
+      "aliases": []
     },
     "basabo": {
       "nameBn": "বাসাবো",
       "nameEn": "Basabo",
-      "lat": 23.7409,
-      "lng": 90.429,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": []
     },
@@ -204,18 +191,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Basherpul, Demra, Dhaka"
+      "aliases": []
     },
     "bashtola": {
       "nameBn": "বাঁশতলা",
       "nameEn": "Bashtola",
-      "lat": 23.7944,
-      "lng": 90.42251,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Bashtola, Shahjadpur, Dhaka"
+      "aliases": []
     },
     "bashundhara": {
       "nameBn": "বসুন্ধরা",
@@ -224,8 +209,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Bashundhara Residential Area, Dhaka"
+      "aliases": []
     },
     "basila": {
       "nameBn": "বসিলা",
@@ -234,8 +218,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Basila, Mohammadpur, Dhaka"
+      "aliases": []
     },
     "belanagar": {
       "nameBn": "বেলানগর",
@@ -244,18 +227,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Belanagar, Narsingdi"
+      "aliases": []
     },
     "bhaberchar": {
       "nameBn": "ভবেরচর",
       "nameEn": "Bhaberchar",
-      "lat": 23.56137,
-      "lng": 90.65347,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Bhaberchar, Gazaria, Munshiganj"
+      "aliases": []
     },
     "bhanga-press": {
       "nameBn": "ভাংগা প্রেস",
@@ -264,8 +245,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Bhanga Press, Jatrabari, Dhaka"
+      "aliases": []
     },
     "bhuigar": {
       "nameBn": "ভুইগড়",
@@ -274,8 +254,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Bhuigar, Narayanganj"
+      "aliases": []
     },
     "bishmile": {
       "nameBn": "বিশমাইল",
@@ -284,18 +263,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Bishmile, Savar"
+      "aliases": []
     },
     "bishwa-road": {
       "nameBn": "বিশ্বরোড",
       "nameEn": "Bishwa Road",
-      "lat": 23.82117,
-      "lng": 90.41874,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Bishwa Road, Khilkhet, Dhaka"
+      "aliases": []
     },
     "board-bazar": {
       "nameBn": "বোর্ডবাজার",
@@ -304,15 +281,14 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Board Bazar, Gazipur"
+      "aliases": []
     },
     "boddho-mondir": {
       "nameBn": "বৌদ্ধ মন্দির",
       "nameEn": "Boddho Mondir",
-      "lat": 23.7343,
-      "lng": 90.4285,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": [
         "Buddhist Monastery"
@@ -325,46 +301,43 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Borfa, Rupganj, Narayanganj"
+      "aliases": []
     },
     "borobari": {
       "nameBn": "বড়বাড়ি",
       "nameEn": "Borobari",
-      "lat": 23.93503,
-      "lng": 90.38644,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Borobari, Gazipur"
+      "aliases": []
     },
     "burn-unit": {
       "nameBn": "বার্ন ইউনিট",
       "nameEn": "Burn Unit",
-      "lat": 23.7253,
-      "lng": 90.3978,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": []
     },
     "central-library": {
       "nameBn": "কেন্দ্রীয় লাইব্রেরি",
       "nameEn": "Central Library",
-      "lat": 23.7336,
-      "lng": 90.3942,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": []
     },
     "chashara": {
       "nameBn": "চাষাঢ়া",
       "nameEn": "Chashara",
-      "lat": 23.62513,
-      "lng": 90.4984,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Chashara, Narayanganj"
+      "aliases": []
     },
     "chittagong-road": {
       "nameBn": "চিটাগাং রোড",
@@ -375,8 +348,7 @@
       "verified": false,
       "aliases": [
         "চিটাগাংরোড"
-      ],
-      "geocode": "Chittagong Road, Siddhirganj, Narayanganj"
+      ]
     },
     "cholokotia-chowrasta": {
       "nameBn": "চলকটিয়া চৌরাস্তা",
@@ -394,35 +366,32 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Chowdhury Para, Siddhirganj"
+      "aliases": []
     },
     "cmb-savar": {
       "nameBn": "সি এম বি",
       "nameEn": "CMB (Savar)",
-      "lat": 23.87241,
-      "lng": 90.27319,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "CMB, Savar"
+      "aliases": []
     },
     "college-gate-tongi": {
       "nameBn": "কলেজগেইট",
       "nameEn": "College Gate (Tongi)",
-      "lat": 23.91103,
-      "lng": 90.39815,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "College Gate, Tongi, Gazipur"
+      "aliases": []
     },
     "curzon-hall": {
       "nameBn": "কার্জন হল",
       "nameEn": "Curzon Hall",
-      "lat": 23.7267,
-      "lng": 90.4019,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": [
         "CURZON HALL",
@@ -436,8 +405,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Dayaganj, Dhaka"
+      "aliases": []
     },
     "dhanmondi-15": {
       "nameBn": "ধানমন্ডি ১৫",
@@ -450,7 +418,6 @@
         "ধানমন্ডি ১৫ (কাকলী)",
         "১৫ নাম্বার (বিএফসি)"
       ],
-      "geocode": "Dhanmondi 15, Dhaka",
       "hintEn": "Kakoli / BFC"
     },
     "dhanmondi-19": {
@@ -463,7 +430,6 @@
       "aliases": [
         "ধানমন্ডি ১৯ (আবাহনি মাঠ)"
       ],
-      "geocode": "Abahani Field, Dhanmondi, Dhaka",
       "hintBn": "আবাহনি মাঠ"
     },
     "dhanmondi-27": {
@@ -473,18 +439,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Dhanmondi 27, Dhaka"
+      "aliases": []
     },
     "dholaipar": {
       "nameBn": "ধোলাইপাড়",
       "nameEn": "Dholaipar",
-      "lat": 23.70082,
-      "lng": 90.43603,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Dholaipar, Dhaka"
+      "aliases": []
     },
     "doshtola": {
       "nameBn": "দশতলা",
@@ -493,15 +457,14 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Doshtola, Siddhirganj"
+      "aliases": []
     },
     "doyel-chottor": {
       "nameBn": "দোয়েল চত্ত্বর",
       "nameEn": "Doyel Chottor",
-      "lat": 23.7282,
-      "lng": 90.4007,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": [
         "দোয়েল চত্ত্বর (কার্জন)"
@@ -517,16 +480,15 @@
       "aliases": [
         "ডিআরএমসি (শুধু ৭টার বাস)"
       ],
-      "geocode": "Dhaka Residential Model College",
       "hintEn": "7 AM bus only",
       "hintBn": "শুধু ৭টার বাস"
     },
     "du-campus": {
       "nameBn": "ঢাবি ক্যাম্পাস",
       "nameEn": "DU campus",
-      "lat": 23.7316,
-      "lng": 90.3963,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": [
         "ঢাবি",
@@ -536,12 +498,11 @@
     "fulbaria-savar": {
       "nameBn": "ফুলবাড়ীয়া",
       "nameEn": "Fulbaria (Savar)",
-      "lat": 23.81266,
-      "lng": 90.25743,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Fulbaria, Savar"
+      "aliases": []
     },
     "gabtoli": {
       "nameBn": "গাবতলী",
@@ -550,18 +511,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Gabtoli Bus Terminal, Dhaka"
+      "aliases": []
     },
     "gausia-bridge": {
       "nameBn": "গাউসিয়া ব্রীজ",
       "nameEn": "Gausia Bridge",
-      "lat": 23.78516,
-      "lng": 90.56531,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Gausia, Rupganj, Narayanganj"
+      "aliases": []
     },
     "gazipur-bypass": {
       "nameBn": "বাইপাস",
@@ -570,8 +529,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Bypass, Gazipur"
+      "aliases": []
     },
     "gazipur-chowrasta": {
       "nameBn": "চৌরাস্তা",
@@ -580,18 +538,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Gazipur Chowrasta"
+      "aliases": []
     },
     "genda": {
       "nameBn": "গেন্ডা",
       "nameEn": "Genda",
-      "lat": 23.8339,
-      "lng": 90.25898,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Genda, Savar"
+      "aliases": []
     },
     "golakata": {
       "nameBn": "গলাকাটা",
@@ -600,15 +556,14 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Golakata, Demra"
+      "aliases": []
     },
     "golapbag": {
       "nameBn": "গোলাপবাগ",
       "nameEn": "Golapbag",
-      "lat": 23.7135,
-      "lng": 90.433,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": []
     },
@@ -628,8 +583,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Graphic Arts Institute, Mohammadpur, Dhaka"
+      "aliases": []
     },
     "gudaraghat": {
       "nameBn": "গুদারাঘাট",
@@ -638,18 +592,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Gudaraghat, Gulshan, Dhaka"
+      "aliases": []
     },
     "gulshan-1": {
       "nameBn": "গুলশান ১",
       "nameEn": "Gulshan 1",
-      "lat": 23.77998,
-      "lng": 90.41536,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Gulshan 1, Dhaka"
+      "aliases": []
     },
     "hajipara-pump": {
       "nameBn": "হাজীপাড়া পেট্রোল পাম্প",
@@ -658,8 +610,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Hajipara, Rampura, Dhaka"
+      "aliases": []
     },
     "hasara-college-gate": {
       "nameBn": "হাসাড়া কলেজ গেট",
@@ -668,8 +619,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Hasara, Sreenagar, Munshiganj"
+      "aliases": []
     },
     "hasara-school-gate": {
       "nameBn": "হাসাড়া স্কুল গেট",
@@ -678,28 +628,25 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Hasara, Sreenagar, Munshiganj"
+      "aliases": []
     },
     "hossain-market": {
       "nameBn": "হোসেন মার্কেট",
       "nameEn": "Hossain Market",
-      "lat": 23.78347,
-      "lng": 90.42605,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Hossain Market, Badda, Dhaka"
+      "aliases": []
     },
     "house-building": {
       "nameBn": "হাউজবিল্ডিং",
       "nameEn": "House Building",
-      "lat": 23.87483,
-      "lng": 90.40069,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "House Building, Uttara, Dhaka"
+      "aliases": []
     },
     "ideal-school": {
       "nameBn": "Ideal School & College gate",
@@ -708,35 +655,32 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Ideal School and College, Motijheel, Dhaka"
+      "aliases": []
     },
     "idrakpur": {
       "nameBn": "ইদ্রাকপুর",
       "nameEn": "Idrakpur",
-      "lat": 23.54733,
-      "lng": 90.53401,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Idrakpur Fort, Munshiganj"
+      "aliases": []
     },
     "iet-school": {
       "nameBn": "আই. ই. টি স্কুল",
       "nameEn": "Adamjee IET School",
-      "lat": 23.67351,
-      "lng": 90.51845,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Adamjee Nagar, Narayanganj"
+      "aliases": []
     },
     "iml": {
       "nameBn": "আইএমএল",
       "nameEn": "IML",
-      "lat": 23.7344,
-      "lng": 90.3907,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": [
         "Institute of Modern Languages"
@@ -749,18 +693,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Itakhola, Narsingdi"
+      "aliases": []
     },
     "jalkuri": {
       "nameBn": "জালকুড়ি",
       "nameEn": "Jalkuri",
-      "lat": 23.66285,
-      "lng": 90.48988,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Jalkuri, Narayanganj"
+      "aliases": []
     },
     "jasimuddin": {
       "nameBn": "জসিমউদ্দিন",
@@ -769,8 +711,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Jasimuddin, Uttara, Dhaka"
+      "aliases": []
     },
     "jatrabari": {
       "nameBn": "যাত্রাবাড়ী",
@@ -779,8 +720,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Jatrabari, Dhaka"
+      "aliases": []
     },
     "jaulapar": {
       "nameBn": "জাউলাপার",
@@ -789,20 +729,18 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Jaulapara, Siddhirganj"
+      "aliases": []
     },
     "jigatola": {
       "nameBn": "জিগাতলা",
       "nameEn": "Jigatola",
-      "lat": 23.73803,
-      "lng": 90.37199,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": [
         "জিগাতলা (এক্সট্যাসি শোরুমের সামনে)"
       ],
-      "geocode": "Jigatala, Dhaka",
       "hintEn": "In front of Ecstasy showroom"
     },
     "jurain": {
@@ -812,18 +750,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Jurain, Dhaka"
+      "aliases": []
     },
     "kadamtoli-keraniganj": {
       "nameBn": "কদমতলী চৌরাস্তা",
       "nameEn": "Kadamtoli Chowrasta",
-      "lat": 23.70216,
-      "lng": 90.3979,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Kadamtali, Keraniganj"
+      "aliases": []
     },
     "kajla": {
       "nameBn": "কাজলা",
@@ -832,8 +768,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Kajla, Jatrabari, Dhaka"
+      "aliases": []
     },
     "kalir-bazar": {
       "nameBn": "কালীরবাজার",
@@ -842,8 +777,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Kalir Bazar, Narayanganj"
+      "aliases": []
     },
     "kamalapur": {
       "nameBn": "Kamalapur",
@@ -852,28 +786,25 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Kamalapur Railway Station, Dhaka"
+      "aliases": []
     },
     "kanchpur": {
       "nameBn": "কাঁচপুর",
       "nameEn": "Kanchpur",
-      "lat": 23.7034,
-      "lng": 90.52605,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Kanchpur, Narayanganj"
+      "aliases": []
     },
     "kawla": {
       "nameBn": "কাওলা",
       "nameEn": "Kawla",
-      "lat": 23.84596,
-      "lng": 90.41728,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Kawla, Dhaka"
+      "aliases": []
     },
     "kazipara": {
       "nameBn": "কাজীপাড়া",
@@ -882,8 +813,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Kazipara, Mirpur, Dhaka"
+      "aliases": []
     },
     "kazipara-overbridge": {
       "nameBn": "কাজীপাড়া ওভারব্রীজ",
@@ -892,8 +822,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Kazipara, Mirpur, Dhaka"
+      "aliases": []
     },
     "khana-stand": {
       "nameBn": "খানা স্ট্যান্ড",
@@ -907,9 +836,9 @@
     "khilgaon-police-fari": {
       "nameBn": "খিলগাঁও পুলিশ ফাঁড়ি",
       "nameEn": "Khilgaon Police Fari",
-      "lat": 23.7495,
-      "lng": 90.4235,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": [
         "খিলগাও পুলিশ ফাঁড়ি"
@@ -918,60 +847,56 @@
     "khilgaon-railgate": {
       "nameBn": "খিলগাঁও রেলগেট",
       "nameEn": "Khilgaon Railgate",
-      "lat": 23.7469,
-      "lng": 90.4206,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": []
     },
     "khilkhet": {
       "nameBn": "খিলক্ষেত",
       "nameEn": "Khilkhet",
-      "lat": 23.83513,
-      "lng": 90.43511,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Khilkhet, Dhaka"
+      "aliases": []
     },
     "kochukhet": {
       "nameBn": "কচুক্ষেত",
       "nameEn": "Kochukhet",
-      "lat": 23.79663,
-      "lng": 90.38958,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Kochukhet, Dhaka"
+      "aliases": []
     },
     "kola-bhaban": {
       "nameBn": "কলা ভবন",
       "nameEn": "Arts Building (Kola Bhaban)",
-      "lat": 23.7346,
-      "lng": 90.392,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": []
     },
     "konabari": {
       "nameBn": "কোনাবাড়ি",
       "nameEn": "Konabari",
-      "lat": 24.00313,
-      "lng": 90.32165,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Konabari, Gazipur"
+      "aliases": []
     },
     "konapara": {
       "nameBn": "কোনাপাড়া",
       "nameEn": "Konapara",
-      "lat": 23.7169,
-      "lng": 90.46835,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Konapara, Demra, Dhaka"
+      "aliases": []
     },
     "koychhapara-college-gate": {
       "nameBn": "কয়ছাপাড়া কলেজ গেট",
@@ -998,8 +923,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Kurmitola, Dhaka"
+      "aliases": []
     },
     "link-road-badda": {
       "nameBn": "লিংক রোড",
@@ -1008,38 +932,34 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Badda Link Road, Dhaka"
+      "aliases": []
     },
     "madanpur": {
       "nameBn": "মদনপুর",
       "nameEn": "Madanpur",
-      "lat": 23.6097,
-      "lng": 90.51941,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Madanpur, Bandar, Narayanganj"
+      "aliases": []
     },
     "madhabdi": {
       "nameBn": "মাধবদী",
       "nameEn": "Madhabdi",
-      "lat": 23.8545,
-      "lng": 90.67432,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Madhabdi, Narsingdi"
+      "aliases": []
     },
     "maleker-bari": {
       "nameBn": "মালেকের বাড়ি",
       "nameEn": "Maleker Bari",
-      "lat": 23.96619,
-      "lng": 90.37996,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Maleker Bari, Gazipur"
+      "aliases": []
     },
     "malibagh": {
       "nameBn": "Malibagh",
@@ -1048,8 +968,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Malibagh, Dhaka"
+      "aliases": []
     },
     "malibagh-community-center": {
       "nameBn": "মালিবাগ কমিউনিটি সেন্টার",
@@ -1058,15 +977,14 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Malibagh, Dhaka"
+      "aliases": []
     },
     "manik-nogor": {
       "nameBn": "মানিক নগর",
       "nameEn": "Manik Nogor",
-      "lat": 23.7215,
-      "lng": 90.433,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": [
         "Manik Nagar"
@@ -1079,28 +997,25 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Matuail, Dhaka"
+      "aliases": []
     },
     "mawa-chowrasta": {
       "nameBn": "মাওয়া চৌরাস্তা",
       "nameEn": "Mawa Chowrasta",
-      "lat": 23.4733,
-      "lng": 90.26895,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Mawa, Louhajang, Munshiganj"
+      "aliases": []
     },
     "mawa-ghat": {
       "nameBn": "মাওয়া ঘাট",
       "nameEn": "Mawa Ghat",
-      "lat": 23.4733,
-      "lng": 90.26895,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Mawa, Louhajang, Munshiganj"
+      "aliases": []
     },
     "mili-super-market": {
       "nameBn": "মিলি সুপার মার্কেট",
@@ -1109,8 +1024,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Mili Super Market, Mirpur, Dhaka"
+      "aliases": []
     },
     "mir-hajirbag": {
       "nameBn": "মীর হাজীরবাগ",
@@ -1119,18 +1033,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Mir Hajirbag, Dhaka"
+      "aliases": []
     },
     "mirpur-1": {
       "nameBn": "মিরপুর-১",
       "nameEn": "Mirpur 1",
-      "lat": 23.79829,
-      "lng": 90.35367,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Mirpur 1, Dhaka"
+      "aliases": []
     },
     "mirpur-10": {
       "nameBn": "মিরপুর ১০",
@@ -1142,7 +1054,6 @@
       "aliases": [
         "১০ নম্বর (শাহজালাল ইসলামী ব্যাংকের পরে)"
       ],
-      "geocode": "Mirpur 10, Dhaka",
       "hintEn": "After Shahjalal Islami Bank",
       "hintBn": "শাহজালাল ইসলামী ব্যাংকের পরে"
     },
@@ -1155,8 +1066,7 @@
       "verified": false,
       "aliases": [
         "১০ নম্বর ওভার ব্রীজ"
-      ],
-      "geocode": "Mirpur 10, Dhaka"
+      ]
     },
     "mirpur-11-5": {
       "nameBn": "মিরপুর-১১.৩০",
@@ -1165,8 +1075,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Mirpur 11, Dhaka"
+      "aliases": []
     },
     "mirpur-12": {
       "nameBn": "মিরপুর-১২",
@@ -1175,8 +1084,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Mirpur 12, Dhaka"
+      "aliases": []
     },
     "mirpur-13": {
       "nameBn": "মিরপুর ১৩",
@@ -1187,40 +1095,36 @@
       "verified": false,
       "aliases": [
         "১৩ নম্বর"
-      ],
-      "geocode": "Mirpur 13, Dhaka"
+      ]
     },
     "mirpur-14": {
       "nameBn": "মিরপুর ১৪",
       "nameEn": "Mirpur 14",
-      "lat": 23.79843,
-      "lng": 90.38716,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": [
         "১৪ নম্বর"
-      ],
-      "geocode": "Mirpur 14, Dhaka"
+      ]
     },
     "mirpur-2": {
       "nameBn": "মিরপুর-২",
       "nameEn": "Mirpur 2",
-      "lat": 23.80634,
-      "lng": 90.35703,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Mirpur 2, Dhaka"
+      "aliases": []
     },
     "mirpur-6": {
       "nameBn": "মিরপুর-৬",
       "nameEn": "Mirpur 6",
-      "lat": 23.81072,
-      "lng": 90.36419,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Mirpur 6, Dhaka"
+      "aliases": []
     },
     "mirpur-panir-tanki": {
       "nameBn": "পানির ট্যাংকি",
@@ -1238,8 +1142,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Middle Badda, Dhaka"
+      "aliases": []
     },
     "mograpara": {
       "nameBn": "মোগড়াপাড়া",
@@ -1248,30 +1151,27 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Mograpara, Sonargaon"
+      "aliases": []
     },
     "mohakhali": {
       "nameBn": "মহাখালী",
       "nameEn": "Mohakhali",
-      "lat": 23.77991,
-      "lng": 90.40832,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Mohakhali, Dhaka"
+      "aliases": []
     },
     "mohammadpur-bus-stand": {
       "nameBn": "মোহাম্মদপুর বাসস্ট্যান্ড",
       "nameEn": "Mohammadpur Bus Stand",
-      "lat": 23.75699,
-      "lng": 90.36174,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": [
         "বাস স্ট্যান্ড"
-      ],
-      "geocode": "Mohammadpur Bus Stand, Dhaka"
+      ]
     },
     "mohammadpur-club-park": {
       "nameBn": "মোহাম্মদপুর ক্লাব পার্ক",
@@ -1285,12 +1185,11 @@
     "mohammadpur-townhall": {
       "nameBn": "টাউনহল",
       "nameEn": "Mohammadpur Town Hall",
-      "lat": 23.75996,
-      "lng": 90.36618,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Town Hall, Mohammadpur, Dhaka"
+      "aliases": []
     },
     "moitree-counter": {
       "nameBn": "মৈত্রী কাউন্টার",
@@ -1304,9 +1203,9 @@
     "mol-chottor": {
       "nameBn": "মল চত্ত্বর",
       "nameEn": "Mol Chottor",
-      "lat": 23.7339,
-      "lng": 90.3947,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": [
         "মলচত্বর",
@@ -1317,9 +1216,9 @@
     "motahar-bhaban": {
       "nameBn": "মোতাহার হোসেন ভবন",
       "nameEn": "Qazi Motahar Hossain Building",
-      "lat": 23.729,
-      "lng": 90.399,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": []
     },
@@ -1330,8 +1229,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Mouchak, Dhaka"
+      "aliases": []
     },
     "mouchak-siddhirganj": {
       "nameBn": "মৌচাক",
@@ -1340,42 +1238,41 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Mouchak, Siddhirganj, Narayanganj"
+      "aliases": []
     },
     "mugda-garments": {
       "nameBn": "মুগদা গার্মেন্টস",
       "nameEn": "Mugda Garments",
-      "lat": 23.7285,
-      "lng": 90.432,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": []
     },
     "mugda-highway": {
       "nameBn": "মুগদা হাইওয়ে",
       "nameEn": "Mugda Highway",
-      "lat": 23.73,
-      "lng": 90.434,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": []
     },
     "mugda-medical": {
       "nameBn": "মুগদা মেডিকেল",
       "nameEn": "Mugda Medical",
-      "lat": 23.7312,
-      "lng": 90.4305,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": []
     },
     "mugda-stadium": {
       "nameBn": "মুগদা স্টেডিয়াম",
       "nameEn": "Mugda Stadium",
-      "lat": 23.727,
-      "lng": 90.437,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": []
     },
@@ -1386,8 +1283,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Muktarpur, Munshiganj"
+      "aliases": []
     },
     "nabinagar-joya": {
       "nameBn": "নবীনগর জয়া",
@@ -1396,8 +1292,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Nabinagar, Savar"
+      "aliases": []
     },
     "nabinagar-jurain": {
       "nameBn": "নবীনগর",
@@ -1406,8 +1301,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Nabinagar, Jurain, Dhaka"
+      "aliases": []
     },
     "nabinagar-savar": {
       "nameBn": "সাভার / নবীনগর",
@@ -1416,18 +1310,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Nabinagar, Savar"
+      "aliases": []
     },
     "nabisco": {
       "nameBn": "নাবিস্কো",
       "nameEn": "Nabisco",
-      "lat": 23.76926,
-      "lng": 90.40122,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Nabisco, Tejgaon, Dhaka"
+      "aliases": []
     },
     "nandirpara": {
       "nameBn": "নন্দিরপাড়া",
@@ -1445,8 +1337,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Narayanganj"
+      "aliases": []
     },
     "narayanganj-2-gate": {
       "nameBn": "২ নম্বর গেট",
@@ -1464,8 +1355,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Deputy Commissioner Office, Narayanganj"
+      "aliases": []
     },
     "narayanganj-stadium": {
       "nameBn": "স্টেডিয়াম",
@@ -1474,8 +1364,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Khan Saheb Osman Ali Stadium, Fatullah"
+      "aliases": []
     },
     "narayanganj-upazila": {
       "nameBn": "উপজেলা",
@@ -1484,8 +1373,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Narayanganj Sadar Upazila"
+      "aliases": []
     },
     "nilkhet": {
       "nameBn": "নীলক্ষেত মোড়",
@@ -1494,8 +1382,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Nilkhet, Dhaka"
+      "aliases": []
     },
     "nimtoli-sirajdikhan": {
       "nameBn": "নিমতলী",
@@ -1504,28 +1391,25 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Nimtoli, Sirajdikhan, Munshiganj"
+      "aliases": []
     },
     "notun-bazar": {
       "nameBn": "নতুন বাজার",
       "nameEn": "Notun Bazar",
-      "lat": 23.7977,
-      "lng": 90.42354,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Notun Bazar, Dhaka"
+      "aliases": []
     },
     "nurjahan-road": {
       "nameBn": "নূরজাহান রোড",
       "nameEn": "Nurjahan Road",
-      "lat": 23.76053,
-      "lng": 90.3607,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Nurjahan Road, Mohammadpur, Dhaka"
+      "aliases": []
     },
     "olain": {
       "nameBn": "ওলাইন",
@@ -1539,12 +1423,11 @@
     "panchabati": {
       "nameBn": "পঞ্চবটি",
       "nameEn": "Panchabati",
-      "lat": 23.63299,
-      "lng": 90.47548,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Panchabati, Fatullah, Narayanganj"
+      "aliases": []
     },
     "panchdona": {
       "nameBn": "পাঁচদোনা",
@@ -1553,8 +1436,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Panchdona, Narsingdi"
+      "aliases": []
     },
     "pathantoli": {
       "nameBn": "পাঠানটোলি",
@@ -1563,8 +1445,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Pathantoli, Narayanganj"
+      "aliases": []
     },
     "police-college": {
       "nameBn": "পুলিশ কলেজ",
@@ -1578,12 +1459,11 @@
     "police-staff-college": {
       "nameBn": "পুলিশ স্টাফ কলেজ",
       "nameEn": "Police Staff College",
-      "lat": 23.80219,
-      "lng": 90.38117,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Police Staff College, Mirpur, Dhaka"
+      "aliases": []
     },
     "postogola": {
       "nameBn": "পোস্তগোলা",
@@ -1592,8 +1472,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Postogola, Dhaka"
+      "aliases": []
     },
     "pulpar": {
       "nameBn": "পুলপাড়",
@@ -1602,48 +1481,43 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Pulpar, Mirpur, Dhaka"
+      "aliases": []
     },
     "purinda": {
       "nameBn": "পুরিন্দা",
       "nameEn": "Purinda",
-      "lat": 23.84629,
-      "lng": 90.62931,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Purinda, Araihazar, Narayanganj"
+      "aliases": []
     },
     "rajarbagh": {
       "nameBn": "Rajarbagh",
       "nameEn": "Rajarbagh",
-      "lat": 23.73826,
-      "lng": 90.41758,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Rajarbagh, Dhaka"
+      "aliases": []
     },
     "rajendrapur-keraniganj": {
       "nameBn": "রাজেন্দ্রপুর",
       "nameEn": "Rajendrapur (Keraniganj)",
-      "lat": 23.6636,
-      "lng": 90.39171,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Rajendrapur, Keraniganj"
+      "aliases": []
     },
     "rampura-bazar": {
       "nameBn": "রামপুরা বাজার",
       "nameEn": "Rampura Bazar",
-      "lat": 23.76024,
-      "lng": 90.41862,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Rampura Bazar, Dhaka"
+      "aliases": []
     },
     "rampura-tv": {
       "nameBn": "রামপুরা টিভি সেন্টার",
@@ -1652,8 +1526,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Rampura TV Center, Dhaka"
+      "aliases": []
     },
     "ranimahal": {
       "nameBn": "রানীমহল",
@@ -1662,8 +1535,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Rani Mahal, Demra, Dhaka"
+      "aliases": []
     },
     "rayerbag": {
       "nameBn": "রায়েরবাগ",
@@ -1672,8 +1544,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Rayer Bag, Dhaka"
+      "aliases": []
     },
     "roni-market": {
       "nameBn": "রনি মার্কেট",
@@ -1682,8 +1553,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Roni Market, Narayanganj"
+      "aliases": []
     },
     "saddam-market": {
       "nameBn": "সাদ্দাম মার্কেট",
@@ -1692,8 +1562,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Saddam Market, Matuail, Dhaka"
+      "aliases": []
     },
     "sahepratap": {
       "nameBn": "সাহেপ্রতাপ",
@@ -1702,18 +1571,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Sahepratap, Narsingdi"
+      "aliases": []
     },
     "salimullah-road": {
       "nameBn": "সলিমউল্লাহ রোড",
       "nameEn": "Salimullah Road",
-      "lat": 23.75882,
-      "lng": 90.3635,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Salimullah Road, Mohammadpur, Dhaka"
+      "aliases": []
     },
     "sanarpar": {
       "nameBn": "সানারপাড়",
@@ -1722,8 +1589,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Sanarpar, Siddhirganj"
+      "aliases": []
     },
     "sarulia-bazar": {
       "nameBn": "সারুলিয়া বাজার",
@@ -1732,8 +1598,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Sarulia, Demra, Dhaka"
+      "aliases": []
     },
     "sau-second-gate": {
       "nameBn": "শেরে বাংলা কৃষি বিশ্ববিদ্যালয় সেকেন্ড গেট",
@@ -1742,25 +1607,23 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Sher-e-Bangla Agricultural University, Dhaka"
+      "aliases": []
     },
     "savar-bus-stand": {
       "nameBn": "সাভার স্ট্যান্ড",
       "nameEn": "Savar Bus Stand",
-      "lat": 23.84571,
-      "lng": 90.25664,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Savar Bus Stand, Savar"
+      "aliases": []
     },
     "senate": {
       "nameBn": "সিনেট",
       "nameEn": "Senate Bhaban",
-      "lat": 23.7318,
-      "lng": 90.3984,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": [
         "Senate"
@@ -1769,9 +1632,9 @@
     "shahid-minar": {
       "nameBn": "শহীদ মিনার",
       "nameEn": "Shahid Minar",
-      "lat": 23.727,
-      "lng": 90.3968,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": []
     },
@@ -1782,8 +1645,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Shahjadpur, Dhaka"
+      "aliases": []
     },
     "shankar": {
       "nameBn": "শংকর",
@@ -1792,8 +1654,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Shankar, Dhanmondi, Dhaka"
+      "aliases": []
     },
     "sheora": {
       "nameBn": "শ্যাওড়া",
@@ -1802,8 +1663,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Sheora, Cantonment, Dhaka"
+      "aliases": []
     },
     "shewrapara": {
       "nameBn": "শেওড়াপাড়া",
@@ -1812,8 +1672,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Shewrapara, Mirpur, Dhaka"
+      "aliases": []
     },
     "shewrapara-bus-stand": {
       "nameBn": "শেওড়াপাড়া বাসস্ট্যান্ড",
@@ -1825,7 +1684,6 @@
       "aliases": [
         "শেওড়াপাড়া বাসস্ট্যান্ড (পুলিশ বক্সের পাশে)"
       ],
-      "geocode": "Shewrapara, Mirpur, Dhaka",
       "hintEn": "Next to the police box",
       "hintBn": "পুলিশ বক্সের পাশে"
     },
@@ -1836,8 +1694,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Shewrapara, Mirpur, Dhaka"
+      "aliases": []
     },
     "shibbari": {
       "nameBn": "শিববাড়ি",
@@ -1846,28 +1703,25 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Shibbari, Gazipur"
+      "aliases": []
     },
     "shibu-market": {
       "nameBn": "শিবু মার্কেট",
       "nameEn": "Shibu Market",
-      "lat": 23.64411,
-      "lng": 90.49348,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Shibu Market, Fatullah, Narayanganj"
+      "aliases": []
     },
     "shologhor": {
       "nameBn": "ষোলঘর",
       "nameEn": "Shologhor",
-      "lat": 23.55815,
-      "lng": 90.29919,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Shologhar, Sreenagar, Munshiganj"
+      "aliases": []
     },
     "shonir-akhra": {
       "nameBn": "শনির আখড়া",
@@ -1876,8 +1730,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Shonir Akhra, Dhaka"
+      "aliases": []
     },
     "shyamoli": {
       "nameBn": "শ্যামলী",
@@ -1886,18 +1739,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Shyamoli, Dhaka"
+      "aliases": []
     },
     "siddhirganj": {
       "nameBn": "সিদ্ধিরগঞ্জ",
       "nameEn": "Siddhirganj",
-      "lat": 23.68497,
-      "lng": 90.516,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Siddhirganj, Narayanganj"
+      "aliases": []
     },
     "siddhirganj-power-house": {
       "nameBn": "পাওয়ার হাউস",
@@ -1906,8 +1757,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Siddhirganj Power Station"
+      "aliases": []
     },
     "signboard-ctg": {
       "nameBn": "সাইনবোর্ড",
@@ -1916,18 +1766,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Signboard, Siddhirganj, Narayanganj"
+      "aliases": []
     },
     "signboard-gazipur": {
       "nameBn": "সাইনবোর্ড",
       "nameEn": "Signboard (Gazipur)",
-      "lat": 23.95395,
-      "lng": 90.38228,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Signboard, Gazipur"
+      "aliases": []
     },
     "somaspur": {
       "nameBn": "সমাসপুর",
@@ -1936,8 +1784,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Samaspur, Louhajang, Munshiganj"
+      "aliases": []
     },
     "sonbari": {
       "nameBn": "সনবাড়ি",
@@ -1955,8 +1802,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Sreenagar, Munshiganj"
+      "aliases": []
     },
     "sreenagar-ferighat": {
       "nameBn": "শ্রীনগর ফেরিঘাট",
@@ -1965,18 +1811,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Sreenagar, Munshiganj"
+      "aliases": []
     },
     "staff-quarter-demra": {
       "nameBn": "স্টাফকোয়াটার",
       "nameEn": "Staff Quarter (Demra)",
-      "lat": 23.71983,
-      "lng": 90.49046,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Staff Quarter, Demra, Dhaka"
+      "aliases": []
     },
     "star-kabab": {
       "nameBn": "স্টার কাবাব",
@@ -1985,8 +1829,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Star Kabab, Dhanmondi, Dhaka"
+      "aliases": []
     },
     "suvastu": {
       "nameBn": "সুবাস্তু",
@@ -1995,18 +1838,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Suvastu, Shahjadpur, Dhaka"
+      "aliases": []
     },
     "taltola": {
       "nameBn": "তালতলা",
       "nameEn": "Taltola",
-      "lat": 23.78237,
-      "lng": 90.37833,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Taltola, Agargaon, Dhaka"
+      "aliases": []
     },
     "tatibazar": {
       "nameBn": "তাঁতীবাজার",
@@ -2015,18 +1856,16 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Tanti Bazar, Dhaka"
+      "aliases": []
     },
     "tb-gate": {
       "nameBn": "টিবি গেইট",
       "nameEn": "TB Gate",
-      "lat": 23.77932,
-      "lng": 90.40914,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "TB Gate, Mohakhali, Dhaka"
+      "aliases": []
     },
     "technical-mor": {
       "nameBn": "টেকনিক্যাল",
@@ -2035,8 +1874,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Technical Mor, Darussalam, Dhaka"
+      "aliases": []
     },
     "tikatuli": {
       "nameBn": "টিকাটুলী",
@@ -2047,8 +1885,7 @@
       "verified": false,
       "aliases": [
         "টিকাটুলী (ফ্লাইওভার)"
-      ],
-      "geocode": "Tikatuli, Dhaka"
+      ]
     },
     "tongi-bazar": {
       "nameBn": "টঙ্গী বাজার",
@@ -2057,44 +1894,41 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Tongi Bazar, Gazipur"
+      "aliases": []
     },
     "tongi-station-road": {
       "nameBn": "স্টেশনরোড",
       "nameEn": "Station Road (Tongi)",
-      "lat": 23.89199,
-      "lng": 90.40228,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Station Road, Tongi"
+      "aliases": []
     },
     "tsc": {
       "nameBn": "টিএসসি",
       "nameEn": "TSC",
-      "lat": 23.7322,
-      "lng": 90.3958,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": []
     },
     "uttar-badda": {
       "nameBn": "উত্তর বাড্ডা",
       "nameEn": "Uttar Badda",
-      "lat": 23.7857,
-      "lng": 90.42561,
-      "source": "osm",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Uttar Badda, Dhaka"
+      "aliases": []
     },
     "vc-chottor": {
       "nameBn": "ভিসি চত্বর",
       "nameEn": "VC Chottor",
-      "lat": 23.7337,
-      "lng": 90.3929,
-      "source": "manual",
+      "lat": null,
+      "lng": null,
+      "source": null,
       "verified": false,
       "aliases": [
         "ভিসি চত্ত্বর",
@@ -2108,8 +1942,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Wireless Gate, Moghbazar, Dhaka"
+      "aliases": []
     },
     "wireless-mohakhali": {
       "nameBn": "ওয়্যারলেস",
@@ -2118,8 +1951,7 @@
       "lng": null,
       "source": null,
       "verified": false,
-      "aliases": [],
-      "geocode": "Wireless Gate, Mohakhali, Dhaka"
+      "aliases": []
     }
   },
   "buses": [
@@ -2248,7 +2080,11 @@
           "time": "20:00",
           "from": "vc-chottor"
         }
-      ]
+      ],
+      "timing": {
+        "up": {},
+        "down": {}
+      }
     },
     {
       "id": "isha-kha",
@@ -2438,7 +2274,11 @@
           "to": "mograpara",
           "deck": "single"
         }
-      ]
+      ],
+      "timing": {
+        "up": {},
+        "down": {}
+      }
     },
     {
       "id": "boishakhi",
@@ -2553,7 +2393,11 @@
           "time": "20:00",
           "from": "curzon-hall"
         }
-      ]
+      ],
+      "timing": {
+        "up": {},
+        "down": {}
+      }
     },
     {
       "id": "choitali",
@@ -2667,7 +2511,11 @@
           "dir": "down",
           "time": "19:30"
         }
-      ]
+      ],
+      "timing": {
+        "up": {},
+        "down": {}
+      }
     },
     {
       "id": "torongo",
@@ -2806,7 +2654,11 @@
           "time": "20:00",
           "from": "curzon-hall"
         }
-      ]
+      ],
+      "timing": {
+        "up": {},
+        "down": {}
+      }
     },
     {
       "id": "khonika",
@@ -2986,7 +2838,11 @@
           "from": "vc-chottor",
           "to": "college-gate-tongi"
         }
-      ]
+      ],
+      "timing": {
+        "up": {},
+        "down": {}
+      }
     },
     {
       "id": "falguni",
@@ -3073,7 +2929,11 @@
           "time": "19:30",
           "from": "vc-chottor"
         }
-      ]
+      ],
+      "timing": {
+        "up": {},
+        "down": {}
+      }
     },
     {
       "id": "moitree",
@@ -3188,7 +3048,11 @@
           "to": "iet-school",
           "staff": true
         }
-      ]
+      ],
+      "timing": {
+        "up": {},
+        "down": {}
+      }
     },
     {
       "id": "boshonto",
@@ -3272,7 +3136,11 @@
           "time": "20:00",
           "from": "vc-chottor"
         }
-      ]
+      ],
+      "timing": {
+        "up": {},
+        "down": {}
+      }
     },
     {
       "id": "kinchit",
@@ -3349,7 +3217,11 @@
           "dir": "down",
           "time": "20:00"
         }
-      ]
+      ],
+      "timing": {
+        "up": {},
+        "down": {}
+      }
     },
     {
       "id": "ullash",
@@ -3450,7 +3322,11 @@
           "time": "19:30",
           "from": "vc-chottor"
         }
-      ]
+      ],
+      "timing": {
+        "up": {},
+        "down": {}
+      }
     },
     {
       "id": "idrakpur",
@@ -3497,7 +3373,11 @@
           "dir": "down",
           "time": "15:10"
         }
-      ]
+      ],
+      "timing": {
+        "up": {},
+        "down": {}
+      }
     },
     {
       "id": "wari-bateshwar",
@@ -3552,7 +3432,11 @@
           "time": "16:45",
           "from": "mol-chottor"
         }
-      ]
+      ],
+      "timing": {
+        "up": {},
+        "down": {}
+      }
     },
     {
       "id": "hemonto",
@@ -3617,7 +3501,11 @@
           "dir": "down",
           "time": "17:00"
         }
-      ]
+      ],
+      "timing": {
+        "up": {},
+        "down": {}
+      }
     },
     {
       "id": "anondo",
@@ -3703,7 +3591,11 @@
           "time": "17:10",
           "from": "vc-chottor"
         }
-      ]
+      ],
+      "timing": {
+        "up": {},
+        "down": {}
+      }
     },
     {
       "id": "mawa",
@@ -3760,7 +3652,11 @@
           "dir": "down",
           "time": "15:10"
         }
-      ]
+      ],
+      "timing": {
+        "up": {},
+        "down": {}
+      }
     }
   ]
 }
