@@ -68,6 +68,7 @@
       findOnMap: "ম্যাপে খুঁজুন",
       wrongPin: "ভুল জায়গা?",
       openMaps: "গুগল ম্যাপে খুলুন",
+      offline: (d) => `অফলাইন · ${d} তারিখে সেভ করা সময়সূচি দেখানো হচ্ছে`,
       loadErr: (e) => `বাসের তথ্য লোড হয়নি (${e})। ফাইলটি ডাবল-ক্লিক করে না খুলে একটি ওয়েব সার্ভার দিয়ে খুলুন`,
       km: (n) => `${n} কিমি`,
       m: (n) => `${n} মিটার`,
@@ -130,6 +131,7 @@
       findOnMap: "Find on map",
       wrongPin: "Wrong location?",
       openMaps: "Open in Google Maps",
+      offline: (d) => `Offline · showing the timetable saved on ${d}`,
       loadErr: (e) => `Couldn't load bus data (${e}). Open the site through a web server, not by double-clicking the file`,
       km: (n) => `${n} km`,
       m: (n) => `${n} m`,
@@ -142,6 +144,7 @@
     dir: "all",
     shown: PAGE,
     dialog: null, // { busId, highlight, dir } while the dialog is open
+    cachedAt: null, // ISO time the data was saved, when it came from the offline cache
   };
 
   const $ = (sel) => document.querySelector(sel);
@@ -347,6 +350,13 @@
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
     document.querySelectorAll("[data-i18n-label]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nLabel)); });
     document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === state.lang));
+
+    $("#offline").hidden = !state.cachedAt;
+    if (state.cachedAt) {
+      const saved = new Date(state.cachedAt);
+      const label = isNaN(saved) ? "?" : digits(`${saved.getDate()} ${L10N().months[saved.getMonth()]}`);
+      $("#offline-text").textContent = t("offline", label);
+    }
 
     const m = state.data.meta;
     $("#source-note").textContent = t("source", m.contact);
@@ -684,6 +694,7 @@
       const res = await fetch("data/buses.json", { cache: "no-cache" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.data = await res.json();
+      state.cachedAt = res.headers.get("x-lalbus-cached"); // set by sw.js when offline
     } catch (err) {
       $("#next-list").innerHTML = `<li class="empty list-empty">${esc(t("loadErr", err.message))}</li>`;
       return;
@@ -696,4 +707,11 @@
   }
 
   init();
+
+  // Offline support (served over https or localhost only)
+  if ("serviceWorker" in navigator) {
+    const register = () => navigator.serviceWorker.register("sw.js").catch(() => {});
+    if (document.readyState === "complete") register();
+    else window.addEventListener("load", register);
+  }
 })();

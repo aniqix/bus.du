@@ -17,7 +17,13 @@ py -m http.server 8000
 
 Then open http://localhost:8000.
 
-It's a plain static site, so it also works on GitHub Pages.
+It's a plain static site, so it also works on GitHub Pages: in the repository's **Settings → Pages**, set **Source** to *Deploy from a branch*, branch `main`, folder `/ (root)`. The site then appears at `https://<user>.github.io/bus.du/`.
+
+## Offline and installing
+
+`sw.js` keeps a copy of the page and the timetable, so the site still opens with no signal and says how old its data is. On a phone, "Add to Home screen" installs it like an app (`manifest.webmanifest`, `icons/`).
+
+When you change `css/style.css` or `js/app.js`, bump their `?v=` number in `index.html` and in the `SHELL` list in `sw.js`, and bump `VERSION` in `sw.js`. Changes to `data/buses.json` need none of this; it's always fetched fresh when online.
 
 ## Data: `data/buses.json`
 

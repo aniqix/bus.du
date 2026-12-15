@@ -6,11 +6,14 @@
   <title>লাল বাস · ঢাবি বাস</title>
   <meta name="description" content="ঢাকা বিশ্ববিদ্যালয়ের (BRTC) বাস: পরের বাস কখন, কোন বাস কোথায় যায়, সময়সূচি ও স্টপ।">
   <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <header class="top">
@@ -34,6 +37,7 @@
     </div>
   </header>
 
+  <div id="offline" class="offline" hidden><div class="wrap" id="offline-text"></div></div>
   <div id="announcement" class="announcement" hidden><div class="wrap" id="announcement-text"></div></div>
 
   <main class="wrap">
@@ -96,6 +100,6 @@
   </dialog>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-  <script src="js/app.js?v=4" defer></script>
+  <script src="js/app.js?v=5" defer></script>
 </body>
 </html>

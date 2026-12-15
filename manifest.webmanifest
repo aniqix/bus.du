@@ -1,0 +1,16 @@
+{
+  "name": "লাল বাস · ঢাবি বাস",
+  "short_name": "লাল বাস",
+  "description": "ঢাকা বিশ্ববিদ্যালয়ের বাস: পরের বাস কখন, কোন বাস কোথায় যায়",
+  "lang": "bn",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4f0",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
