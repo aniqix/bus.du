@@ -98,10 +98,10 @@
     "amtoli": {
       "nameBn": "আমতলী",
       "nameEn": "Amtoli",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.781096,
+      "lng": 90.398609,
+      "source": "manual",
+      "verified": true,
       "aliases": []
     },
     "annex-building": {
@@ -181,10 +181,10 @@
     "basabo": {
       "nameBn": "বাসাবো",
       "nameEn": "Basabo",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.739541,
+      "lng": 90.427706,
+      "source": "manual",
+      "verified": true,
       "aliases": []
     },
     "basherpul": {
@@ -289,10 +289,10 @@
     "boddho-mondir": {
       "nameBn": "বৌদ্ধ মন্দির",
       "nameEn": "Boddho Mondir",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.736108,
+      "lng": 90.428434,
+      "source": "manual",
+      "verified": true,
       "aliases": [
         "Buddhist Monastery"
       ]
@@ -318,18 +318,18 @@
     "burn-unit": {
       "nameBn": "বার্ন ইউনিট",
       "nameEn": "Burn Unit",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.724683,
+      "lng": 90.400348,
+      "source": "manual",
+      "verified": true,
       "aliases": []
     },
     "central-library": {
       "nameBn": "কেন্দ্রীয় লাইব্রেরি",
       "nameEn": "Central Library",
-      "lat": null,
-      "lng": null,
-      "source": null,
+      "lat": 23.733093,
+      "lng": 90.394163,
+      "source": "manual",
       "verified": false,
       "aliases": []
     },
@@ -466,9 +466,9 @@
     "doyel-chottor": {
       "nameBn": "দোয়েল চত্ত্বর",
       "nameEn": "Doyel Chottor",
-      "lat": null,
-      "lng": null,
-      "source": null,
+      "lat": 23.727835,
+      "lng": 90.400201,
+      "source": "manual",
       "verified": false,
       "aliases": [
         "দোয়েল চত্ত্বর (কার্জন)"
@@ -565,10 +565,10 @@
     "golapbag": {
       "nameBn": "গোলাপবাগ",
       "nameEn": "Golapbag",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.717221,
+      "lng": 90.429188,
+      "source": "manual",
+      "verified": true,
       "aliases": []
     },
     "gorostan-fatullah": {
@@ -592,27 +592,27 @@
     "gudaraghat": {
       "nameBn": "গুদারাঘাট",
       "nameEn": "Gudaraghat",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.780779,
+      "lng": 90.421059,
+      "source": "manual",
+      "verified": true,
       "aliases": []
     },
     "gulshan-1": {
       "nameBn": "গুলশান ১",
       "nameEn": "Gulshan 1",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.780374,
+      "lng": 90.416097,
+      "source": "manual",
+      "verified": true,
       "aliases": []
     },
     "hajipara-pump": {
       "nameBn": "হাজীপাড়া পেট্রোল পাম্প",
       "nameEn": "Hajipara Petrol Pump",
-      "lat": null,
-      "lng": null,
-      "source": null,
+      "lat": 23.757162,
+      "lng": 90.416942,
+      "source": "manual",
       "verified": false,
       "aliases": []
     },
@@ -637,9 +637,9 @@
     "hossain-market": {
       "nameBn": "হোসেন মার্কেট",
       "nameEn": "Hossain Market",
-      "lat": null,
-      "lng": null,
-      "source": null,
+      "lat": 23.783447,
+      "lng": 90.42578,
+      "source": "manual",
       "verified": false,
       "aliases": []
     },
@@ -684,10 +684,10 @@
     "iml": {
       "nameBn": "আইএমএল",
       "nameEn": "IML",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.733093,
+      "lng": 90.394163,
+      "source": "manual",
+      "verified": true,
       "aliases": [
         "Institute of Modern Languages"
       ]
@@ -937,10 +937,10 @@
     "link-road-badda": {
       "nameBn": "লিংক রোড",
       "nameEn": "Link Road (Badda)",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.780693,
+      "lng": 90.425525,
+      "source": "manual",
+      "verified": true,
       "aliases": []
     },
     "madanpur": {
@@ -993,10 +993,10 @@
     "manik-nogor": {
       "nameBn": "মানিক নগর",
       "nameEn": "Manik Nogor",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.722406,
+      "lng": 90.428659,
+      "source": "manual",
+      "verified": true,
       "aliases": [
         "Manik Nagar"
       ]
@@ -1167,10 +1167,10 @@
     "mohakhali": {
       "nameBn": "মহাখালী",
       "nameEn": "Mohakhali",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.772499,
+      "lng": 90.400555,
+      "source": "manual",
+      "verified": true,
       "aliases": []
     },
     "mohammadpur-bus-stand": {
@@ -1256,10 +1256,10 @@
     "mugda-garments": {
       "nameBn": "মুগদা গার্মেন্টস",
       "nameEn": "Mugda Garments",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.72959,
+      "lng": 90.428514,
+      "source": "manual",
+      "verified": true,
       "aliases": []
     },
     "mugda-highway": {
@@ -1274,19 +1274,19 @@
     "mugda-medical": {
       "nameBn": "মুগদা মেডিকেল",
       "nameEn": "Mugda Medical",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.731228,
+      "lng": 90.428426,
+      "source": "manual",
+      "verified": true,
       "aliases": []
     },
     "mugda-stadium": {
       "nameBn": "মুগদা স্টেডিয়াম",
       "nameEn": "Mugda Stadium",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.725678,
+      "lng": 90.428649,
+      "source": "manual",
+      "verified": true,
       "aliases": []
     },
     "muktarpur": {
@@ -1328,10 +1328,10 @@
     "nabisco": {
       "nameBn": "নাবিস্কো",
       "nameEn": "Nabisco",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.769092,
+      "lng": 90.400848,
+      "source": "manual",
+      "verified": true,
       "aliases": []
     },
     "nandirpara": {
@@ -1409,9 +1409,9 @@
     "notun-bazar": {
       "nameBn": "নতুন বাজার",
       "nameEn": "Notun Bazar",
-      "lat": null,
-      "lng": null,
-      "source": null,
+      "lat": 23.797426,
+      "lng": 90.42349,
+      "source": "manual",
       "verified": false,
       "aliases": []
     },
@@ -1528,18 +1528,18 @@
     "rampura-bazar": {
       "nameBn": "রামপুরা বাজার",
       "nameEn": "Rampura Bazar",
-      "lat": null,
-      "lng": null,
-      "source": null,
+      "lat": 23.759958,
+      "lng": 90.418485,
+      "source": "manual",
       "verified": false,
       "aliases": []
     },
     "rampura-tv": {
       "nameBn": "রামপুরা টিভি সেন্টার",
       "nameEn": "Rampura TV Center",
-      "lat": null,
-      "lng": null,
-      "source": null,
+      "lat": 23.765796,
+      "lng": 90.421838,
+      "source": "manual",
       "verified": false,
       "aliases": []
     },
@@ -1647,10 +1647,10 @@
     "shahid-minar": {
       "nameBn": "শহীদ মিনার",
       "nameEn": "Shahid Minar",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.727871,
+      "lng": 90.397133,
+      "source": "manual",
+      "verified": true,
       "aliases": []
     },
     "shahjadpur": {
@@ -1876,10 +1876,10 @@
     "tb-gate": {
       "nameBn": "টিবি গেইট",
       "nameEn": "TB Gate",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.78035,
+      "lng": 90.40934,
+      "source": "manual",
+      "verified": true,
       "aliases": []
     },
     "technical-mor": {
@@ -1923,28 +1923,28 @@
     "tsc": {
       "nameBn": "টিএসসি",
       "nameEn": "TSC",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.732687,
+      "lng": 90.39477,
+      "source": "manual",
+      "verified": true,
       "aliases": []
     },
     "uttar-badda": {
       "nameBn": "উত্তর বাড্ডা",
       "nameEn": "Uttar Badda",
-      "lat": null,
-      "lng": null,
-      "source": null,
+      "lat": 23.785919,
+      "lng": 90.425548,
+      "source": "manual",
       "verified": false,
       "aliases": []
     },
     "vc-chottor": {
       "nameBn": "ভিসি চত্বর",
       "nameEn": "VC Chottor",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.733316,
+      "lng": 90.391741,
+      "source": "manual",
+      "verified": true,
       "aliases": [
         "ভিসি চত্ত্বর",
         "VC Chattar"
@@ -1964,10 +1964,19 @@
     "wireless-mohakhali": {
       "nameBn": "ওয়্যারলেস",
       "nameEn": "Wireless Gate (Mohakhali)",
-      "lat": null,
-      "lng": null,
-      "source": null,
-      "verified": false,
+      "lat": 23.780738,
+      "lng": 90.405528,
+      "source": "manual",
+      "verified": true,
+      "aliases": []
+    },
+    "shahjahanpur": {
+      "nameBn": "শাহজাহানপুর",
+      "nameEn": "Shahjahanpur",
+      "lat": 23.742446,
+      "lng": 90.421807,
+      "source": "manual",
+      "verified": true,
       "aliases": []
     }
   },
@@ -1978,11 +1987,12 @@
       "nameBn": "শ্রাবন",
       "route": "Curzon Hall ↔ Mugdapara",
       "routeBn": "কার্জন হল ↔ মুগদাপাড়া",
-      "stopsNote": "The poster lists the stops but not their exact order along the road; this order is inferred from geography.",
+      "notes": "Because of road construction, the bus currently goes from Basabo over the flyover to Shahjahanpur, skipping Khilgaon Railgate and Khilgaon Police Fari.",
+      "notesBn": "রাস্তার কাজের জন্য বাস এখন বাসাবো থেকে ফ্লাইওভার দিয়ে শাহজাহানপুর যায়; খিলগাঁও রেলগেট আর খিলগাঁও পুলিশ ফাঁড়িতে থামে না।",
+      "stopsNote": "The down-trip stop order is confirmed. The up-trip order is not yet.",
+      "stopsNoteBn": "ক্যাম্পাস থেকে যাওয়ার পথের স্টপের ক্রম নিশ্চিত। ক্যাম্পাসে আসার পথের ক্রম এখনও নিশ্চিত নয়।",
       "stops": {
         "up": [
-          "golapbag",
-          "manik-nogor",
           "mugda-stadium",
           "mugda-garments",
           "mugda-highway",
@@ -2003,16 +2013,14 @@
           "tsc",
           "shahid-minar",
           "burn-unit",
-          "khilgaon-police-fari",
-          "khilgaon-railgate",
-          "basabo",
-          "boddho-mondir",
-          "mugda-medical",
-          "mugda-highway",
-          "mugda-garments",
-          "mugda-stadium",
+          "golapbag",
           "manik-nogor",
-          "golapbag"
+          "mugda-stadium",
+          "mugda-garments",
+          "mugda-medical",
+          "boddho-mondir",
+          "basabo",
+          "shahjahanpur"
         ]
       },
       "trips": [
@@ -2101,11 +2109,43 @@
       ],
       "timing": {
         "up": {},
-        "down": {}
+        "down": {
+          "vc-chottor": [
+            0,
+            0
+          ],
+          "iml": [
+            1,
+            1
+          ],
+          "tsc": [
+            2,
+            2
+          ],
+          "shahid-minar": [
+            3,
+            5
+          ],
+          "burn-unit": [
+            5,
+            7
+          ],
+          "golapbag": [
+            15,
+            20
+          ],
+          "boddho-mondir": [
+            25,
+            35
+          ],
+          "basabo": [
+            27,
+            40
+          ]
+        }
       },
       "lastUpdated": "2026-07",
-      "lastUpdatedApprox": true,
-      "stopsNoteBn": "পোস্টারে স্টপগুলোর নাম আছে, কিন্তু রাস্তায় কোন ক্রমে থামে তা নেই; এই ক্রম ম্যাপ দেখে অনুমান করা।"
+      "lastUpdatedApprox": true
     },
     {
       "id": "isha-kha",
@@ -2964,8 +3004,18 @@
         }
       ],
       "timing": {
-        "up": {},
-        "down": {}
+        "up": {
+          "link-road-badda": [
+            0,
+            0
+          ]
+        },
+        "down": {
+          "nabisco": [
+            0,
+            0
+          ]
+        }
       },
       "lastUpdated": "2026-07",
       "lastUpdatedApprox": true
@@ -3096,6 +3146,8 @@
       "nameBn": "বসন্ত",
       "route": "Curzon Hall ↔ Rampura",
       "routeBn": "কার্জন হল ↔ রামপুরা",
+      "notes": "The bus may no longer go through Khilgaon.",
+      "notesBn": "বাসটি সম্ভবত এখন খিলগাঁও হয়ে যায় না।",
       "stops": {
         "up": [
           "rampura-tv",
@@ -3174,8 +3226,18 @@
         }
       ],
       "timing": {
-        "up": {},
-        "down": {}
+        "up": {
+          "rampura-tv": [
+            0,
+            0
+          ]
+        },
+        "down": {
+          "vc-chottor": [
+            0,
+            0
+          ]
+        }
       },
       "lastUpdated": "2026-07",
       "lastUpdatedApprox": true

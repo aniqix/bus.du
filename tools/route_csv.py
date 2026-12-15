@@ -5,7 +5,8 @@
 
 CSV columns (one row per stop, per direction):
   direction    up (towards campus) or down (from campus)
-  order        position along the route; rows are sorted by it, so you can reorder freely
+  order        position along the route; rows are sorted by it, so you can reorder freely.
+               A row with no order is left off the route (e.g. a stop skipped for now)
   stop_id      leave as is; blank for a new stop (an ID is made from name_en)
   name_bn      Bangla name
   name_en      English name
@@ -106,6 +107,11 @@ def import_csv(paths):
             if not pid:
                 problems.append(f"{where}: a new stop needs a name_en")
                 continue
+            if not r["order"]:
+                problems.append(f"{where}: {pid} has no order, so it was left off the {direction} route")
+                continue
+            if pid not in d["places"] and not (r["name_bn"] or r["name_en"]):
+                problems.append(f"{where}: new stop {pid} needs name_bn and name_en")
             p = d["places"].setdefault(pid, {"nameBn": "", "nameEn": "", "lat": None, "lng": None,
                                              "source": None, "verified": False, "aliases": []})
             if r["name_bn"]: p["nameBn"] = r["name_bn"]
@@ -121,7 +127,7 @@ def import_csv(paths):
             if r["verified"]:
                 p["verified"] = r["verified"].lower() in ("yes", "y", "true", "1", "হ্যাঁ")
             try:
-                order = float(r["order"]) if r["order"] else len(seqs[direction]) + 1
+                order = float(r["order"])
             except ValueError:
                 problems.append(f"{where}: order {r['order']!r} is not a number")
                 order = len(seqs[direction]) + 1
