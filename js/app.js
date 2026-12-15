@@ -17,7 +17,17 @@
       finderLede: "জায়গার নাম লিখুন। কোন বাস সেখানে থামে আর পরেরটা কখন ছাড়ে, দেখাবে",
       searchPlaceholder: "যেমন: বাসাবো, মিরপুর ১০, Gulshan",
       searchLabel: "গন্তব্য",
-      nearestStop: "কাছের স্টপ",
+      toCampusHere: "এখান থেকে ক্যাম্পাসে",
+      pickOnMap: "ম্যাপে বেছে নিন",
+      pickTitle: "ম্যাপে গন্তব্য বেছে নিন",
+      pickHint: "যেখানে যাবেন, ম্যাপে সেখানে ট্যাপ করুন। লাল বিন্দুগুলো ম্যাপ করা স্টপ",
+      mapOffline: "ম্যাপ দেখাতে ইন্টারনেট লাগবে",
+      nearHead: "আপনার কাছের স্টপ থেকে ক্যাম্পাসের বাস",
+      destHead: "ক্যাম্পাস থেকে এই জায়গার কাছে যায় যে বাস",
+      walk: (x, d) => `${x} · ${d} দূরে`,
+      leaves: (x, tm) => `${x} থেকে ছাড়ে ${tm}`,
+      farOnly: (d) => `দেড় কিলোমিটারের মধ্যে কোনো ম্যাপ করা স্টপ নেই। সবচেয়ে কাছেরটা ${d} দূরে`,
+      noNearby: (b) => `এখনও কোনো স্টপের লোকেশন নেই। লোকেশন আছে শুধু: ${b || "—"}`,
       locating: "খুঁজছি…",
       nextBuses: "পরের বাস",
       all: "সব",
@@ -80,7 +90,17 @@
       finderLede: "Type a place to see which buses stop there and when the next one leaves",
       searchPlaceholder: "e.g. Basabo, Mirpur 10, গুলশান",
       searchLabel: "Destination",
-      nearestStop: "Nearest stop",
+      toCampusHere: "To campus from here",
+      pickOnMap: "Pick on map",
+      pickTitle: "Pick a destination on the map",
+      pickHint: "Tap where you want to go. Red dots are mapped stops",
+      mapOffline: "The map needs an internet connection",
+      nearHead: "Buses to campus from stops near you",
+      destHead: "Buses from campus that stop near here",
+      walk: (x, d) => `${x} · ${d} away`,
+      leaves: (x, tm) => `leaves ${x} ${tm}`,
+      farOnly: (d) => `No mapped stop within 1.5 km. The closest is ${d} away`,
+      noNearby: (b) => `No stop locations yet. Stops are mapped only for: ${b || "—"}`,
       locating: "Locating…",
       nextBuses: "Next buses",
       all: "All",
@@ -364,10 +384,19 @@
     $("#announcement").hidden = !ann;
     $("#announcement-text").textContent = ann || "";
 
-    const names = new Set();
-    for (const p of Object.values(state.data.places)) { names.add(p.nameBn); names.add(p.nameEn); }
-    $("#place-list").innerHTML = [...names].filter(Boolean).sort((a, b) => a.localeCompare(b))
-      .map((n) => `<option value="${esc(n)}"></option>`).join("");
+    // one suggestion per place: its name in the current language, the other language as the label
+    const seen = new Set();
+    const options = [];
+    for (const id of Object.keys(state.data.places)) {
+      const value = placeName(id), label = placeAlt(id);
+      const key = `${value}|${label}`;
+      if (!value || seen.has(key)) continue;
+      seen.add(key);
+      options.push({ value, label });
+    }
+    options.sort((a, b) => a.value.localeCompare(b.value, state.lang));
+    $("#place-list").innerHTML = options
+      .map(({ value, label }) => `<option value="${esc(value)}"${label && label !== value ? ` label="${esc(label)}"` : ""}></option>`).join("");
   }
 
   function renderClock() {
@@ -483,7 +512,9 @@
       return;
     }
     box.innerHTML = heading + results.map(({ bus, stop }) => {
-      const nextVia = (dir) => upcoming({ busId: bus.id, dir }).find((x) => passes(bus, x.trip, stop));
+      const nextVia = (dir) => (dir === "up"
+        ? nextAtStop(bus, "up", stop)
+        : upcoming({ busId: bus.id, dir }).find((x) => passes(bus, x.trip, stop)));
       const leg = (label, x) => {
         if (!x) return `<span>${label}: —</span>`;
         const arr = arrival(bus, x.trip, stop);
@@ -512,25 +543,132 @@
     return 2 * R * Math.asin(Math.sqrt(h));
   }
 
-  function nearestStop() {
+  /* ---------- buses near a point (my location, or a spot picked on the map) ---------- */
+
+  const NEAR_KM = 1.5;
+  const fmtDist = (km) => (km < 1 ? t("m", Math.round(km * 1000 / 10) * 10) : t("km", km.toFixed(1)));
+
+  /** Next trip of `bus` in `dir` that passes `stop`, timed at the stop when travel times are known.
+      For "up" a trip that has already left its first stop still counts if it hasn't reached `stop` yet. */
+  function nextAtStop(bus, dir, stop) {
+    const now = dhakaNow();
+    let best = null;
+    for (let offset = 0; offset < 8 && !best; offset++) {
+      const day = (now.day + offset) % 7;
+      const date = dhakaDate(offset);
+      for (const trip of bus.trips) {
+        if (trip.dir !== dir || !runsOn(trip, day, date) || !passes(bus, trip, stop)) continue;
+        const dep = toMin(trip.time);
+        const tm = bus.timing?.[dir] || {};
+        const { seq, s } = tripSpan(bus, trip);
+        const lead = dir === "up" && tm[stop] ? tm[stop][0] - (tm[seq[s]]?.[0] ?? 0) : 0;
+        const at = dep + Math.max(0, lead);
+        if (offset === 0 && at < now.min) continue;
+        const wait = offset * 1440 + (dir === "up" ? at : dep) - now.min;
+        if (!best || wait < best.wait) best = { trip, offset, day, wait };
+      }
+    }
+    return best;
+  }
+
+  /** For each bus, its pinned stop in `dir` closest to `pt`; nearby ones first. */
+  function nearbyBuses(pt, dir) {
+    const dist = new Map(Object.entries(state.data.places)
+      .filter(([, p]) => p.lat != null).map(([id, p]) => [id, distanceKm(pt, p)]));
+    const out = [];
+    for (const bus of state.data.buses) {
+      const stop = bus.stops[dir].filter((id) => dist.has(id)).sort((a, b) => dist.get(a) - dist.get(b))[0];
+      if (stop) out.push({ bus, stop, km: dist.get(stop), next: nextAtStop(bus, dir, stop) });
+    }
+    out.sort((a, b) => a.km - b.km);
+    const near = out.filter((x) => x.km <= NEAR_KM);
+    return near.length ? near : out.slice(0, 3);
+  }
+
+  /** Buses that have at least one pinned stop, for the "nothing mapped near here" message. */
+  const mappedBusNames = () => state.data.buses
+    .filter((b) => [...b.stops.up, ...b.stops.down].some((id) => place(id)?.lat != null))
+    .map(busName).join(", ");
+
+  function nearbyHtml(pt, dir) {
+    const list = nearbyBuses(pt, dir);
+    if (!list.length) return `<p class="empty">${esc(t("noNearby", mappedBusNames()))}</p>`;
+    const far = list[0].km > NEAR_KM;
+    return (far ? `<p class="lede">${esc(t("farOnly", fmtDist(list[0].km)))}</p>` : "") + list.map(({ bus, stop, km, next }) => {
+      let line = `<span>${t("noUpcoming")}</span>`;
+      if (next) {
+        const arr = arrival(bus, next.trip, stop);
+        const when = next.offset === 0 ? eta(next.wait) : dayLabel(next.offset, next.day);
+        const from = next.trip.from ? placeName(next.trip.from) : (dir === "up" ? placeName(bus.stops.up[0]) : t("campus"));
+        line = dir === "up"
+          ? `<span>${arr ? `${t("atStop", esc(placeName(stop)), arr)} (${when}) · ${t("leaves", esc(from), fmtTime(next.trip.time))}`
+                         : `${t("leaves", esc(from), `<b>${fmtTime(next.trip.time)}</b>`)} (${when})`}</span>`
+          : `<span>${t("leaves", esc(from), `<b>${fmtTime(next.trip.time)}</b>`)} (${when})${arr ? ` · ${t("atStop", esc(placeName(stop)), arr)}` : ""}</span>`;
+      }
+      return `
+        <div class="result">
+          <div class="result-top">
+            <button class="result-name" data-bus="${esc(bus.id)}" data-stop="${esc(stop)}" data-dir="${dir}" type="button">${esc(busName(bus))}<span class="alt">${esc(busAlt(bus))}</span></button>
+            <span class="result-stop">${t("walk", esc(placeName(stop)), fmtDist(km))} · <a href="${mapUrl(stop)}" target="_blank" rel="noopener">${t("map")}</a></span>
+          </div>
+          <div class="result-legs">${line}</div>
+        </div>`;
+    }).join("");
+  }
+
+  /** "To campus from here": buses to campus from the pinned stops nearest the student. */
+  function toCampusFromHere() {
     const btn = $("#near-me");
     const label = btn.querySelector("span");
     if (!navigator.geolocation) { alert(t("noGeo")); return; }
     btn.disabled = true; label.textContent = t("locating");
-    const done = () => { btn.disabled = false; label.textContent = t("nearestStop"); };
+    const done = () => { btn.disabled = false; label.textContent = t("toCampusHere"); };
     navigator.geolocation.getCurrentPosition((pos) => {
       done();
       const me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-      const best = Object.entries(state.data.places)
-        .filter(([, p]) => p.lat != null)
-        .map(([id, p]) => ({ id, d: distanceKm(me, p) }))
-        .sort((a, b) => a.d - b.d)[0];
-      if (!best) return;
-      const dist = best.d < 1 ? t("m", Math.round(best.d * 1000)) : t("km", best.d.toFixed(1));
-      const name = placeName(best.id);
-      $("#search").value = name;
-      renderSearch(name, `<p class="lede">${esc(t("nearest", name, dist))}</p>`);
+      $("#search").value = "";
+      const box = $("#search-results");
+      box.hidden = false;
+      box.innerHTML = `<h3>${t("nearHead")}</h3>` + nearbyHtml(me, "up");
     }, (err) => { done(); alert(t("geoErr", err.message)); }, { enableHighAccuracy: true, timeout: 10000 });
+  }
+
+  /* ---------- pick a destination on the map ---------- */
+
+  let pickMap = null;
+  let pickMarker = null;
+
+  function openPicker() {
+    const dlg = $("#pick-dialog");
+    $("#pick-results").innerHTML = `<p class="lede">${t("pickHint")}</p>`;
+    dlg.showModal();
+    if (!window.L) { $("#pick-results").innerHTML = `<p class="empty">${t("mapOffline")}</p>`; return; }
+    if (!pickMap) {
+      pickMap = L.map("pick-map");
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19, attribution: "&copy; OpenStreetMap contributors",
+      }).addTo(pickMap);
+      // show where mapped stops are, so people know where suggestions are possible
+      for (const [id, p] of Object.entries(state.data.places)) {
+        if (p.lat == null) continue;
+        L.circleMarker([p.lat, p.lng], { radius: 4, color: "#c8102e", weight: 1.5, fillColor: "#fff", fillOpacity: 1 })
+          .addTo(pickMap).bindTooltip(placeName(id));
+      }
+      pickMap.on("click", (e) => {
+        const pt = { lat: e.latlng.lat, lng: e.latlng.lng };
+        if (pickMarker) pickMarker.setLatLng(e.latlng);
+        else pickMarker = L.marker(e.latlng).addTo(pickMap);
+        $("#pick-results").innerHTML = `<h3>${t("destHead")}</h3>` + nearbyHtml(pt, "down");
+      });
+    }
+    requestAnimationFrame(() => {
+      pickMap.invalidateSize();
+      const pins = Object.values(state.data.places).filter((p) => p.lat != null).map((p) => [p.lat, p.lng]);
+      if (!pickMarker) {
+        if (pins.length > 1) pickMap.fitBounds(pins, { padding: [32, 32] });
+        else pickMap.setView([23.7461, 90.3742], 12); // Dhaka
+      }
+    });
   }
 
   /* ---------- bus detail dialog ---------- */
@@ -677,11 +815,17 @@
 
     document.addEventListener("click", (e) => {
       const el = e.target.closest("[data-bus]");
-      if (el) openBus(el.dataset.bus, el.dataset.stop || $("#search").value || null);
+      if (!el) return;
+      if ($("#pick-dialog").open) $("#pick-dialog").close();
+      openBus(el.dataset.bus, el.dataset.stop || $("#search").value || null, el.dataset.dir || null);
     });
 
     $("#search").addEventListener("input", (e) => renderSearch(e.target.value));
-    $("#near-me").addEventListener("click", nearestStop);
+    $("#near-me").addEventListener("click", toCampusFromHere);
+    $("#pick-map-btn").addEventListener("click", openPicker);
+    const pick = $("#pick-dialog");
+    $("#pick-close").addEventListener("click", () => pick.close());
+    pick.addEventListener("click", (e) => { if (e.target === pick) pick.close(); });
 
     const dlg = $("#bus-dialog");
     $("#dlg-close").addEventListener("click", () => dlg.close());
@@ -700,7 +844,9 @@
       return;
     }
     // nothing to measure against until some stop has a pin
-    $("#near-me").hidden = !Object.values(state.data.places).some((p) => p.lat != null);
+    const anyPins = Object.values(state.data.places).some((p) => p.lat != null);
+    $("#near-me").hidden = !anyPins;
+    $("#pick-map-btn").hidden = !anyPins;
     bind();
     renderAll();
     setInterval(renderLive, 30 * 1000);

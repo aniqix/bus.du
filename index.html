@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
   <header class="top">
@@ -50,9 +50,15 @@
           <input id="search" type="search" list="place-list" autocomplete="off" data-i18n-placeholder="searchPlaceholder" data-i18n-label="searchLabel">
         </label>
         <datalist id="place-list"></datalist>
+      </div>
+      <div class="finder-actions">
         <button id="near-me" class="btn" type="button" hidden>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/></svg>
-          <span data-i18n="nearestStop"></span>
+          <span data-i18n="toCampusHere"></span>
+        </button>
+        <button id="pick-map-btn" class="btn" type="button" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>
+          <span data-i18n="pickOnMap"></span>
         </button>
       </div>
       <div id="search-results" class="search-results" hidden></div>
@@ -99,7 +105,20 @@
     <div id="dlg-body" class="dlg-body"></div>
   </dialog>
 
+  <dialog id="pick-dialog" class="bus-dialog" aria-labelledby="pick-title">
+    <div class="dlg-head">
+      <h2 id="pick-title" data-i18n="pickTitle"></h2>
+      <button class="icon-btn" id="pick-close" type="button" data-i18n-label="close">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="dlg-body">
+      <div id="pick-map" class="map pick-map"></div>
+      <div id="pick-results" class="search-results pick-results"></div>
+    </div>
+  </dialog>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-  <script src="js/app.js?v=5" defer></script>
+  <script src="js/app.js?v=6" defer></script>
 </body>
 </html>
