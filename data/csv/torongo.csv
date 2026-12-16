@@ -1,0 +1,28 @@
+﻿direction,order,stop_id,name_bn,name_en,coordinates,min_minutes,max_minutes,verified,notes
+up,1,drmc,ডিআরএমসি,DRMC,"23.767145, 90.369545",0,0,,7 AM bus only
+up,2,moitree-counter,মৈত্রী কাউন্টার,Moitree Counter,"23.762951, 90.366003",,,,
+up,3,mohammadpur-bus-stand,মোহাম্মদপুর বাসস্ট্যান্ড,Mohammadpur Bus Stand,"23.75697, 90.361714",,,,
+up,4,academia,একাডেমিয়া,Academia,"23.754849, 90.364274",,,,
+up,5,dhanmondi-27,ধানমন্ডি ২৭ যাত্রী ছাউনি,Dhanmondi 27 (shelter),"23.754091, 90.371354",,,,
+up,6,dhanmondi-19,ধানমন্ডি ১৯,Dhanmondi 19 (Abahani field),"23.736044, 90.385871",,,,
+up,7,dhanmondi-15,ধানমন্ডি ১৫,Dhanmondi 15,"23.739097, 90.381053",,,,Kakoli / BFC
+up,8,jigatola,জিগাতলা,Jigatola,"23.739502, 90.38263",,,,In front of Ecstasy showroom
+up,9,nilkhet,নীলক্ষেত মোড়,Nilkhet Mor,"23.732533, 90.387127",,,,
+up,10,kola-bhaban,কলা ভবন,Arts Building (Kola Bhaban),"23.733274, 90.392115",,,,
+up,11,tsc,টিএসসি,TSC,"23.732687, 90.39477",,,yes,
+up,12,motahar-bhaban,মোতাহার হোসেন ভবন,Qazi Motahar Hossain Building,"23.727701, 90.398965",,,,
+up,13,curzon-hall,কার্জন হল,Curzon Hall,"23.728066, 90.401885",,,,
+down,1,curzon-hall,কার্জন হল,Curzon Hall,"23.728066, 90.401885",0,0,,
+down,2,motahar-bhaban,মোতাহার হোসেন ভবন,Qazi Motahar Hossain Building,"23.727701, 90.398965",,,,
+down,3,tsc,টিএসসি,TSC,"23.732687, 90.39477",,,yes,
+down,4,vc-chottor,ভিসি চত্বর,VC Chottor,"23.733316, 90.391741",,,yes,
+down,5,jigatola,জিগাতলা,Jigatola,"23.739502, 90.38263",,,,In front of Ecstasy showroom
+down,6,dhanmondi-15,ধানমন্ডি ১৫,Dhanmondi 15,"23.739097, 90.381053",,,,Kakoli / BFC
+down,7,star-kabab,স্টার কাবাব,Star Kabab,"23.747402, 90.370631",,,,
+down,8,shankar,শংকর,Shankar,"23.748364, 90.364171",,,,
+down,9,graphic-arts-institute,গ্রাফিক্স কলেজ,Graphic Arts Institute,"23.753803, 90.365385",,,,
+down,10,mohammadpur-bus-stand,মোহাম্মদপুর বাসস্ট্যান্ড,Mohammadpur Bus Stand,"23.75697, 90.361714",,,,
+down,11,nurjahan-road,নূরজাহান রোড,Nurjahan Road,"23.760775, 90.358933",,,,
+down,12,salimullah-road,সলিমউল্লাহ রোড,Salimullah Road,"23.758886, 90.364555",,,,
+down,13,mohammadpur-townhall,টাউনহল,Mohammadpur Town Hall,"23.759649, 90.366319",,,,
+down,14,asad-gate,আসাদ গেট,Asad Gate,"23.76018, 90.372721",,,,
