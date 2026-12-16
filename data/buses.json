@@ -13,7 +13,7 @@
     "serviceDaysNote": "0 = Sunday ... 6 = Saturday. Assumed Sunday to Thursday; check with the transport office.",
     "holidays": [],
     "announcement": null,
-    "reportFormUrl": null,
+    "contribFormUrl": null,
     "source": "DU transport office route sheets (16 pages), transcribed. Srabon stop list from the route poster.",
     "contact": "+88-09666-911-463 (Ext-4316)",
     "directions": {

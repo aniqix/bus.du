@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>স্টপ ঠিক করুন · লাল বাস</title>
+  <meta name="description" content="ঢাবি বাসের স্টপের সঠিক জায়গা আর সময় জানিয়ে সাহায্য করুন">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css?v=7">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 3h12a3 3 0 0 1 3 3v11a2 2 0 0 1-2 2v1.5a1.5 1.5 0 0 1-3 0V19H8v1.5a1.5 1.5 0 0 1-3 0V19a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3Zm-1 4v4h14V7H5Zm2 7.25a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Zm10 0a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Z"/></svg>
+        </span>
+        <span class="brand-name" data-i18n="brand">লাল বাস</span>
+      </a>
+      <div class="lang" role="group" aria-label="Language / ভাষা">
+        <button type="button" data-lang="bn" aria-pressed="true">বাং</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    <a class="back" href="./">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      <span data-i18n="back"></span>
+    </a>
+
+    <section class="finder contrib">
+      <h1 data-i18n="title"></h1>
+      <p class="lede" data-i18n="lede"></p>
+      <p id="closed" class="note" data-i18n="closed" hidden></p>
+
+      <form id="contrib-form" novalidate>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label" data-i18n="bus"></span>
+            <select id="f-bus" class="input"></select>
+          </label>
+          <div class="field">
+            <span class="field-label" data-i18n="direction"></span>
+            <div class="seg" role="tablist" id="f-dir">
+              <button type="button" role="tab" data-d="down" aria-selected="true" data-i18n="fromCampus"></button>
+              <button type="button" role="tab" data-d="up" aria-selected="false" data-i18n="toCampus"></button>
+            </div>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="field-label" data-i18n="stop"></span>
+          <select id="f-stop" class="input"></select>
+        </label>
+
+        <div id="new-stop" class="field-row" hidden>
+          <label class="field">
+            <span class="field-label" data-i18n="newName"></span>
+            <input id="f-name" class="input" type="text" maxlength="80" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label" data-i18n="after"></span>
+            <select id="f-after" class="input"></select>
+          </label>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="field-label" data-i18n="location"></span>
+            <button id="f-gps" class="btn btn-sm" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/></svg>
+              <span data-i18n="useGps"></span>
+            </button>
+          </div>
+          <div id="f-map" class="map contrib-map"></div>
+          <p id="f-loc" class="field-help" data-i18n="tapMap"></p>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="minutes-label"></span>
+          <div class="minutes">
+            <input id="f-min" class="input num" type="number" inputmode="numeric" min="0" max="240" data-i18n-label="atLeast">
+            <span aria-hidden="true">–</span>
+            <input id="f-max" class="input num" type="number" inputmode="numeric" min="0" max="240" data-i18n-label="atMost">
+            <span class="field-help" data-i18n="minutes"></span>
+          </div>
+          <p class="field-help" data-i18n="minutesHelp"></p>
+        </div>
+
+        <label class="field">
+          <span class="field-label" data-i18n="message"></span>
+          <textarea id="f-msg" class="input" rows="3" maxlength="1000" data-i18n-placeholder="messageHint"></textarea>
+        </label>
+
+        <!-- left empty by people; bots that fill every field get a fake "thanks" -->
+        <input id="f-website" class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <p id="f-error" class="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button id="f-submit" class="btn btn-primary" type="submit" data-i18n="submit"></button>
+          <span class="field-help" data-i18n="reviewed"></span>
+        </div>
+      </form>
+
+      <div id="thanks" class="thanks" hidden>
+        <h2 data-i18n="thanksTitle"></h2>
+        <p class="lede" data-i18n="thanksText"></p>
+        <div class="form-actions">
+          <button id="again" class="btn btn-primary" type="button" data-i18n="nextStop"></button>
+          <a class="btn" href="./" data-i18n="back"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="js/contribute.js?v=7" defer></script>
+</body>
+</html>

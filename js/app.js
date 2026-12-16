@@ -77,6 +77,8 @@
       map: "ম্যাপ",
       findOnMap: "ম্যাপে খুঁজুন",
       wrongPin: "ভুল জায়গা?",
+      addPin: "জায়গা জানান",
+      fixStops: "কোনো স্টপের জায়গা বা সময় ভুল? জানান",
       openMaps: "গুগল ম্যাপে খুলুন",
       offline: (d) => `অফলাইন · ${d} তারিখে সেভ করা সময়সূচি দেখানো হচ্ছে`,
       loadErr: (e) => `বাসের তথ্য লোড হয়নি (${e})। ফাইলটি ডাবল-ক্লিক করে না খুলে একটি ওয়েব সার্ভার দিয়ে খুলুন`,
@@ -150,6 +152,8 @@
       map: "Map",
       findOnMap: "Find on map",
       wrongPin: "Wrong location?",
+      addPin: "Add location",
+      fixStops: "Stop in the wrong place, or a time is off? Tell us",
       openMaps: "Open in Google Maps",
       offline: (d) => `Offline · showing the timetable saved on ${d}`,
       loadErr: (e) => `Couldn't load bus data (${e}). Open the site through a web server, not by double-clicking the file`,
@@ -280,14 +284,10 @@
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
   }
 
-  /** Google Form pre-filled link with the dummy answers STOP_ID / STOP_NAME swapped for this stop. */
-  function reportUrl(id) {
-    const url = state.data.meta.reportFormUrl;
-    if (!url) return null;
-    const p = place(id);
-    return url
-      .replace("STOP_ID", encodeURIComponent(id))
-      .replace("STOP_NAME", encodeURIComponent(p ? `${p.nameEn} / ${p.nameBn}` : id));
+  /** Link to the "fix this stop" page; null until the submission form is set up (meta.contribFormUrl). */
+  function fixUrl(busId, dir, stopId) {
+    if (!state.data.meta.contribFormUrl) return null;
+    return `contribute.html?${new URLSearchParams({ bus: busId, dir, stop: stopId })}`;
   }
 
   /* ---------- stops along a trip ---------- */
@@ -380,6 +380,7 @@
 
     const m = state.data.meta;
     $("#source-note").textContent = t("source", m.contact);
+    $("#fix-link").hidden = !m.contribFormUrl;
     const ann = m.announcement && (typeof m.announcement === "string" ? m.announcement : pick(m.announcement, "en", "bn"));
     $("#announcement").hidden = !ann;
     $("#announcement-text").textContent = ann || "";
@@ -717,12 +718,12 @@
       const off = bus.timing?.[activeDir]?.[id];
       const offTxt = off && (off[0] || off[1]) && id !== first ? t("offset", L10N().minutes(off[0], off[1]), placeName(first)) : "";
       const pinned = p.lat != null;
-      const report = pinned && reportUrl(id);
+      const report = fixUrl(bus.id, activeDir, id);
       return `<li class="${isHit(id) ? "hit" : ""}">
         <span class="stop-name">${esc(placeName(id))}<span class="alt">${esc(placeAlt(id))}</span>${hint ? `<span class="hint">${esc(hint)}</span>` : ""}${offTxt ? `<span class="hint num">${esc(offTxt)}</span>` : ""}</span>
         <span class="stop-side">
           ${pinned ? `<span class="pin-state">${t(p.verified ? "verified" : "approx")}</span>` : ""}
-          ${report ? `<a class="map-link" href="${esc(report)}" target="_blank" rel="noopener">${t("wrongPin")}</a>` : ""}
+          ${report ? `<a class="map-link" href="${esc(report)}">${t(pinned ? "wrongPin" : "addPin")}</a>` : ""}
           <a class="map-link" href="${mapUrl(id)}" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>${t(pinned ? "map" : "findOnMap")}</a>
         </span>
       </li>`;

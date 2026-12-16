@@ -32,7 +32,7 @@ When you change `css/style.css` or `js/app.js`, bump their `?v=` number in `inde
 | `meta.serviceDays` | Weekdays with regular service (0 = Sunday … 6 = Saturday) |
 | `meta.holidays` | Dates (`YYYY-MM-DD`) the university is closed; only holiday trips run |
 | `meta.announcement` | Banner text, or `null` |
-| `meta.reportFormUrl` | Google Form pre-filled link for reporting a wrong pin, or `null` |
+| `meta.contribFormUrl` | Pre-filled link of the stop-submission Google Form (answers `BUS`, `DIR`, `STOP_ID`, `STOP_NAME`, `LOCATION`, `MINUTES`, `MESSAGE`), or `null` to keep submissions closed |
 | `places.<id>` | One entry per stop: `nameBn`, `nameEn`, optional `hintBn`/`hintEn`, `lat`/`lng`, `source` (`manual`), `verified`, `aliases` (other spellings used in the route sheets) |
 | `buses[].stops.up` / `.down` | Ordered place IDs toward campus and away from campus |
 | `buses[].timing.up` / `.down` | `{placeId: [min, max]}` minutes after the bus leaves the first stop of that direction |
@@ -47,5 +47,9 @@ Coordinates and minutes between stops are entered by hand, one spreadsheet per b
 1. `py tools/route_csv.py export srabon` writes `data/csv/srabon.csv` (any bus ID works).
 2. Fill it in as described in [data/csv/HOW-TO-FILL.md](data/csv/HOW-TO-FILL.md).
 3. `py tools/route_csv.py import data/csv/srabon.csv` updates `data/buses.json` and lists anything that looks wrong.
+
+### From students
+
+`contribute.html` lets students pin stops on a map and send travel times and route changes to a Google Form. `tools/review_submissions.py` turns the form's sheet into route CSVs for review. Setup and review steps: [data/csv/HOW-TO-REVIEW.md](data/csv/HOW-TO-REVIEW.md). The page and its links stay closed until `meta.contribFormUrl` is set.
 
 A bus with no coordinates shows no map. Where minutes are filled in, the site shows an estimated time at each stop.
