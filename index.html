@@ -4,18 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>লাল বাস · ঢাবি বাস</title>
-  <meta name="description" content="ঢাকা বিশ্ববিদ্যালয়ের (BRTC) বাস: পরের বাস কখন, কোন বাস কোথায় যায়, সময়সূচি ও স্টপ।">
+  <meta name="description" content="ঢাকা বিশ্ববিদ্যালয়ের ১৬টি বাসের সময়সূচি, স্টপ আর ম্যাপ। কোথায় যাবেন লিখুন, পরের বাস কখন ছাড়ে দেখুন।">
   <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://aniqix.github.io/bus.du/">
+  <!-- link previews in WhatsApp, Messenger, Telegram; the image URL has to be absolute -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="লাল বাস">
+  <meta property="og:url" content="https://aniqix.github.io/bus.du/">
+  <meta property="og:title" content="লাল বাস · ঢাবির বাস কখন, কোথায়">
+  <meta property="og:description" content="ঢাকা বিশ্ববিদ্যালয়ের ১৬টি বাসের সময়সূচি, ১৯৯টি স্টপ আর ম্যাপ এক জায়গায়। কোথায় যাবেন লিখুন, পরের বাস কখন ছাড়ে দেখুন।">
+  <meta property="og:image" content="https://aniqix.github.io/bus.du/icons/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="লাল বাস: ঢাকা বিশ্ববিদ্যালয়ের ১৬টি বাসের রুট, ক্যাম্পাসে এসে মিলেছে">
+  <meta property="og:locale" content="bn_BD">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <!-- maps only appear after a tap, so their stylesheet must not hold up the first paint -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
-<body>
+<body class="intro">
   <header class="top">
     <div class="wrap top-inner">
       <div class="brand">
@@ -67,15 +83,20 @@
     <section aria-labelledby="next-title">
       <div class="section-head">
         <h2 id="next-title" data-i18n="nextBuses"></h2>
-        <div class="seg" role="tablist" aria-labelledby="next-title">
-          <button role="tab" data-dir="all" aria-selected="true" data-i18n="all"></button>
-          <button role="tab" data-dir="up" aria-selected="false" data-i18n="toCampus"></button>
-          <button role="tab" data-dir="down" aria-selected="false" data-i18n="fromCampus"></button>
+        <div class="seg" id="dir-filter" role="group" aria-labelledby="next-title">
+          <button type="button" data-dir="all" aria-pressed="true" data-i18n="all"></button>
+          <button type="button" data-dir="up" aria-pressed="false" data-i18n="toCampus"></button>
+          <button type="button" data-dir="down" aria-pressed="false" data-i18n="fromCampus"></button>
         </div>
       </div>
       <p id="service-note" class="service-note" hidden></p>
-      <div id="featured"></div>
-      <ol id="next-list" class="list next-list"></ol>
+      <!-- placeholders until the timetable loads -->
+      <div id="featured"><div class="featured skeleton" aria-hidden="true"><span class="sk"></span><span class="sk sk-big"></span><span class="sk"></span></div></div>
+      <ol id="next-list" class="list next-list">
+        <li class="sk-row" aria-hidden="true"><span class="sk"></span><span class="sk"></span></li>
+        <li class="sk-row" aria-hidden="true"><span class="sk"></span><span class="sk"></span></li>
+        <li class="sk-row" aria-hidden="true"><span class="sk"></span><span class="sk"></span></li>
+      </ol>
       <button id="more" class="btn-link" type="button" hidden data-i18n="showMore"></button>
     </section>
 
@@ -119,7 +140,8 @@
     </div>
   </dialog>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-  <script src="js/app.js?v=7" defer></script>
+  <!-- the timetable script first: it must not wait for the map library to download -->
+  <script src="js/app.js?v=8" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
 </body>
 </html>

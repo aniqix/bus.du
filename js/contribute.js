@@ -156,8 +156,8 @@
   function initMap() {
     if (!window.L) return;
     map = L.map("f-map", { tap: true }).setView(DHAKA, 12);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19, attribution: "&copy; OpenStreetMap contributors",
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
     routeLayer = L.layerGroup().addTo(map);
     map.on("click", (e) => setPick({ lat: e.latlng.lat, lng: e.latlng.lng }));
@@ -249,7 +249,7 @@
 
   function setDir(dir) {
     state.dir = dir;
-    document.querySelectorAll("#f-dir button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.d === dir)));
+    document.querySelectorAll("#f-dir button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === dir)));
     fillStops();
   }
 
@@ -362,7 +362,7 @@
     const q = new URLSearchParams(location.search);
     const qBus = state.data.buses.find((b) => b.id === q.get("bus")) || state.data.buses[0];
     if (q.get("dir") === "up" || q.get("dir") === "down") state.dir = q.get("dir");
-    document.querySelectorAll("#f-dir button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.d === state.dir)));
+    document.querySelectorAll("#f-dir button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === state.dir)));
     initMap();
     fillBuses(qBus.id);
     fillStops(qBus.stops[state.dir].includes(q.get("stop")) ? q.get("stop") : undefined);

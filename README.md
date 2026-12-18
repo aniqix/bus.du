@@ -25,6 +25,16 @@ It's a plain static site, so it also works on GitHub Pages: in the repository's 
 
 When you change `css/style.css` or `js/app.js`, bump their `?v=` number in `index.html` and in the `SHELL` list in `sw.js`, and bump `VERSION` in `sw.js`. Changes to `data/buses.json` need none of this; it's always fetched fresh when online.
 
+## Link previews
+
+When the link is shared on WhatsApp, Messenger or Telegram, the chat shows `icons/og.png` with the title and description from the `og:` tags in `index.html` and `contribute.html`. Those tags hold the full site address (`https://aniqix.github.io/bus.du/`); change them if the site moves to another address. The image draws every route from the pins in `data/buses.json`, so redraw it after routes change (needs Microsoft Edge or Google Chrome):
+
+```
+py tools/og_image.py
+```
+
+Messenger keeps a preview it has already shown; to refresh one, paste the link into Facebook's [Sharing Debugger](https://developers.facebook.com/tools/debug/) and press **Scrape Again**.
+
 ## Data: `data/buses.json`
 
 | Key | What it holds |

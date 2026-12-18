@@ -61,6 +61,9 @@
       nearest: (x, d) => `কাছের স্টপ: ${x} (${d} দূরে)`,
       noGeo: "আপনার ব্রাউজার লোকেশন দিতে পারে না",
       geoErr: (m) => `লোকেশন পাওয়া যায়নি: ${m}`,
+      geoDenied: "লোকেশনের অনুমতি দেওয়া হয়নি। ব্রাউজারের সেটিংসে অনুমতি দিয়ে আবার চেষ্টা করুন",
+      geoTimeout: "লোকেশন পেতে বেশি সময় লাগছে। আবার চেষ্টা করুন",
+      direction: "দিক",
       staff: "স্টাফ বাস · ছাত্রছাত্রী যেতে পারবে",
       double: "ডাবল ডেকার",
       holidayOnly: "শুধু ছুটির দিনে",
@@ -136,6 +139,9 @@
       nearest: (x, d) => `Nearest stop: ${x} (${d} away)`,
       noGeo: "Your browser can't share its location",
       geoErr: (m) => `Couldn't get your location: ${m}`,
+      geoDenied: "Location permission was denied. Allow it in your browser settings and try again",
+      geoTimeout: "Finding your location took too long. Try again",
+      direction: "Direction",
       staff: "Staff bus · students OK",
       double: "Double decker",
       holidayOnly: "Holidays only",
@@ -172,6 +178,10 @@
   };
 
   const $ = (sel) => document.querySelector(sel);
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const RED = "#c8102e";
+  const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+  const TILE_OPTS = { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' };
   const L10N = () => STR[state.lang];
   const digits = (s) => (state.lang === "bn" ? String(s).replace(/[0-9]/g, (d) => BN_DIGITS[d]) : String(s));
   /** Look up a string; functions get the remaining args. Digits are localised. */
@@ -182,7 +192,29 @@
 
   /* ---------- helpers ---------- */
 
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const lastHTML = new WeakMap();
+  /** Replace el's content only when it changed. The 30-second refresh rebuilds lists, so put keyboard
+      focus back on the item at the same position instead of dropping it to the top of the page.
+      Every write to a container that uses this must go through it, or the comparison goes stale. */
+  function setHTML(el, html) {
+    if (lastHTML.get(el) === html) return;
+    const items = () => [...el.querySelectorAll("button, a")];
+    const at = el.contains(document.activeElement) ? items().indexOf(document.activeElement) : -1;
+    el.innerHTML = html;
+    lastHTML.set(el, html);
+    if (at >= 0) items()[Math.min(at, items().length - 1)]?.focus({ preventScroll: true });
+  }
+
+  /** Run a DOM update as a view transition where supported. Only named elements animate
+      (the next-bus rows and the featured card); the rest of the page stays live and clickable. */
+  function withTransition(update) {
+    if (!document.startViewTransition || reduceMotion.matches) { update(); return; }
+    const root = document.documentElement;
+    root.classList.add("vt-local");
+    document.startViewTransition(update).finished.finally(() => root.classList.remove("vt-local"));
+  }
+
+  const esc =(s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   /** Lowercase, Bangla digits -> ASCII, punctuation -> spaces. "মিরপুর-১০" and "Mirpur 10" share digits. */
   const norm = (s) => String(s ?? "")
@@ -407,22 +439,27 @@
     $("#clock-day").textContent = digits(`${L10N().days[now.day]}, ${d} ${L10N().months[mo - 1]}`);
   }
 
-  /** The signature route line: every stop as a dot, the departure stop filled, unserved stops greyed. */
+  /** The signature route line: every stop as a dot, the departure stop filled, unserved stops greyed.
+      Spans only: it sits inside a <button>, where block elements aren't allowed. */
   function routeStrip(bus, trip) {
     const { seq, s, e } = tripSpan(bus, trip);
     if (seq.length < 2) return "";
     const dots = seq.map((id, i) =>
       `<span class="strip-dot${i === s ? " start" : ""}${i < s || i > e ? " off" : ""}"></span>`).join("");
     return `
-      <div class="strip">
-        <div class="strip-line" aria-hidden="true">${dots}</div>
-        <div class="strip-labels">
+      <span class="strip">
+        <span class="strip-line" aria-hidden="true">${dots}</span>
+        <span class="strip-labels">
           <span>${esc(placeName(trip.from && !seq.includes(trip.from) ? trip.from : seq[s]))}</span>
           <span class="strip-count">${t("stopsCount", e - s + 1)}</span>
           <span>${esc(placeName(trip.to && !seq.includes(trip.to) ? trip.to : seq[e]))}</span>
-        </div>
-      </div>`;
+        </span>
+      </span>`;
   }
+
+  /** Stable name for a departure: the same trip keeps it across filters, so a view transition can follow it. */
+  const tripKey = ({ bus, trip, offset }) => `${bus.id}-${trip.dir}-${trip.time.replace(":", "")}-${offset}`.replace(/[^\w-]/g, "_");
+  let lastEta = null; // the featured departure's countdown, so it rolls only when its number changes
 
   function renderNext() {
     const list = upcoming({ dir: state.dir });
@@ -435,11 +472,18 @@
     else note.hidden = true;
 
     const [first, ...rest] = list;
-    $("#featured").innerHTML = first ? `
+    let featured = "";
+    if (first) {
+      const key = tripKey(first);
+      const soon = first.offset === 0 && first.wait <= 15;
+      const when = first.offset === 0 ? eta(first.wait) : dayLabel(first.offset, first.day, false);
+      const tick = lastEta && lastEta.key === key && lastEta.lang === state.lang && lastEta.when !== when;
+      lastEta = { key, when, lang: state.lang };
+      featured = `
       <button class="featured" data-bus="${esc(first.bus.id)}" type="button">
         <span class="f-top">
           <span>${first.trip.dir === "up" ? t("toCampus") : t("fromCampus")}</span>
-          <span class="f-eta ${first.offset === 0 && first.wait <= 15 ? "soon" : ""}">${first.offset === 0 ? eta(first.wait) : dayLabel(first.offset, first.day, false)}</span>
+          <span class="f-eta${soon ? " soon" : ""}">${soon ? `<span class="live" aria-hidden="true"></span>` : ""}<span class="f-eta-text${tick ? " tick" : ""}">${when}</span></span>
         </span>
         <span class="f-main">
           <span class="f-time">${fmtTime(first.trip.time)}</span>
@@ -447,14 +491,21 @@
         </span>
         <span class="f-where">${tripWhere(first.bus, first.trip)}${tripTags(first.trip)}</span>
         ${routeStrip(first.bus, first.trip)}
-      </button>` : "";
+      </button>`;
+    }
+    setHTML($("#featured"), featured);
 
     const items = rest.slice(0, state.shown);
     const listEl = $("#next-list");
     listEl.hidden = !items.length && !!first;
-    listEl.innerHTML = items.length
-      ? items.map(({ bus, trip, offset, day, wait }) => `
-        <li>
+    const seen = new Map(); // two identical departures still need different transition names
+    setHTML(listEl, items.length
+      ? items.map((x, i) => {
+        const { bus, trip, offset, day, wait } = x;
+        const key = tripKey(x), n = (seen.get(key) || 0) + 1;
+        seen.set(key, n);
+        return `
+        <li style="view-transition-name:t-${key}-${n};--i:${Math.min(i + 1, 8)}">
           <button class="row" data-bus="${esc(bus.id)}" type="button">
             <span class="row-when">
               <span class="row-time">${fmtTime(trip.time)}</span>
@@ -466,14 +517,15 @@
             </span>
             <span class="row-eta ${offset === 0 && wait <= 15 ? "soon" : ""}">${offset === 0 ? eta(wait) : ""}</span>
           </button>
-        </li>`).join("")
-      : (first ? "" : `<li class="empty list-empty">${t("noTrips")}</li>`);
+        </li>`;
+      }).join("")
+      : (first ? "" : `<li class="empty list-empty">${t("noTrips")}</li>`));
 
     $("#more").hidden = rest.length <= state.shown;
   }
 
   function renderGrid() {
-    $("#bus-grid").innerHTML = state.data.buses.map((bus) => {
+    setHTML($("#bus-grid"), state.data.buses.map((bus) => {
       const nx = upcoming({ busId: bus.id })[0];
       const next = nx
         ? `${fmtTime(nx.trip.time)}${nx.offset ? ` · ${dayLabel(nx.offset, nx.day)}` : ""} · ${nx.trip.dir === "up" ? t("toCampus") : t("fromCampus")}`
@@ -484,7 +536,7 @@
           <span class="bus-card-route">${esc(busRoute(bus))}</span>
           <span class="bus-card-next">${next}</span>
         </button>`;
-    }).join("");
+    }).join(""));
   }
 
   /* ---------- search ---------- */
@@ -505,14 +557,14 @@
 
   function renderSearch(query, heading = "") {
     const box = $("#search-results");
-    if (!norm(query)) { box.hidden = true; box.innerHTML = ""; return; }
+    if (!norm(query)) { box.hidden = true; setHTML(box, ""); return; }
     const results = searchBuses(query);
     box.hidden = false;
     if (!results.length) {
-      box.innerHTML = `${heading}<p class="empty">${esc(t("noResult", query))}</p>`;
+      setHTML(box, `${heading}<p class="empty">${esc(t("noResult", query))}</p>`);
       return;
     }
-    box.innerHTML = heading + results.map(({ bus, stop }) => {
+    setHTML(box, heading + results.map(({ bus, stop }) => {
       const nextVia = (dir) => (dir === "up"
         ? nextAtStop(bus, "up", stop)
         : upcoming({ busId: bus.id, dir }).find((x) => passes(bus, x.trip, stop)));
@@ -534,7 +586,7 @@
             ${leg(t("toCampusLeg"), nextVia("up"))}
           </div>
         </div>`;
-    }).join("");
+    }).join(""));
   }
 
   function distanceKm(a, b) {
@@ -621,17 +673,21 @@
   function toCampusFromHere() {
     const btn = $("#near-me");
     const label = btn.querySelector("span");
-    if (!navigator.geolocation) { alert(t("noGeo")); return; }
+    const box = $("#search-results");
+    const show = (html) => { box.hidden = false; setHTML(box, html); };
+    // role="alert" so screen readers announce the failure, as the old alert() popup did
+    if (!navigator.geolocation) { show(`<p class="empty" role="alert">${esc(t("noGeo"))}</p>`); return; }
     btn.disabled = true; label.textContent = t("locating");
     const done = () => { btn.disabled = false; label.textContent = t("toCampusHere"); };
     navigator.geolocation.getCurrentPosition((pos) => {
       done();
-      const me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
       $("#search").value = "";
-      const box = $("#search-results");
-      box.hidden = false;
-      box.innerHTML = `<h3>${t("nearHead")}</h3>` + nearbyHtml(me, "up");
-    }, (err) => { done(); alert(t("geoErr", err.message)); }, { enableHighAccuracy: true, timeout: 10000 });
+      show(`<h3>${t("nearHead")}</h3>` + nearbyHtml({ lat: pos.coords.latitude, lng: pos.coords.longitude }, "up"));
+    }, (err) => {
+      done();
+      // the browser's own message is English-only and technical; codes 1 and 3 are the common ones
+      show(`<p class="empty" role="alert">${esc(err.code === 1 ? t("geoDenied") : err.code === 3 ? t("geoTimeout") : t("geoErr", err.message))}</p>`);
+    }, { enableHighAccuracy: true, timeout: 10000 });
   }
 
   /* ---------- pick a destination on the map ---------- */
@@ -646,13 +702,11 @@
     if (!window.L) { $("#pick-results").innerHTML = `<p class="empty">${t("mapOffline")}</p>`; return; }
     if (!pickMap) {
       pickMap = L.map("pick-map");
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19, attribution: "&copy; OpenStreetMap contributors",
-      }).addTo(pickMap);
+      L.tileLayer(TILES, TILE_OPTS).addTo(pickMap);
       // show where mapped stops are, so people know where suggestions are possible
       for (const [id, p] of Object.entries(state.data.places)) {
         if (p.lat == null) continue;
-        L.circleMarker([p.lat, p.lng], { radius: 4, color: "#c8102e", weight: 1.5, fillColor: "#fff", fillOpacity: 1 })
+        L.circleMarker([p.lat, p.lng], { radius: 4, color: RED, weight: 1.5, fillColor: "#fff", fillOpacity: 1 })
           .addTo(pickMap).bindTooltip(placeName(id));
       }
       pickMap.on("click", (e) => {
@@ -675,6 +729,33 @@
   /* ---------- bus detail dialog ---------- */
 
   let map = null;
+  let markers = new Map(); // stop id -> its pin on the dialog map
+  const DRAW_MS = 700;
+
+  /** Draw the route line from its first stop to its last, so the direction of travel shows. */
+  function drawLine(m, line) {
+    const path = line.getElement();
+    if (!path || reduceMotion.matches) return;
+    const len = path.getTotalLength();
+    const reset = () => { path.style.transition = path.style.strokeDasharray = path.style.strokeDashoffset = ""; };
+    path.style.strokeDasharray = path.style.strokeDashoffset = `${len}`;
+    path.getBoundingClientRect(); // apply the hidden state before animating from it
+    path.style.transition = `stroke-dashoffset ${DRAW_MS}ms linear`;
+    path.style.strokeDashoffset = "0";
+    path.addEventListener("transitionend", reset, { once: true });
+    m.once("zoomstart", reset); // Leaflet redraws the path on zoom, which would cut the dash pattern short
+  }
+
+  /** A stop's name was tapped: fly the map to its pin and open the pin's label. */
+  function focusPin(id) {
+    const mk = markers.get(id);
+    if (!map || !mk) return;
+    $("#bus-map").scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "nearest" });
+    mk.openPopup();
+    const zoom = Math.max(map.getZoom(), 15);
+    if (reduceMotion.matches) map.setView(mk.getLatLng(), zoom);
+    else map.flyTo(mk.getLatLng(), zoom, { duration: 0.8 });
+  }
 
   function fmtUpdated(bus) {
     if (!bus.lastUpdated) return "";
@@ -712,69 +793,81 @@
     }).join("") || `<span class="lede">${t("noTimetable")}</span>`;
 
     const first = bus.stops[activeDir][0];
+    const pins = bus.stops[activeDir].map((id) => ({ id, p: place(id) })).filter((x) => x.p?.lat != null);
+    const hasMap = pins.length > 0 && !!window.L;
     const stops = bus.stops[activeDir].map((id) => {
       const p = place(id) || {};
       const hint = pick(p, "hintEn", "hintBn");
       const off = bus.timing?.[activeDir]?.[id];
-      const offTxt = off && (off[0] || off[1]) && id !== first ? t("offset", L10N().minutes(off[0], off[1]), placeName(first)) : "";
       const pinned = p.lat != null;
+      // what we know about the stop sits under its name; the right side is only for links
+      const meta = [
+        off && (off[0] || off[1]) && id !== first ? t("offset", L10N().minutes(off[0], off[1]), placeName(first)) : "",
+        pinned ? t(p.verified ? "verified" : "approx") : "",
+      ].filter(Boolean).join(" · ");
+      const name = hasMap && pinned
+        ? `<button class="stop-pin-btn" type="button" data-pin="${esc(id)}">${esc(placeName(id))}</button>`
+        : esc(placeName(id));
       const report = fixUrl(bus.id, activeDir, id);
       return `<li class="${isHit(id) ? "hit" : ""}">
-        <span class="stop-name">${esc(placeName(id))}<span class="alt">${esc(placeAlt(id))}</span>${hint ? `<span class="hint">${esc(hint)}</span>` : ""}${offTxt ? `<span class="hint num">${esc(offTxt)}</span>` : ""}</span>
+        <span class="stop-name">${name}<span class="alt">${esc(placeAlt(id))}</span>${hint ? `<span class="hint">${esc(hint)}</span>` : ""}${meta ? `<span class="hint num">${esc(meta)}</span>` : ""}</span>
         <span class="stop-side">
-          ${pinned ? `<span class="pin-state">${t(p.verified ? "verified" : "approx")}</span>` : ""}
           ${report ? `<a class="map-link" href="${esc(report)}">${t(pinned ? "wrongPin" : "addPin")}</a>` : ""}
-          <a class="map-link" href="${mapUrl(id)}" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>${t(pinned ? "map" : "findOnMap")}</a>
+          <a class="map-link" href="${mapUrl(id)}" target="_blank" rel="noopener" title="${t("openMaps")}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>${t(pinned ? "map" : "findOnMap")}</a>
         </span>
       </li>`;
     }).join("");
 
-    const pins = bus.stops[activeDir].map((id) => ({ id, p: place(id) })).filter((x) => x.p?.lat != null);
     const notes = pick(bus, "notes");
     const stopsNote = pick(bus, "stopsNote");
 
     $("#dlg-body").innerHTML = `
       ${notes ? `<p class="note">${esc(notes)}</p>` : ""}
       <div>
-        <div class="seg dlg-tabs" role="tablist">
-          <button role="tab" data-d="up" aria-selected="${activeDir === "up"}">${t("toCampus")}</button>
-          <button role="tab" data-d="down" aria-selected="${activeDir === "down"}">${t("fromCampus")}</button>
+        <div class="seg dlg-tabs" role="group" aria-label="${t("direction")}">
+          <button type="button" data-d="up" aria-pressed="${activeDir === "up"}">${t("toCampus")}</button>
+          <button type="button" data-d="down" aria-pressed="${activeDir === "down"}">${t("fromCampus")}</button>
         </div>
         <h3>${t("timetable")}</h3>
         <div class="timetable">${timetable}</div>
       </div>
-      ${pins.length ? `<div id="bus-map" class="map" role="img" aria-label="${t("map")}"></div>` : ""}
+      ${hasMap ? `<div id="bus-map" class="map" role="region" aria-label="${t("map")}"></div>` : ""}
       <div>
         <h3>${t("stops")}</h3>
         <ol class="stops">${stops}</ol>
         ${stopsNote ? `<p class="note stops-note">${esc(stopsNote)}</p>` : ""}
       </div>`;
 
-    $("#dlg-body").querySelectorAll("[data-d]").forEach((b) =>
-      b.addEventListener("click", () => openBus(busId, highlight, b.dataset.d)));
+    const body = $("#dlg-body");
+    body.querySelectorAll("[data-d]").forEach((b) => b.addEventListener("click", () => openBus(busId, highlight, b.dataset.d)));
+    body.querySelectorAll("[data-pin]").forEach((b) => b.addEventListener("click", () => focusPin(b.dataset.pin)));
 
     const dlg = $("#bus-dialog");
     if (!dlg.open) dlg.showModal();
 
     if (map) { map.remove(); map = null; }
-    if (pins.length && window.L) {
+    markers = new Map();
+    if (hasMap) {
       map = L.map("bus-map", { scrollWheelZoom: false });
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19, attribution: "&copy; OpenStreetMap contributors",
-      }).addTo(map);
+      L.tileLayer(TILES, TILE_OPTS).addTo(map);
       const latlngs = pins.map(({ p }) => [p.lat, p.lng]);
-      if (latlngs.length > 1) L.polyline(latlngs, { color: "#c8102e", weight: 3, opacity: 0.5 }).addTo(map);
-      pins.forEach(({ id, p }) => {
+      const line = latlngs.length > 1 ? L.polyline(latlngs, { color: RED, weight: 3, opacity: 0.6 }).addTo(map) : null;
+      pins.forEach(({ id, p }, i) => {
         const hit = isHit(id);
-        L.circleMarker([p.lat, p.lng], {
-          radius: hit ? 8 : 6, color: "#c8102e", weight: 2, fillColor: hit ? "#c8102e" : "#fff", fillOpacity: 1,
-        }).addTo(map).bindPopup(`<b>${esc(placeName(id))}</b><br>${esc(placeAlt(id))}<br><a href="${mapUrl(id)}" target="_blank" rel="noopener">${t("openMaps")}</a>`);
+        // the first stop is filled, like the departure dot on the route strip
+        markers.set(id, L.circleMarker([p.lat, p.lng], {
+          radius: hit ? 8 : 6, color: RED, weight: 2, fillColor: hit || i === 0 ? RED : "#fff", fillOpacity: 1, className: "stop-pin",
+        }).addTo(map).bindPopup(`<b>${esc(placeName(id))}</b><br>${esc(placeAlt(id))}<br><span class="pin-state">${t(p.verified ? "verified" : "approx")}</span><br><a href="${mapUrl(id)}" target="_blank" rel="noopener">${t("openMaps")}</a>`));
       });
-      const m = map;
+      const m = map, pinsInOrder = [...markers.values()];
       requestAnimationFrame(() => {
         m.invalidateSize();
         if (latlngs.length > 1) m.fitBounds(latlngs, { padding: [24, 24] });
         else m.setView(latlngs[0], 16);
+        // Leaflet creates the pins' SVG only once the map has a view, so stagger them now
+        const last = Math.max(1, pinsInOrder.length - 1);
+        pinsInOrder.forEach((mk, i) => mk.getElement()?.style.setProperty("--d", `${Math.round((i / last) * DRAW_MS)}ms`));
+        if (line) drawLine(m, line);
       });
     }
   }
@@ -795,12 +888,16 @@
   }
 
   function bind() {
-    document.querySelectorAll(".section-head .seg button").forEach((b) => {
+    const dirButtons = document.querySelectorAll("#dir-filter button");
+    dirButtons.forEach((b) => {
       b.addEventListener("click", () => {
-        document.querySelectorAll(".section-head .seg button").forEach((x) => x.setAttribute("aria-selected", x === b));
-        state.dir = b.dataset.dir;
-        state.shown = PAGE;
-        renderNext();
+        if (b.getAttribute("aria-pressed") === "true") return;
+        dirButtons.forEach((x) => x.setAttribute("aria-pressed", x === b)); // outside the transition, so the pill slides live
+        withTransition(() => {
+          state.dir = b.dataset.dir;
+          state.shown = PAGE;
+          renderNext();
+        });
       });
     });
 
@@ -812,7 +909,7 @@
       });
     });
 
-    $("#more").addEventListener("click", () => { state.shown += PAGE; renderNext(); });
+    $("#more").addEventListener("click", () => withTransition(() => { state.shown += PAGE; renderNext(); }));
 
     document.addEventListener("click", (e) => {
       const el = e.target.closest("[data-bus]");
@@ -831,7 +928,16 @@
     const dlg = $("#bus-dialog");
     $("#dlg-close").addEventListener("click", () => dlg.close());
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener("close", () => { state.dialog = null; if (map) { map.remove(); map = null; } });
+    // the map stays until the next openBus replaces it, so it doesn't vanish while the dialog fades out
+    dlg.addEventListener("close", () => { state.dialog = null; });
+
+    // a phone wakes a backgrounded tab late; show fresh times straight away
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) renderLive(); });
+  }
+
+  /** Refresh just after each minute starts, so the clock and countdowns change on time. */
+  function everyMinute() {
+    setTimeout(() => { renderLive(); everyMinute(); }, 60000 - (Date.now() % 60000) + 50);
   }
 
   async function init() {
@@ -841,7 +947,8 @@
       state.data = await res.json();
       state.cachedAt = res.headers.get("x-lalbus-cached"); // set by sw.js when offline
     } catch (err) {
-      $("#next-list").innerHTML = `<li class="empty list-empty">${esc(t("loadErr", err.message))}</li>`;
+      setHTML($("#featured"), "");
+      setHTML($("#next-list"), `<li class="empty list-empty">${esc(t("loadErr", err.message))}</li>`);
       return;
     }
     // nothing to measure against until some stop has a pin
@@ -850,7 +957,8 @@
     $("#pick-map-btn").hidden = !anyPins;
     bind();
     renderAll();
-    setInterval(renderLive, 30 * 1000);
+    setTimeout(() => document.body.classList.remove("intro"), 1500); // the entrance plays once, not on every refresh
+    everyMinute();
   }
 
   init();

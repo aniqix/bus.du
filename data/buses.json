@@ -973,8 +973,8 @@
     "malibagh": {
       "nameBn": "মালিবাগ",
       "nameEn": "Malibagh",
-      "lat": 23.747104,
-      "lng": 90.412599,
+      "lat": 23.74426,
+      "lng": 90.41424,
       "source": "estimated",
       "verified": false,
       "aliases": [
@@ -1058,8 +1058,8 @@
     "mirpur-10": {
       "nameBn": "মিরপুর ১০",
       "nameEn": "Mirpur 10",
-      "lat": 23.807191,
-      "lng": 90.370569,
+      "lat": 23.80703,
+      "lng": 90.36901,
       "source": "estimated",
       "verified": false,
       "aliases": [
@@ -1100,8 +1100,8 @@
     "mirpur-13": {
       "nameBn": "মিরপুর ১৩",
       "nameEn": "Mirpur 13",
-      "lat": 23.804998,
-      "lng": 90.376397,
+      "lat": 23.80452,
+      "lng": 90.37656,
       "source": "estimated",
       "verified": false,
       "aliases": [
@@ -1111,8 +1111,8 @@
     "mirpur-14": {
       "nameBn": "মিরপুর ১৪",
       "nameEn": "Mirpur 14",
-      "lat": 23.803378,
-      "lng": 90.378107,
+      "lat": 23.79867,
+      "lng": 90.38711,
       "source": "estimated",
       "verified": false,
       "aliases": [
@@ -1236,8 +1236,8 @@
     "mouchak": {
       "nameBn": "মৌচাক",
       "nameEn": "Mouchak",
-      "lat": 23.747249,
-      "lng": 90.412604,
+      "lat": 23.74563,
+      "lng": 90.4122,
       "source": "estimated",
       "verified": false,
       "aliases": [
@@ -1463,8 +1463,8 @@
     "police-college": {
       "nameBn": "পুলিশ কলেজ",
       "nameEn": "Police College",
-      "lat": 23.802471,
-      "lng": 90.379423,
+      "lat": 23.7998,
+      "lng": 90.38472,
       "source": "estimated",
       "verified": false,
       "aliases": []
@@ -1472,8 +1472,8 @@
     "police-staff-college": {
       "nameBn": "পুলিশ স্টাফ কলেজ",
       "nameEn": "Police Staff College",
-      "lat": 23.802471,
-      "lng": 90.379423,
+      "lat": 23.80202,
+      "lng": 90.38002,
       "source": "estimated",
       "verified": false,
       "aliases": []
@@ -1953,8 +1953,8 @@
     "wireless-moghbazar": {
       "nameBn": "ওয়্যারলেস",
       "nameEn": "Wireless (Moghbazar)",
-      "lat": 23.747398,
-      "lng": 90.412494,
+      "lat": 23.74888,
+      "lng": 90.408,
       "source": "estimated",
       "verified": false,
       "aliases": [
