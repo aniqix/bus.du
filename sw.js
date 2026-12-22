@@ -5,15 +5,15 @@
    - Fonts and the map library: cached after first use.
    - Map tiles are not cached (the map needs a connection).
    Bump VERSION when the list of shell files changes. */
-const VERSION = "lalbus-v6";
+const VERSION = "lalbus-v7";
 const SHELL = [
   "./",
   "./index.html",
-  "./css/style.css?v=8",
-  "./js/app.js?v=9",
+  "./css/style.css?v=10",
+  "./js/app.js?v=10",
   "./data/buses.json",
   "./contribute.html",
-  "./js/contribute.js?v=9",
+  "./js/contribute.js?v=10",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/favicon-32.png",

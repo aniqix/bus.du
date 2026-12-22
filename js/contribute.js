@@ -20,6 +20,8 @@
       pageTitle: "স্টপ ঠিক করুন · লাল বাস",
       back: "সময়সূচিতে ফিরুন",
       madeBy: "তৈরি করেছেন",
+      unofficial: "একজন শিক্ষার্থীর তৈরি অনানুষ্ঠানিক সাইট। ঢাবি বা বিআরটিসির সাথে যুক্ত নয়",
+      loadErr: "পাতাটি লোড হয়নি। ইন্টারনেট সংযোগ দেখে আবার খুলুন",
       title: "স্টপের সঠিক জায়গা জানান",
       lede: "কোন বাস কোথায় থামে, ম্যাপে পিন দিয়ে দেখিয়ে দিন। সময় বা রুট বদলে থাকলে সেটাও লিখুন। যাচাই করে সাইটে যোগ করা হবে",
       closed: "জমা নেওয়া এখনও শুরু হয়নি। শিগগিরই চালু হবে",
@@ -67,6 +69,8 @@
       pageTitle: "Fix a stop · Lal Bus",
       back: "Back to the timetable",
       madeBy: "Made by",
+      unofficial: "An unofficial site made by a student. Not affiliated with DU or BRTC",
+      loadErr: "This page couldn't load. Check your internet connection and open it again",
       title: "Show us where a stop is",
       lede: "Drop a pin where a bus stops. If the timing or the route has changed, tell us that too. Everything is checked before it goes on the site",
       closed: "Submissions aren't open yet. Check back soon",
@@ -370,7 +374,7 @@
     fillStops(qBus.stops[state.dir].includes(q.get("stop")) ? q.get("stop") : undefined);
   }
 
-  init().catch((err) => showError(String(err)));
+  init().catch((err) => { console.error(err); showError(t("loadErr")); });
 
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();

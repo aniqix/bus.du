@@ -38,6 +38,7 @@
       close: "বন্ধ করুন",
       disclaimer: "বাসের সময় বদলাতে পারে। ম্যাপের পিন আর পৌঁছানোর সময় আনুমানিক",
       madeBy: "তৈরি করেছেন",
+      unofficial: "একজন শিক্ষার্থীর তৈরি অনানুষ্ঠানিক সাইট। ঢাবি বা বিআরটিসির সাথে যুক্ত নয়",
       source: (c) => `তথ্য: ঢাবি পরিবহন অফিসের রুট শিট। পরিবহন অফিস: ${c}`,
       today: "আজ",
       tomorrow: "আগামীকাল",
@@ -49,9 +50,9 @@
       inHour: (h, m) => (m ? `${h} ঘণ্টা ${m} মিনিট পরে` : `${h} ঘণ্টা পরে`),
       campus: "ক্যাম্পাস",
       stopsCount: (n) => `${n}টি স্টপ`,
-      holidayToday: "আজ বিশ্ববিদ্যালয় ছুটি: শুধু ছুটির দিনের বাস চলবে",
-      offDay: (d) => `${d} নিয়মিত বাস চলে না। ছুটির দিনের বাস আর পরের দিনের সময় দেখানো হচ্ছে`,
-      noMoreToday: "আজ আর বাস নেই। পরের দিনের সময় দেখানো হচ্ছে",
+      holidayToday: "আজ বিশ্ববিদ্যালয় ছুটি, নিয়মিত বাস চলবে না। পরের বাসের সময় দেখানো হচ্ছে",
+      offDay: (d) => `${d} নিয়মিত বাস চলে না। পরের বাসের সময় দেখানো হচ্ছে`,
+      noMoreToday: "আজ আর বাস নেই। পরের বাসের সময় দেখানো হচ্ছে",
       noTrips: "কোনো বাস পাওয়া যায়নি",
       noUpcoming: "সামনে কোনো বাস নেই",
       noResult: (q) => `“${q}” নামে কোনো স্টপ পাওয়া যায়নি। অন্য বানানে, বাংলায় বা ইংরেজিতে লিখে দেখুন`,
@@ -77,6 +78,7 @@
       offset: (tm, x) => `${x} থেকে ${tm}`,
       minutes: (a, b) => (a === b ? `+${a} মিনিট` : `+${a}–${b} মিনিট`),
       approx: "আনুমানিক পিন",
+      pinsNote: "“যাচাই করা পিন” লেখা না থাকলে ম্যাপের পিনটা আনুমানিক",
       verified: "যাচাই করা পিন",
       map: "ম্যাপ",
       findOnMap: "ম্যাপে খুঁজুন",
@@ -85,7 +87,8 @@
       fixStops: "কোনো স্টপের জায়গা বা সময় ভুল? জানান",
       openMaps: "গুগল ম্যাপে খুলুন",
       offline: (d) => `অফলাইন · ${d} তারিখে সেভ করা সময়সূচি দেখানো হচ্ছে`,
-      loadErr: (e) => `বাসের তথ্য লোড হয়নি (${e})। ফাইলটি ডাবল-ক্লিক করে না খুলে একটি ওয়েব সার্ভার দিয়ে খুলুন`,
+      loadErr: "বাসের সময়সূচি লোড হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন",
+      retry: "আবার চেষ্টা করুন",
       km: (n) => `${n} কিমি`,
       m: (n) => `${n} মিটার`,
     },
@@ -117,6 +120,7 @@
       close: "Close",
       disclaimer: "Bus times can change. Map pins and arrival times are estimates",
       madeBy: "Made by",
+      unofficial: "An unofficial site made by a student. Not affiliated with DU or BRTC",
       source: (c) => `Source: DU transport office route sheets. Transport office: ${c}`,
       today: "Today",
       tomorrow: "Tomorrow",
@@ -128,9 +132,9 @@
       inHour: (h, m) => (m ? `in ${h} h ${m} min` : `in ${h} h`),
       campus: "Campus",
       stopsCount: (n) => `${n} stops`,
-      holidayToday: "University holiday today: only holiday trips run",
-      offDay: (d) => `No regular buses on ${d}. Showing holiday trips and the next service day`,
-      noMoreToday: "No more buses today. Showing the next service day",
+      holidayToday: "University holiday today, so no regular buses. Showing the next ones",
+      offDay: (d) => `No regular buses on ${d}. Showing the next ones`,
+      noMoreToday: "No more buses today. Showing the next ones",
       noTrips: "No trips found",
       noUpcoming: "No upcoming trips",
       noResult: (q) => `No stop found for “${q}”. Try another spelling, in English or Bangla`,
@@ -156,6 +160,7 @@
       offset: (tm, x) => `${tm} from ${x}`,
       minutes: (a, b) => (a === b ? `+${a} min` : `+${a}–${b} min`),
       approx: "approx. pin",
+      pinsNote: "Map pins are approximate unless marked “verified pin”",
       verified: "verified pin",
       map: "Map",
       findOnMap: "Find on map",
@@ -164,7 +169,8 @@
       fixStops: "Stop in the wrong place, or a time is off? Tell us",
       openMaps: "Open in Google Maps",
       offline: (d) => `Offline · showing the timetable saved on ${d}`,
-      loadErr: (e) => `Couldn't load bus data (${e}). Open the site through a web server, not by double-clicking the file`,
+      loadErr: "Couldn't load the bus times. Check your internet connection and try again",
+      retry: "Try again",
       km: (n) => `${n} km`,
       m: (n) => `${n} m`,
     },
@@ -412,6 +418,7 @@
       $("#offline-text").textContent = t("offline", label);
     }
 
+    if (!state.data) return; // the timetable failed to load
     const m = state.data.meta;
     $("#source-note").textContent = t("source", m.contact);
     $("#fix-link").hidden = !m.contribFormUrl;
@@ -805,7 +812,7 @@
       // what we know about the stop sits under its name; the right side is only for links
       const meta = [
         off && (off[0] || off[1]) && id !== first ? t("offset", L10N().minutes(off[0], off[1]), placeName(first)) : "",
-        pinned ? t(p.verified ? "verified" : "approx") : "",
+        pinned && p.verified ? t("verified") : "",
       ].filter(Boolean).join(" · ");
       const name = hasMap && pinned
         ? `<button class="stop-pin-btn" type="button" data-pin="${esc(id)}">${esc(placeName(id))}</button>`
@@ -836,6 +843,7 @@
       ${hasMap ? `<div id="bus-map" class="map" role="region" aria-label="${t("map")}"></div>` : ""}
       <div>
         <h3>${t("stops")}</h3>
+        ${pins.some((x) => !x.p.verified) ? `<p class="hint pins-note">${t("pinsNote")}</p>` : ""}
         <ol class="stops">${stops}</ol>
         ${stopsNote ? `<p class="note stops-note">${esc(stopsNote)}</p>` : ""}
       </div>`;
@@ -950,7 +958,10 @@
       state.cachedAt = res.headers.get("x-lalbus-cached"); // set by sw.js when offline
     } catch (err) {
       setHTML($("#featured"), "");
-      setHTML($("#next-list"), `<li class="empty list-empty">${esc(t("loadErr", err.message))}</li>`);
+      setHTML($("#next-list"), `<li class="list-empty"><p class="empty" role="alert">${esc(t("loadErr"))}</p><button id="retry" class="btn btn-sm" type="button">${esc(t("retry"))}</button></li>`);
+      $("#retry").addEventListener("click", () => location.reload());
+      applyStaticText();
+      console.error(err);
       return;
     }
     // nothing to measure against until some stop has a pin
