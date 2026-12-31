@@ -38,6 +38,7 @@
       close: "বন্ধ করুন",
       disclaimer: "বাসের সময় বদলাতে পারে। ম্যাপের পিন আর পৌঁছানোর সময় আনুমানিক",
       madeBy: "তৈরি করেছেন",
+      report: "ভুল দেখলে মেসেঞ্জারে জানান",
       duOnly: "বিশেষ দ্রষ্টব্য: এই বাসগুলো শুধুমাত্র ঢাকা বিশ্ববিদ্যালয়ের শিক্ষার্থী ও স্টাফদের ব্যবহারের জন্য। আপনি ঢাবির না হলে অনুগ্রহ করে এই বাসে উঠবেন না",
       unofficial: "একজন শিক্ষার্থীর তৈরি অনানুষ্ঠানিক সাইট। ঢাবি বা বিআরটিসির সাথে যুক্ত নয়",
       source: (c) => `তথ্য: ঢাবি পরিবহন অফিসের রুট শিট। পরিবহন অফিস: ${c}`,
@@ -121,6 +122,7 @@
       close: "Close",
       disclaimer: "Bus times can change. Map pins and arrival times are estimates",
       madeBy: "Made by",
+      report: "Report a mistake on Messenger",
       duOnly: "Please note: these buses are only for students and staff of the University of Dhaka. If you're not from DU, please don't board them",
       unofficial: "An unofficial site made by a student. Not affiliated with DU or BRTC",
       source: (c) => `Source: DU transport office route sheets. Transport office: ${c}`,
@@ -848,7 +850,8 @@
         ${pins.some((x) => !x.p.verified) ? `<p class="hint pins-note">${t("pinsNote")}</p>` : ""}
         <ol class="stops">${stops}</ol>
         ${stopsNote ? `<p class="note stops-note">${esc(stopsNote)}</p>` : ""}
-      </div>`;
+      </div>
+      <p><a class="btn" href="${$("#report").href}" target="_blank" rel="noopener">${t("report")}</a></p>`;
 
     const body = $("#dlg-body");
     body.querySelectorAll("[data-d]").forEach((b) => b.addEventListener("click", () => openBus(busId, highlight, b.dataset.d)));
